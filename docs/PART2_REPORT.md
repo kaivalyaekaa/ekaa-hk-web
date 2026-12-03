@@ -153,4 +153,14 @@ L5 health claims (HK Undesirable Medical Advertisements Ordinance), DECODE prici
 ### Build output
 53 static pages; typecheck clean. Screenshots re-shot for / and /hypnotherapy to verify the new header + footer row under `screenshots/part2/group6/`.
 
+## Group 7 — Full-site acceptance pass
+
+### Shipped
+- `tools/site-screenshots.mjs` — enumerates every published route (44 today) and captures it at 390 / 834 / 1440 / 1920 into `screenshots/full/`, in `CLEAN` mode so the fixed overlays don't stitch into long captures. Writes a `manifest.json` next to the images with HTTP status per shot so a failed route is visible at a glance.
+- `docs/ROUTES.md` — full published-vs-hidden route list with the single-flag path to turn any hidden page on.
+- `CONTENT_NEEDED.md` — comprehensive flag + pending list built out across Groups 1-6 (health-claim reviews, SOURCE typos kept verbatim, HK fees, dates, directory content, legal review, etc.).
+
+### Shots captured
+44 published routes × 4 widths = **176 full-page screenshots** in `screenshots/full/`. Manifest records each one.
+
 
