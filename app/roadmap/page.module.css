@@ -1,0 +1,239 @@
+.sectionTitle {
+  margin: 32px 0 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--hull);
+}
+
+.block { margin: 0 0 20px; }
+
+.para {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.dashes {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dashes > li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.dashes > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 12px;
+  height: 1px;
+  background: var(--sail);
+}
+
+/* Three steps */
+.stepsSection { margin: 0 0 24px; }
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.step {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.stepNum {
+  flex: none;
+  width: 56px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: .9;
+  color: var(--gold);
+}
+
+.stepTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--hull);
+}
+
+.stepBody {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Table - laptop (full 4 cols) and phone (3 cols) */
+.table { display: none; }
+
+.tablePhone {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--gold);
+  font-family: var(--font-sans);
+}
+
+.tablePhone thead th {
+  text-align: left;
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.tablePhone tbody td {
+  padding: 10px 8px 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.tdMuted { color: var(--secondary); }
+
+.tableNote {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+/* Completed cases mini-panels */
+.caseGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 16px;
+}
+
+.casePanel {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.caseTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--hull);
+}
+
+.caseBody {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.quote {
+  margin: 14px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--hull);
+}
+
+/* TASSO link row */
+.tassoRow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--tint-lilac);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin: 26px 0 0;
+}
+
+.tassoTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--hull);
+}
+
+.tassoBody {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.tassoCta {
+  align-self: flex-start;
+  color: var(--plum);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14.5px;
+}
+.tassoCta:hover { color: var(--plum-deep); }
+
+@media (min-width: 1024px) {
+  .sectionTitle { font-size: 26px; margin: 40px 0 18px; }
+  .stepNum { font-size: 64px; width: 72px; }
+  .stepTitle { font-size: 22px; }
+  .stepBody, .para, .dashes > li { font-size: 17px; }
+
+  .tablePhone { display: none; }
+  .table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--gold);
+    font-family: var(--font-sans);
+  }
+  .table thead th {
+    text-align: left;
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+  .table tbody td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .caseGrid {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .casePanel { flex: 1; padding: 20px 22px; }
+  .caseTitle { font-size: 19px; }
+
+  .quote { font-size: 20px; margin-top: 18px; padding-top: 14px; }
+
+  .tassoRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .tassoCta { white-space: nowrap; }
+}

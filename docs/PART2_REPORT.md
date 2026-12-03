@@ -70,4 +70,24 @@ Nothing visual changed in this step; the types are backward-compatible
 ### Follow-ups raised into CONTENT_NEEDED.md
 L5 health claims (HK Undesirable Medical Advertisements Ordinance), DECODE pricing, awareness-session free-vs-paid in HK, TASSO diploma name, Born Again prerequisite, L2–L5 curriculum lists, thumbnails for L2–L5 + Born Again + L1 TTP.
 
+## Group 2 — Long-text template + About, Roadmap, Privacy/Terms holding (A3)
+
+### Shipped components
+- `LongTextBanner` — slim harbour band variant (no fact chips, no CTAs); accepts eyebrow, title, lead, lastUpdated, breadcrumb.
+- `LongTextPage` — layout with sticky 240-px "On this page" TOC on laptop and a cream "On this page ▾" accordion on phone. Active section tracked via IntersectionObserver. Optional Print button on legal pages; `@media print` hides TOC + mobile accordion.
+
+### Routes shipped
+- `/about` — Vision + Mission as two cream panels side by side (stacked phone), three directors (Yuvraj with photo; Abhishek + Priya text-only until EKAA supplies images), seven affiliations in a 2-col grid on laptop / 1-col phone, each with first-sentence summary and "Visit website ↗" (target=_blank, rel=noopener).
+- `/roadmap` — three gold-numeral steps, internship objective dash list, requirements as a `<table>` (full 4-col laptop / compact 3-col phone), case mini-panels on cream, Lora-italic closing quote, Repeater + Refund policy sections, TASSO lilac link row.
+- `/privacy` and `/terms` — build from `content/legalPages.ts`. `approved: false` right now → both ship as calm holding pages (`robots: noindex`) with "Our full policy is being finalised…". When EKAA flips `approved: true`, the full adapted draft renders with the sticky TOC + Print.
+
+### Content decisions
+- Bracketed items from the legal drafts are stripped per the rule "a bracketed item hides its sentence; never show brackets". Where the enclosing sentence loses meaning without the bracket (date, HK entity name, address, DPO, retention period) the sentence is softened (e.g. "a limited period" rather than "[24 months]").
+- Franchisee teaser on `/about` renders only when `siteSettings.pages.franchisees.published === true`. Currently hidden.
+- Director photos: only Yuvraj's asset ships; the other two cards render with the photo slot omitted (not an empty placeholder).
+- Roadmap lead quote keeps the SOURCE TYPO "comes up with" per rule; flagged.
+
+### Build output
+35 static pages; typecheck clean; build 837 ms + 1.68 s static-generation. Screenshots 390 + 1440 for /about, /roadmap, /privacy, /terms under `screenshots/part2/group2/`.
+
 
