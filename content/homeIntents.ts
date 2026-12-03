@@ -30,7 +30,7 @@ export const homeIntents: HomeIntent[] = [
   {
     slug: "family-constellation",
     label: "FAMILY CONSTELLATION",
-    href: "/family-constellation",
+    href: "/workshops/family-constellation",
     tint: "rose",
     order: 4,
   },

@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { programmes, programmeFamilies, siteSettings } from "@/lib/content";
+import { workshops } from "@/content/workshops";
 
 // Sitemap is driven from siteSettings.pages (one source of truth for
-// publication state) plus programme family + detail routes. Unpublished pages
-// are omitted; holding pages (e.g. /privacy before approval) can be excluded
-// here by flipping their `published` flag.
+// publication state) plus programme family + detail routes + workshops.
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const now = new Date();
@@ -24,16 +23,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const programmeUrls: MetadataRoute.Sitemap = programmes
     .filter((p) => p.published)
-    .filter((p) => p.family !== "born-again") // its detail IS the family route
-    .map((p) => {
-      const base_ = familyBases[p.family];
-      return {
-        url: `${base}${base_}/${p.slug}`,
-        lastModified: now,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      };
-    });
+    .filter((p) => p.family !== "born-again")
+    .map((p) => ({
+      url: `${base}${familyBases[p.family]}/${p.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
 
-  return [...topLevel, ...programmeUrls];
+  const workshopUrls: MetadataRoute.Sitemap = workshops
+    .filter((w) => w.published)
+    .map((w) => ({
+      url: `${base}/workshops/${w.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+
+  return [...topLevel, ...programmeUrls, ...workshopUrls];
 }

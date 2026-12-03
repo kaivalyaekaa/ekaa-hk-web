@@ -1,0 +1,12 @@
+.wrap {
+  max-width: var(--container-phone);
+  margin: 0 auto;
+  padding: 18px 22px 0;
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    max-width: var(--container-inner);
+    padding: 36px 40px 0;
+  }
+}

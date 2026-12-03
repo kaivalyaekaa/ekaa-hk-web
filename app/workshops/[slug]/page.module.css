@@ -1,0 +1,54 @@
+.schedule {
+  max-width: 760px;
+  margin: 28px auto 0;
+  padding: 0 22px;
+}
+
+.scheduleTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--hull);
+  line-height: 1.22;
+}
+
+.scheduleEmpty {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--tint-lilac);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.sessionList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.formSection {
+  max-width: var(--container-phone);
+  margin: 24px auto 0;
+  padding: 0 22px;
+}
+
+@media (min-width: 1024px) {
+  .schedule {
+    max-width: var(--container-inner);
+    margin-top: 48px;
+    padding: 0 40px;
+  }
+
+  .scheduleTitle { font-size: 24px; }
+
+  .scheduleEmpty { margin-top: 14px; padding: 18px 22px; font-size: 16px; }
+
+  .formSection {
+    max-width: var(--container-inner);
+    margin-top: 40px;
+    padding: 0 40px;
+  }
+}
