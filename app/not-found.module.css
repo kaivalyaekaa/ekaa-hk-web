@@ -1,0 +1,30 @@
+.wrap {
+  max-width: var(--container-phone);
+  margin: 24px auto 0;
+  padding: 0 22px;
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.link {
+  display: inline-block;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--plum);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+.link:hover { color: var(--plum-deep); }
+
+@media (min-width: 1024px) {
+  .wrap { max-width: var(--container-inner); padding: 0 40px; margin-top: 40px; }
+  .link { font-size: 24px; padding: 14px 0; }
+}

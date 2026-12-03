@@ -1,0 +1,36 @@
+.wrap {
+  max-width: var(--container-phone);
+  margin: 24px auto 0;
+  padding: 0 22px;
+}
+
+.card {
+  background: var(--tint-lilac);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.message {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.cta {
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: none;
+  font-size: 14.5px;
+}
+.cta:hover { color: var(--plum-deep); }
+
+@media (min-width: 1024px) {
+  .wrap { max-width: var(--container-inner); padding: 0 40px; margin-top: 40px; }
+  .card { padding: 28px 32px; }
+  .message { font-size: 17px; }
+}

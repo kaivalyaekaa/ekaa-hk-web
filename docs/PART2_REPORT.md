@@ -108,4 +108,35 @@ L5 health claims (HK Undesirable Medical Advertisements Ordinance), DECODE prici
 ### Build output
 45 static pages; typecheck clean. Screenshots 390 + 1440 for /workshops, /workshops/family-constellation, /workshops/hidden-colors under `screenshots/part2/group3/`.
 
+## Group 4 — /schedule + /contact (A7 + A8)
+
+### Shipped
+- `/schedule` — opening band; filter chip groups (Programme family · Month · Mode) render only when sessions exist (empty today so filters are hidden to avoid dead UI); calm empty-state line + a `ContactForm` with the programme select.
+- `/contact` — two-column layout on laptop (form left, cream "Other ways to reach us" panel right) / stacked phone. Form: name, phone, email, optional programme select, optional message textarea, required "I agree to be contacted" checkbox.
+- Contact panel: green WhatsApp button, email, HK phone/address/hours slots hidden individually until `siteSettings.phone/address/hours` is set, socials, "Other EKAA websites" (ekaaindia · ekaa.co.in · ekaausa · ekaauae).
+
+### Decisions
+- `ContactForm` is a strict superset of `EnquiryForm`. Programme select, message textarea and consent checkbox are all opt-in via props so the detail-page form stays slim. Both POST to the same `/api/enquiry` with `sourcePage` identifying the origin.
+- No India office addresses, +91 numbers or amitanshu@ekaa.global anywhere on the HK site.
+- Month filter chips auto-generate from `new Date()` (current + next five months in en-HK) so they stay fresh without manual updates.
+
+### Build output
+47 static pages; typecheck clean. Screenshots for /schedule and /contact under `screenshots/part2/group4/`.
+
+## Group 5 — Directories, Blog, Books, Cohort, 404, /programmes hub (A4, A5, A9, A10)
+
+### Shipped
+- `/trainers`, `/therapists`, `/franchisees` — opening band + `EmptyPageNotice` (tint-lilac card with a short message + "Contact EKAA Hong Kong →" CTA). All three remain `published: false` in siteSettings.pages (menu + footer links hidden); direct URL still renders cleanly with `robots: noindex`.
+- `/blog`, `/books` — same pattern (empty list → opening band + EmptyPageNotice). `/blog/[slug]`, `/books/[slug]` deferred — no content yet to detail.
+- `/cohorts/[slug]` — `generateStaticParams` returns an empty array; any direct visit hits 404 cleanly. No nav/footer link to this route.
+- `/programmes` hub — reuses `HomeIntents` with four local tiles (Hypnotherapy, DECODE, TASSO, Workshops). Reached by the phone bottom-tab-bar "Programmes" shortcut.
+- `app/not-found.tsx` — 404 via the LongTextBanner with three recovery links (Home · Programmes · Contact).
+
+### Decisions
+- Directory + list pages aren't fully built; when `trainers[]`/`therapists[]`/`franchisees[]`/`posts[]`/`books[]` grow, the page functions already check length and return a placeholder — the full grid will replace the placeholder in one edit. This keeps today's build green without inventing fake entries.
+- Six new content files (`therapists.ts`, `franchisees.ts`, `posts.ts`, `books.ts`, `cohorts.ts`, plus updated `trainers.ts`) + six new types in `lib/types.ts` (Therapist, Franchisee, BlogPost, Book, Cohort) so the collections are CMS-ready.
+
+### Build output
+53 static pages; typecheck clean. Screenshots for /trainers, /blog, /programmes under `screenshots/part2/group5/`.
+
 

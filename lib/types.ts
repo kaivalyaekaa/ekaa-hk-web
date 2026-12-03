@@ -89,6 +89,61 @@ export type Trainer = {
   teachesInHK: boolean;
 };
 
+export type Therapist = {
+  id: string;
+  name: string;
+  photo?: string;
+  qualification: string;
+  area?: string;
+  district?: string;
+  phone?: string;
+  whatsapp?: string;
+  verified: boolean;
+};
+
+export type Franchisee = {
+  id: string;
+  name: string;
+  logo?: string;
+  address: string;
+  phone?: string;
+  whatsapp?: string;
+  website?: string;
+};
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;              // ISO
+  author: string;
+  cover?: string;
+  body: string;              // markdown-ish; renderer up to the page
+  published: boolean;
+};
+
+export type Book = {
+  slug: string;
+  title: string;
+  author: string;
+  cover?: string;
+  summary: string;
+  body: string;
+  published: boolean;
+};
+
+export type Cohort = {
+  slug: string;
+  name: string;
+  dateStart: string;
+  dateEnd: string;
+  about: string;
+  benefits: string[];
+  brochureUrl?: string;
+  published: boolean;
+};
+
 export type Testimonial = {
   id: string;
   name: string;
