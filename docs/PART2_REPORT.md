@@ -90,4 +90,22 @@ L5 health claims (HK Undesirable Medical Advertisements Ordinance), DECODE prici
 ### Build output
 35 static pages; typecheck clean; build 837 ms + 1.68 s static-generation. Screenshots 390 + 1440 for /about, /roadmap, /privacy, /terms under `screenshots/part2/group2/`.
 
+## Group 3 — Workshops grid + detail (A6)
+
+### Shipped
+- `/workshops` grid — `auto-fill minmax(280px, 1fr)` cream cards (3/2/1), Family Constellation first. Cards: 16:10 thumbnail OR a white-disc fallback with the workshop name in Lora (never a broken image), Lora-21 name, 3-line clamped intro, duration chip, "Know more →".
+- `/workshops/[slug]` — DetailBanner (3-crumb breadcrumb), AccordionSections (laptop renders every section open under hairlines; phone is a cream-panel accordion, first section open), empty-state schedule panel, 3-field EnquiryForm. No video, no testimonials.
+- `content/workshops.ts` — 10 published workshops; Elemental Currents ships `published:false` (no real description on ekaaindia).
+- Home intent tile for Family Constellation now links to `/workshops/family-constellation`.
+- Sitemap updated to include all published workshops.
+
+### Decisions
+- Fact chips rebuilt per Part 2 §A6: duration + format + optional prerequisite chip ("For EKAA graduates & therapists" on Fractals).
+- Verbatim SOURCE issues (Fractals "looking for trying to make sense", "the geometrical profession") kept per rule; flagged.
+- Insomnia carries the "long-lasting solution" phrase flagged for HK ad-rule review.
+- Workshop detail page's schedule block is self-contained (title + tint-lilac empty-state paragraph) rather than reusing ScheduleTable, since workshops don't have the Programme shape and sessions are empty at launch.
+
+### Build output
+45 static pages; typecheck clean. Screenshots 390 + 1440 for /workshops, /workshops/family-constellation, /workshops/hidden-colors under `screenshots/part2/group3/`.
+
 
