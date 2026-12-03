@@ -1,7 +1,14 @@
 // Content model shaped to the §6 CMS collections, so moving to Payload later
 // is a data import rather than a component rewrite.
 
-export type ProgrammeFamilySlug = "hypnotherapy" | "decode" | "tasso";
+export type ProgrammeFamilySlug = "hypnotherapy" | "decode" | "tasso" | "born-again";
+
+// The kind controls family-page grouping. DECODE has three buckets (its four
+// levels, four free awareness sessions, one masterclass) so one family page
+// renders in three sections. Hypnotherapy + TASSO only use 'level'. 'extra'
+// programmes (e.g. L1 Teachers Training) have a detail page but do not
+// appear in any family grid.
+export type ProgrammeKind = "level" | "awareness" | "masterclass" | "extra";
 
 export type ProgrammeFamily = {
   slug: ProgrammeFamilySlug;
@@ -24,11 +31,16 @@ export type BenefitGroup = {
 export type Programme = {
   slug: string;              // "level-1"
   family: ProgrammeFamilySlug;
+  kind?: ProgrammeKind;      // defaults to "level"
   levelNumber: number;       // 1..5 (Born Again = 6, Decode items use their own)
   shortName: string;         // "Level 1"
   name: string;              // "Basic Course"
   fullName: string;          // "Level 1: Basic Course"
-  durationDays: number;      // used to compute the family's total days
+  // Duration in days (integer). Free awareness sessions use 0 and
+  // provide durationLabel (e.g. "2 hours") instead; durationDays feeds the
+  // family totals, durationLabel feeds the fact chip.
+  durationDays: number;
+  durationLabel?: string;    // display override, e.g. "2 hours"
   description: string;       // one line for the detail-page lead
   factChips: string[];       // 4 chips on the detail page opening band
   prerequisite?: string;     // free-text, e.g. "Level 1 required"
@@ -37,6 +49,7 @@ export type Programme = {
   learn: string[];           // detail page "What you'll learn" list
   benefits: BenefitGroup[];  // detail page "Course benefits" card
   curriculum: string[];      // detail page numbered modules
+  notes?: string;            // Hypnotherapy-only "mandatory therapy session" block (§A1)
   thumbnail?: string;        // base stem in /public/assets/media (sans extension)
   thumbnailAlt?: string;
   videoUrl?: string;         // vimeo or youtube URL
@@ -120,6 +133,17 @@ export type Stats = {
   users?: number;
 };
 
+// Single source of truth for header / drawer / footer / sitemap visibility.
+// Each key maps to a route (string). `published: false` hides every link to
+// that route and keeps the page out of the sitemap, but the route may still
+// render a holding page (e.g. /privacy before its text is approved).
+export type PageEntry = {
+  href: string;
+  label: string;
+  group: "programme" | "ekaa" | "legal" | "hidden";
+  published: boolean;
+};
+
 export type SiteSettings = {
   whatsappNumber: string;      // digits only
   email: string;
@@ -130,6 +154,7 @@ export type SiteSettings = {
   founderVideoUrl?: string;
   socials: Socials;
   stats: Stats;
+  pages: Record<string, PageEntry>;
 };
 
 export type Enquiry = {

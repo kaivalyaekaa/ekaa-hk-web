@@ -3,11 +3,16 @@ import Link from "next/link";
 import { siteSettings } from "@/content/siteSettings";
 import styles from "./DetailBanner.module.css";
 
+export type Crumb = { label: string; href?: string };
+
 type Props = {
-  familyLabel: string;      // "Hypnotherapy"
-  familyHref: string;       // "/hypnotherapy"
-  levelLabel: string;       // "Level 1"
-  title: string;            // "Level 1: Basic Course"
+  /**
+   * Full breadcrumb trail, deepest last (e.g. Home · Hypnotherapy · Level 1).
+   * Phone shows the second-to-last label as a "‹ Back" link (or "‹ Home" when
+   * there are only two entries).
+   */
+  breadcrumb: Crumb[];
+  title: string;
   description: string;
   factChips: string[];
 };
@@ -21,8 +26,9 @@ function WhatsAppIcon() {
   );
 }
 
-export function DetailBanner({ familyLabel, familyHref, levelLabel, title, description, factChips }: Props) {
+export function DetailBanner({ breadcrumb, title, description, factChips }: Props) {
   const wa = `https://wa.me/${siteSettings.whatsappNumber}`;
+  const back = breadcrumb.length >= 2 ? breadcrumb[breadcrumb.length - 2] : breadcrumb[0];
   return (
     <section className={styles.band} aria-labelledby="detail-h1">
       <div className={styles.imageWrap}>
@@ -40,15 +46,22 @@ export function DetailBanner({ familyLabel, familyHref, levelLabel, title, descr
       <div className={styles.inner}>
         <nav className={`eyebrow ${styles.breadcrumb}`} aria-label="Breadcrumb">
           <span className={styles.breadcrumbDesktop}>
-            <Link href="/" className={styles.breadcrumbLink}>Home</Link>
-            <span aria-hidden="true"> · </span>
-            <Link href={familyHref} className={styles.breadcrumbLink}>{familyLabel}</Link>
-            <span aria-hidden="true"> · </span>
-            <span>{levelLabel}</span>
+            {breadcrumb.map((c, i) => (
+              <span key={`${c.label}-${i}`}>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                {c.href ? (
+                  <Link href={c.href} className={styles.breadcrumbLink}>{c.label}</Link>
+                ) : (
+                  <span>{c.label}</span>
+                )}
+              </span>
+            ))}
           </span>
-          <Link href={familyHref} className={`${styles.breadcrumbLink} ${styles.breadcrumbMobile}`}>
-            ‹ {familyLabel}
-          </Link>
+          {back?.href && (
+            <Link href={back.href} className={`${styles.breadcrumbLink} ${styles.breadcrumbMobile}`}>
+              ‹ {back.label}
+            </Link>
+          )}
         </nav>
 
         <h1 id="detail-h1" className={styles.title}>{title}</h1>

@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Header } from "@/components/Header/Header";
+import { Footer } from "@/components/Footer/Footer";
+import { BottomBar } from "@/components/BottomBar/BottomBar";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
+import { ProgrammeDetailBody } from "@/components/ProgrammeDetailBody/ProgrammeDetailBody";
+import {
+  getFamily,
+  getProgramme,
+  getProgrammesInFamily,
+  getSessionsForProgramme,
+} from "@/lib/content";
+
+const FAMILY_SLUG = "decode" as const;
+
+type Params = { slug: string };
+
+export function generateStaticParams(): Params[] {
+  return getProgrammesInFamily(FAMILY_SLUG).map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getProgramme(slug, FAMILY_SLUG);
+  if (!p) return {};
+  const url = `/decode/${p.slug}`;
+  return {
+    title: p.seoTitle,
+    description: p.seoDescription,
+    alternates: { canonical: url },
+    openGraph: {
+      url,
+      title: p.seoTitle,
+      description: p.seoDescription,
+      images: ["/assets/media/og-image.jpg"],
+    },
+  };
+}
+
+export default async function DecodeDetailPage({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const family = getFamily(FAMILY_SLUG);
+  const programme = getProgramme(slug, FAMILY_SLUG);
+  if (!family || !programme) notFound();
+  const sessions = getSessionsForProgramme(programme.slug);
+  const url = `/decode/${programme.slug}`;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+      { "@type": "ListItem", position: 2, name: family.navLabel, item: "/decode" },
+      { "@type": "ListItem", position: 3, name: programme.fullName, item: url },
+    ],
+  };
+
+  const courseJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: programme.fullName,
+    description: programme.description,
+    provider: { "@type": "Organization", name: "EKAA Hong Kong" },
+    hasCourseInstance: sessions.map((s) => ({
+      "@type": "CourseInstance",
+      startDate: s.dateStart,
+      endDate: s.dateEnd,
+      courseMode: s.mode === "on-site" ? "onsite" : "online",
+      location: s.venue ?? (s.mode === "virtual" ? "Online" : undefined),
+      offers: s.feeHKD ? { "@type": "Offer", priceCurrency: "HKD", price: s.feeHKD } : undefined,
+    })),
+  };
+
+  return (
+    <>
+      <Header />
+      <main id="main">
+        <ProgrammeDetailBody
+          programme={programme}
+          sourcePage={url}
+          sessions={sessions}
+          breadcrumb={[
+            { label: "Home", href: "/" },
+            { label: family.navLabel, href: "/decode" },
+            { label: programme.shortName },
+          ]}
+        />
+      </main>
+      <Footer />
+      <BottomBar />
+      <WhatsAppFloat />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }} />
+    </>
+  );
+}

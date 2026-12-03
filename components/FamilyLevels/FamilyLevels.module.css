@@ -9,6 +9,27 @@
   gap: 14px;
 }
 
+/* optional section heading above a group (DECODE renders three groups) */
+.sectionHead {
+  padding: 8px 2px 0;
+}
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--hull);
+  line-height: 1.25;
+}
+.sectionLead {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+/* hide the numeral slot but keep the space so columns stay aligned on laptop */
+.numeralHidden { visibility: hidden; }
+
 .level {
   border-radius: 18px;
   background: var(--card);
@@ -175,6 +196,12 @@
     padding: 44px 40px 0;
     gap: 0;
   }
+
+  .sectionHead {
+    padding: 0 0 20px;
+  }
+  .sectionTitle { font-size: 32px; }
+  .sectionLead  { font-size: 17px; margin-top: 6px; }
 
   .level {
     display: grid;

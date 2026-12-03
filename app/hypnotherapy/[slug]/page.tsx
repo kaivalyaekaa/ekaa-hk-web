@@ -4,17 +4,13 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
-import { DetailBanner } from "@/components/DetailBanner/DetailBanner";
-import { ProgrammeInfo } from "@/components/ProgrammeInfo/ProgrammeInfo";
-import { ScheduleTable } from "@/components/ScheduleTable/ScheduleTable";
-import { EnquiryForm } from "@/components/EnquiryForm/EnquiryForm";
+import { ProgrammeDetailBody } from "@/components/ProgrammeDetailBody/ProgrammeDetailBody";
 import {
   getFamily,
   getProgramme,
   getProgrammesInFamily,
   getSessionsForProgramme,
 } from "@/lib/content";
-import styles from "./page.module.css";
 
 const FAMILY_SLUG = "hypnotherapy" as const;
 
@@ -26,7 +22,7 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProgramme(slug);
+  const p = getProgramme(slug, FAMILY_SLUG);
   if (!p) return {};
   const url = `/hypnotherapy/${p.slug}`;
   return {
@@ -45,8 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function LevelDetailPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const family = getFamily(FAMILY_SLUG);
-  const programme = getProgramme(slug);
-  if (!family || !programme || programme.family !== FAMILY_SLUG) notFound();
+  const programme = getProgramme(slug, FAMILY_SLUG);
+  if (!family || !programme) notFound();
   const sessions = getSessionsForProgramme(programme.slug);
 
   const url = `/hypnotherapy/${programme.slug}`;
@@ -86,30 +82,16 @@ export default async function LevelDetailPage({ params }: { params: Promise<Para
     <>
       <Header />
       <main id="main">
-        <DetailBanner
-          familyLabel={family.navLabel}
-          familyHref="/hypnotherapy"
-          levelLabel={programme.shortName}
-          title={programme.fullName}
-          description={programme.description}
-          factChips={programme.factChips}
+        <ProgrammeDetailBody
+          programme={programme}
+          sourcePage={url}
+          sessions={sessions}
+          breadcrumb={[
+            { label: "Home", href: "/" },
+            { label: family.navLabel, href: "/hypnotherapy" },
+            { label: programme.shortName },
+          ]}
         />
-
-        <ProgrammeInfo
-          learn={programme.learn}
-          benefits={programme.benefits}
-          curriculum={programme.curriculum}
-        />
-
-        <ScheduleTable programme={programme} sessions={sessions} />
-
-        <section id="interest-form" className={styles.formSection}>
-          <EnquiryForm
-            programmeTitle={programme.shortName}
-            programmeSlug={programme.slug}
-            sourcePage={url}
-          />
-        </section>
       </main>
       <Footer />
       <BottomBar />

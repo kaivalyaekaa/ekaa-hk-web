@@ -148,7 +148,10 @@
     max-width: var(--container-inner);
     padding: 48px 40px 0;
     display: grid;
-    grid-template-columns: 1.1fr 1fr 1fr;
+    /* three columns when learn + benefits + curriculum all exist (Hypnotherapy
+       Level 1). Collapses cleanly to two when curriculum is hidden (DECODE,
+       TASSO, Born Again) instead of leaving a dead third column. */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 40px;
     align-items: start;
   }

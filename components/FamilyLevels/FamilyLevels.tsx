@@ -10,6 +10,10 @@ type Props = {
   programmes: Programme[];
   /** URL prefix for the detail-page "Know more →" link, e.g. "/hypnotherapy" */
   detailBase: string;
+  /** Visible section heading (e.g. "DECODE for…"). Omit for the main list. */
+  sectionTitle?: string;
+  /** Optional lead sentence under sectionTitle. */
+  sectionLead?: string;
 };
 
 function PlayDisc({ size }: { size: "sm" | "lg" }) {
@@ -25,12 +29,29 @@ function PlayDisc({ size }: { size: "sm" | "lg" }) {
 }
 
 function tintColour(n: number): string {
-  // rotate through the four cream/lilac/rose/plum tints
   const tints = ["var(--tint-lilac)", "var(--tint-rose)", "var(--tint-plum)", "var(--card)"];
   return tints[(n - 1) % tints.length];
 }
 
-export function FamilyLevels({ programmes, detailBase }: Props) {
+function durationText(p: Programme): string {
+  if (p.durationLabel) return p.durationLabel;
+  const unit = p.durationDays === 1 ? "Day" : "Days";
+  return `${p.durationDays} ${unit}`;
+}
+
+function eyebrowFor(p: Programme): string {
+  const dur = durationText(p);
+  switch (p.kind ?? "level") {
+    case "awareness":
+      return `Free awareness session · ${dur}`;
+    case "masterclass":
+      return `Masterclass · ${dur}`;
+    default:
+      return `${p.shortName} · ${dur}`;
+  }
+}
+
+export function FamilyLevels({ programmes, detailBase, sectionTitle, sectionLead }: Props) {
   // Level 1 open by default on phone/tablet; others closed. Desktop ignores
   // this state via CSS and always shows every section expanded.
   const [openSlugs, setOpenSlugs] = useState<Set<string>>(
@@ -45,15 +66,25 @@ export function FamilyLevels({ programmes, detailBase }: Props) {
       return next;
     });
 
+  if (programmes.length === 0) return null;
+
   return (
-    <section className={styles.wrap} aria-label="Levels">
+    <section className={styles.wrap} aria-label={sectionTitle ?? "Levels"}>
+      {sectionTitle && (
+        <div className={styles.sectionHead}>
+          <h2 className={styles.sectionTitle}>{sectionTitle}</h2>
+          {sectionLead && <p className={styles.sectionLead}>{sectionLead}</p>}
+        </div>
+      )}
       {programmes.map((p, idx) => {
         const open = openSlugs.has(p.slug);
         const mediaTint = tintColour(p.levelNumber || idx + 1);
         const hasImage = Boolean(p.thumbnail);
-        const detailsId = `level-${p.slug}-details`;
+        const detailsId = `level-${p.family}-${p.slug}-details`;
+        const kind = p.kind ?? "level";
+        const showNumeral = kind === "level";
         return (
-          <article key={p.slug} id={`l${p.levelNumber}`} className={styles.level}>
+          <article key={`${p.family}-${p.slug}`} id={`l${p.levelNumber}`} className={styles.level}>
             {/* Mobile card header */}
             <div className={styles.cardHead}>
               <div
@@ -73,26 +104,27 @@ export function FamilyLevels({ programmes, detailBase }: Props) {
                 <PlayDisc size="sm" />
               </div>
               <div className={styles.cardMeta}>
-                <h2 className={styles.cardTitle}>{p.shortName}</h2>
+                <h3 className={styles.cardTitle}>{p.shortName}</h3>
                 <p className={styles.cardSub}>{p.name}</p>
                 <span className={styles.durPill}>
-                  Duration <span className={styles.durValue}>{p.durationDays} {p.durationDays === 1 ? "Day" : "Days"}</span>
+                  Duration <span className={styles.durValue}>{durationText(p)}</span>
                 </span>
               </div>
             </div>
 
             {/* Desktop numeral + eyebrow column */}
             <div className={styles.deskLeft}>
-              <span aria-hidden="true" className={styles.numeral}>
-                {String(p.levelNumber).padStart(2, "0")}
-              </span>
+              {showNumeral ? (
+                <span aria-hidden="true" className={styles.numeral}>
+                  {String(p.levelNumber).padStart(2, "0")}
+                </span>
+              ) : (
+                <span aria-hidden="true" className={`${styles.numeral} ${styles.numeralHidden}`} />
+              )}
               <div className={styles.deskBody}>
-                <p className={styles.deskEyebrow}>
-                  Level {p.levelNumber} · {p.durationDays} {p.durationDays === 1 ? "Day" : "Days"}
-                </p>
-                <h2 className={styles.deskTitle}>{p.name}</h2>
+                <p className={styles.deskEyebrow}>{eyebrowFor(p)}</p>
+                <h3 className={styles.deskTitle}>{p.name}</h3>
 
-                {/* Expandable details — always visible on desktop, toggled on phone */}
                 <div className={styles.details} data-open={open ? "true" : "false"} id={detailsId}>
                   <p className={styles.intro}>{p.cardIntro}</p>
                   {p.cardPoints.length > 0 && (

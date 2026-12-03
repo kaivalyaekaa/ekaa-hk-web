@@ -1,0 +1,73 @@
+# Part 2 build report — ekaa-hk-web
+
+Running log of decisions and problems taken while building Part 2 overnight,
+per the Part 2 brief rule: "decide, note it, and continue". Each group gets
+a section. Content-source review flags and `[EKAA to …]` items are mirrored
+into `CONTENT_NEEDED.md`; this file is just the engineering log.
+
+## Setup (type / helper extensions)
+
+Programme model gained two fields so the DECODE/TASSO/TTP mix all fits one
+template without code branching per family:
+
+- `kind: 'level' | 'awareness' | 'masterclass' | 'extra'` — defaults to
+  `'level'`. Drives both the family-page grouping (Hypnotherapy has levels
+  only; DECODE has three groups; TASSO has modules as levels) and what
+  shows up on `generateStaticParams` for each family's `[slug]` route.
+  Programmes with `kind: 'extra'` (e.g. the L1 Teachers Training Programme)
+  are reachable by direct URL but not listed in the family page grid.
+- `notes?: string` — the Hypnotherapy-only "mandatory one-to-one therapy
+  session after each level" block for L2–L5 per brief §A1 and
+  `hypnotherapy.md`. Hidden on other families. Any India fee line stays out
+  until `notes` is updated by EKAA.
+
+SiteSettings gained:
+
+- `pages?: Record<string, { published: boolean; label?: string; href: string }>` —
+  the single source of truth for header/drawer/footer link visibility and
+  sitemap inclusion (brief §B). Each page component reads this instead of
+  hard-coding its own visibility.
+
+`lib/content.ts` helpers:
+
+- `getProgrammesForFamilyGrid(familySlug, kind)` — filtered + ordered,
+  used by family pages for each visual section.
+- `isPagePublished(key)` — reads the pages table.
+
+Nothing visual changed in this step; the types are backward-compatible
+(`kind` defaults to `'level'`, `notes` is optional).
+
+## Group 1 — DECODE, TASSO, Born Again, L1 TTP, L2-5 content (A1 + A2)
+
+### Routes shipped
+- `/decode` — family page with three groups (four levels, four free awareness sessions, Masterclass). 9 detail pages prerendered under `/decode/[slug]`.
+- `/tasso` — family page with six modules. Six detail pages under `/tasso/[slug]`.
+- `/born-again` — single-route detail page (Home · Born Again breadcrumb, not nested under Hypnotherapy).
+- `/hypnotherapy/level-1-ttp` — direct URL; not listed on `/hypnotherapy` grid (kind='extra' filtered out).
+- Hypnotherapy L2–L5 detail pages now carry full `learn`, `benefits`, and the `notes` block ("mandatory therapy session"); curriculum stays hidden (not published on ekaaindia).
+
+### Architecture decisions
+- **`ProgrammeFamilySlug` gained `'born-again'`.** Keeping Born Again under 'hypnotherapy' was muddy — it meant `/hypnotherapy/[slug]`'s `generateStaticParams` would have produced a dead `/hypnotherapy/born-again` duplicate. Separate family lets the standalone `/born-again` route own the content outright.
+- **Slugs scoped per family.** `hypnotherapy/level-1` and `decode/level-1` collided when `getProgramme(slug)` was global. Added the optional `family` argument; every detail route passes its own, so the lookup can't cross families.
+- **Shared `ProgrammeDetailBody`.** Four routes (Hypnotherapy, DECODE, TASSO, Born Again) render the same body — banner → ProgrammeInfo → optional HealingNote → ScheduleTable → EnquiryForm. Each route passes its breadcrumb trail and the body is agnostic.
+- **`DetailBanner` takes a generic breadcrumb array**, not the old (familyLabel, familyHref, levelLabel) trio. Supports two-crumb trails for standalone pages and three-crumb trails for family-nested ones. Phone back-link uses the second-to-last segment ("‹ Hypnotherapy" on level pages, "‹ Home" on /born-again).
+- **`FamilyLevels` gained kind-aware eyebrows.** Level kind renders "Level N · N Days" with the gold numeral; awareness and masterclass kinds render "Free awareness session · 2 Hours" / "Masterclass · 2 Hours" and hide the numeral (keeps the space so columns align). Phone cards show `shortName` as title regardless.
+- **`ProgrammeInfo` grid: `repeat(auto-fit, minmax(280px, 1fr))`** instead of the hard-coded `1.1fr 1fr 1fr`. Hypnotherapy L1 (3 cards) still fills three columns on laptop; DECODE/TASSO level pages (2 cards, curriculum hidden) collapse cleanly to two instead of leaving a dead third column.
+- **`durationLabel`** optional on Programme. The four DECODE awareness sessions and the Masterclass set `durationDays: 0` + `durationLabel: "2 hours"`; they don't inflate the family's "N days" total but still render a proper duration pill/chip.
+
+### Content decisions
+- **Hypnotherapy L2–L5 prerequisite chips** now read "Requires Level N-1" (Level 2 requires Level 1, Level 3 requires Level 2, etc.) rather than the brief's blanket "Requires Level 1". `hypnotherapy.md` explicitly states "Prerequisite: Level 1" for L2 and Level 2 for L3, etc. — the brief table is shorthand.
+- **SOURCE TYPOs kept verbatim** per the rule "Use the text verbatim; record flags; continue":
+  - DECODE L3 "Improve emotional equality and emotional equality" (duplicated phrase).
+  - DECODE L4 "Release calling programs through 4th-6th chakras" (likely "coding programs").
+  - Both bullets ship on their card + detail page; CONTENT_NEEDED.md flags both.
+- **TASSO opening-band facts** show "6 modules · 30 days" only; the "Post Graduate Diploma" chip is held back until EKAA confirms the HK name (per brief §A2).
+- **Born Again** fact chips are the brief's default `["7 days", "Level 6", "Advanced certificate"]`. No prerequisite chip — ekaaindia lists it as Level 6 but doesn't make L1-5 formal prerequisites; EKAA to confirm.
+
+### Build output
+31 static pages. Build time 1.6 s to compile, 639 ms to generate. Typecheck clean. Screenshots at 390 + 1440 for /decode, /decode/level-1, /tasso, /tasso/module-1, /born-again, /hypnotherapy/level-1-ttp under `screenshots/part2/group1/`.
+
+### Follow-ups raised into CONTENT_NEEDED.md
+L5 health claims (HK Undesirable Medical Advertisements Ordinance), DECODE pricing, awareness-session free-vs-paid in HK, TASSO diploma name, Born Again prerequisite, L2–L5 curriculum lists, thumbnails for L2–L5 + Born Again + L1 TTP.
+
+

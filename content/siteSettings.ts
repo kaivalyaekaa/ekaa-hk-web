@@ -2,8 +2,11 @@ import type { SiteSettings } from "@/lib/types";
 
 // Single source for cross-cutting copy. Stats pre-filled with the figures the
 // approved mockup shows (the global ekaaindia.com totals); EKAA can override
-// per-region here when Hong Kong-specific numbers are ready. Any missing stat
+// per-region when Hong Kong-specific numbers are ready. Any missing stat
 // value hides the whole numbers band — the band only renders if all six are set.
+//
+// `pages` drives header, drawer, footer and sitemap visibility (Part 2 §B).
+// Flipping `published` on a page is a one-line change — no component edits.
 export const siteSettings: SiteSettings = {
   whatsappNumber: "919833402654",
   email: "support@ekaa.global",
@@ -22,5 +25,29 @@ export const siteSettings: SiteSettings = {
     trainers: 70,
     therapists: 457,
     users: 14122,
+  },
+
+  pages: {
+    home:          { href: "/",             label: "Home",         group: "programme", published: true  },
+    decode:        { href: "/decode",       label: "DECODE",       group: "programme", published: true  },
+    hypnotherapy:  { href: "/hypnotherapy", label: "Hypnotherapy", group: "programme", published: true  },
+    tasso:         { href: "/tasso",        label: "TASSO",        group: "programme", published: true  },
+    "born-again":  { href: "/born-again",   label: "Born Again",   group: "programme", published: true  },
+    workshops:     { href: "/workshops",    label: "Workshop",     group: "programme", published: true  },
+
+    about:         { href: "/about",        label: "About EKAA",   group: "ekaa",      published: true  },
+    roadmap:       { href: "/roadmap",      label: "Roadmap",      group: "ekaa",      published: true  },
+    schedule:      { href: "/schedule",     label: "Schedule",     group: "ekaa",      published: true  },
+    contact:       { href: "/contact",      label: "Contact",      group: "ekaa",      published: true  },
+
+    // Published only when real HK entries exist in the matching content file.
+    trainers:      { href: "/trainers",     label: "Trainers",     group: "ekaa",      published: false },
+    therapists:    { href: "/therapists",   label: "Therapists",   group: "ekaa",      published: false },
+    franchisees:   { href: "/franchisees",  label: "Franchisees",  group: "ekaa",      published: false },
+    blog:          { href: "/blog",         label: "Blog",         group: "ekaa",      published: false },
+    books:         { href: "/books",        label: "Books",        group: "ekaa",      published: false },
+
+    privacy:       { href: "/privacy",      label: "Privacy",      group: "legal",     published: true  },
+    terms:         { href: "/terms",        label: "Terms",        group: "legal",     published: true  },
   },
 };

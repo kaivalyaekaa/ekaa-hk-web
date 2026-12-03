@@ -6,7 +6,7 @@ import { testimonials } from "@/content/testimonials";
 import { glimpses } from "@/content/glimpses";
 import { homeIntents } from "@/content/homeIntents";
 import { siteSettings } from "@/content/siteSettings";
-import type { Programme, ProgrammeFamily, ProgrammeFamilySlug, Session, Testimonial } from "@/lib/types";
+import type { PageEntry, Programme, ProgrammeFamily, ProgrammeFamilySlug, ProgrammeKind, Session, Testimonial } from "@/lib/types";
 
 export function getFamily(slug: ProgrammeFamilySlug): ProgrammeFamily | undefined {
   return programmeFamilies.find((f) => f.slug === slug && f.published);
@@ -18,8 +18,23 @@ export function getProgrammesInFamily(slug: ProgrammeFamilySlug): Programme[] {
     .sort((a, b) => a.order - b.order);
 }
 
-export function getProgramme(slug: string): Programme | undefined {
-  return programmes.find((p) => p.slug === slug && p.published);
+// Family-page grid view: filters by kind so each visual group pulls just its
+// members. Hypnotherapy renders only 'level'; DECODE renders three sections
+// (level / awareness / masterclass); TASSO renders 'level' (its 6 modules).
+export function getProgrammesForFamilyGrid(
+  slug: ProgrammeFamilySlug,
+  kind: ProgrammeKind = "level"
+): Programme[] {
+  return getProgrammesInFamily(slug).filter((p) => (p.kind ?? "level") === kind);
+}
+
+// Slugs are only unique within a family (hypnotherapy/level-1 and
+// decode/level-1 both exist). Scope every lookup so one route can't accidentally
+// render another's programme.
+export function getProgramme(slug: string, family?: ProgrammeFamilySlug): Programme | undefined {
+  return programmes.find(
+    (p) => p.slug === slug && p.published && (!family || p.family === family)
+  );
 }
 
 export function getSessionsForProgramme(programmeSlug: string): Session[] {
@@ -28,8 +43,11 @@ export function getSessionsForProgramme(programmeSlug: string): Session[] {
     .sort((a, b) => a.dateStart.localeCompare(b.dateStart));
 }
 
+// Sum of durationDays for every published 'level' programme in the family —
+// drives the opening-band "N days" fact. Non-level kinds (awareness,
+// masterclass, extra) don't count toward the career path total.
 export function familyTotalDays(slug: ProgrammeFamilySlug): number {
-  return getProgrammesInFamily(slug).reduce((n, p) => n + p.durationDays, 0);
+  return getProgrammesForFamilyGrid(slug, "level").reduce((n, p) => n + p.durationDays, 0);
 }
 
 export function getTestimonialsForHome(): Testimonial[] {
@@ -39,6 +57,18 @@ export function getTestimonialsForHome(): Testimonial[] {
 export function getTestimonialsForFamily(slug: ProgrammeFamilySlug): Testimonial[] {
   const programmeSlugs = new Set(getProgrammesInFamily(slug).map((p) => p.slug));
   return testimonials.filter((t) => t.programme === slug || programmeSlugs.has(t.programme));
+}
+
+export function getPage(key: string): PageEntry | undefined {
+  return siteSettings.pages[key];
+}
+
+export function isPagePublished(key: string): boolean {
+  return Boolean(siteSettings.pages[key]?.published);
+}
+
+export function getPublishedPagesByGroup(group: PageEntry["group"]): PageEntry[] {
+  return Object.values(siteSettings.pages).filter((p) => p.group === group && p.published);
 }
 
 export { programmes, programmeFamilies, sessions, trainers, testimonials, glimpses, homeIntents, siteSettings };

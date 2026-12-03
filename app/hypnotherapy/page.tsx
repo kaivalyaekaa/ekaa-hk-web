@@ -10,7 +10,7 @@ import { HealingNote } from "@/components/HealingNote/HealingNote";
 import { TestimonialStrip } from "@/components/TestimonialStrip/TestimonialStrip";
 import {
   getFamily,
-  getProgrammesInFamily,
+  getProgrammesForFamilyGrid,
   familyTotalDays,
   getTestimonialsForFamily,
 } from "@/lib/content";
@@ -34,7 +34,9 @@ export const metadata: Metadata = family
 
 export default function HypnotherapyPage() {
   if (!family) notFound();
-  const programmes = getProgrammesInFamily(FAMILY_SLUG);
+  // Only kind='level' shows in the family grid — L1 TTP (kind='extra') is
+  // reachable by direct URL (/hypnotherapy/level-1-ttp) but not listed here.
+  const programmes = getProgrammesForFamilyGrid(FAMILY_SLUG, "level");
   const totalDays = familyTotalDays(FAMILY_SLUG);
   const testimonials = getTestimonialsForFamily(FAMILY_SLUG);
 
