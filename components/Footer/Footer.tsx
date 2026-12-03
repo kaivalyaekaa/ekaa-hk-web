@@ -27,6 +27,26 @@ function InIcon() {
   );
 }
 
+// Columns for the footer links row. Order matches brief §B exactly; any page
+// whose siteSettings.pages[...].published is false is silently dropped.
+const COLUMNS = [
+  {
+    key: "programme",
+    label: "Programmes",
+    keys: ["hypnotherapy", "decode", "tasso", "born-again", "workshops"] as const,
+  },
+  {
+    key: "ekaa",
+    label: "EKAA",
+    keys: ["about", "roadmap", "schedule", "contact"] as const,
+  },
+  {
+    key: "legal",
+    label: "Legal",
+    keys: ["privacy", "terms"] as const,
+  },
+];
+
 export function Footer() {
   const socialItems = [
     { key: "fb", label: "Facebook", url: siteSettings.socials.fb, Icon: FbIcon },
@@ -52,6 +72,13 @@ export function Footer() {
     </ul>
   );
 
+  const nonEmptyColumns = COLUMNS.map((col) => ({
+    ...col,
+    items: col.keys
+      .map((k) => siteSettings.pages[k])
+      .filter((p) => p && p.published),
+  })).filter((col) => col.items.length > 0);
+
   return (
     <footer className={styles.footer}>
       <div className={styles.band}>
@@ -72,7 +99,6 @@ export function Footer() {
             height={80}
             className={styles.logo}
           />
-          {/* vertical rule + email/socials stack appear next to the logo on laptop only */}
           <span className={styles.vrule} aria-hidden="true" />
           <div className={styles.contact}>
             <a
@@ -83,13 +109,31 @@ export function Footer() {
             </a>
             {socialItems.length > 0 && socialList(styles.socialsStack)}
           </div>
-          {/* phone/tablet-only socials — sit opposite the logo in the band row */}
           {socialItems.length > 0 && socialList(styles.socialsBand)}
         </div>
       </div>
 
+      {/* Footer links row — between the scene and the gold rule, per §B */}
+      {nonEmptyColumns.length > 0 && (
+        <nav className={styles.linksRow} aria-label="Footer">
+          <div className={styles.linksInner}>
+            {nonEmptyColumns.map((col) => (
+              <div key={col.key} className={styles.linksCol}>
+                <p className={styles.linksColLabel}>{col.label}</p>
+                <ul className={styles.linksList}>
+                  {col.items.map((p) => (
+                    <li key={p.href}>
+                      <Link href={p.href} className={styles.linksLink}>{p.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </nav>
+      )}
+
       <div className={styles.bottom}>
-        {/* On phone/tablet the email lives here, left-aligned under the band */}
         <a
           href={`mailto:${siteSettings.email}`}
           className={`${styles.email} ${styles.emailMobile}`}
@@ -99,9 +143,15 @@ export function Footer() {
         <div className={styles.copyright}>
           <span>© 2026 EKAA HONG KONG. ALL RIGHTS RESERVED.</span>
           <span className={styles.terms}>
-            <Link href="/terms" className={styles.bottomLink}>TERMS &amp; CONDITIONS</Link>
-            <span aria-hidden="true"> · </span>
-            <Link href="/privacy" className={styles.bottomLink}>PRIVACY POLICY</Link>
+            {siteSettings.pages.terms?.published && (
+              <>
+                <Link href="/terms" className={styles.bottomLink}>TERMS &amp; CONDITIONS</Link>
+                <span aria-hidden="true"> · </span>
+              </>
+            )}
+            {siteSettings.pages.privacy?.published && (
+              <Link href="/privacy" className={styles.bottomLink}>PRIVACY POLICY</Link>
+            )}
           </span>
         </div>
       </div>

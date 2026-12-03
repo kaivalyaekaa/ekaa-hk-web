@@ -84,6 +84,52 @@
 }
 .socialDisc:hover { background: var(--plum-deep); color: #fff; }
 
+/* Links row between the scene and the gold rule — §B */
+.linksRow {
+  max-width: var(--container-phone);
+  margin: 4px auto 0;
+  padding: 0 22px;
+}
+
+.linksInner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 4px;
+}
+
+.linksCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linksColLabel {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.linksList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.linksLink {
+  color: var(--plum);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 0;
+}
+.linksLink:hover { color: var(--plum-deep); text-decoration: underline; }
+
 .bottom {
   max-width: var(--container-phone);
   margin: 0 auto;
@@ -170,6 +216,19 @@
     display: inline-flex;
     font-size: 17px;
   }
+
+  .linksRow {
+    max-width: var(--container-home);
+    padding: 0 40px;
+    margin-top: 0;
+  }
+  .linksInner {
+    flex-direction: row;
+    gap: 48px;
+    padding: 12px 0 18px;
+  }
+  .linksCol { flex: 1; }
+  .linksList { flex-direction: column; gap: 6px; }
 
   .bottom {
     max-width: var(--container-home);

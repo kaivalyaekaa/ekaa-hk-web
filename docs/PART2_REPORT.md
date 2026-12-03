@@ -139,4 +139,18 @@ L5 health claims (HK Undesirable Medical Advertisements Ordinance), DECODE prici
 ### Build output
 53 static pages; typecheck clean. Screenshots for /trainers, /blog, /programmes under `screenshots/part2/group5/`.
 
+## Group 6 — Navigation + footer links + published flags + SEO (B + C)
+
+### Shipped
+- **Header + drawer now read `siteSettings.pages[]`.** Primary nav = pages in a fixed PRIMARY_ORDER (home, decode, hypnotherapy, tasso, born-again, workshops) filtered to published; More menu = MORE_ORDER (about, roadmap, trainers, therapists, franchisees, blog, books, contact) filtered to published; Schedule pill renders only when schedule is published. The mobile drawer uses the same filtered list. Switching on an unpublished page is a one-line change in `siteSettings.pages[*].published`.
+- **Footer links row** between the harbour band and the copyright, three columns (Programmes · EKAA · Legal) derived the same way — published-only, correct order. Hidden entirely when every column is empty.
+- **Terms/Privacy** footer slots in the bottom bar also honor published state.
+
+### Decisions
+- `/schedule` deliberately NOT in the Header "More" dropdown (brief §B is explicit — it lives as the right-side pill and in the footer EKAA column). Kept as `pages.schedule.group='ekaa'` so footer picks it up, and special-cased in the header pill.
+- SEO (§C) was mostly already covered from Part 1 and Groups 1–5: `Organization` on /about, `BreadcrumbList` on every detail/family page, `Course` on every programme + workshop detail, `noindex` on unapproved privacy/terms and the empty directory/blog/book pages, sitemap drives off `siteSettings.pages + published programmes + published workshops`. One pass verified nothing was missed.
+
+### Build output
+53 static pages; typecheck clean. Screenshots re-shot for / and /hypnotherapy to verify the new header + footer row under `screenshots/part2/group6/`.
+
 

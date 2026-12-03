@@ -7,29 +7,26 @@ import { usePathname } from "next/navigation";
 import { siteSettings } from "@/content/siteSettings";
 import styles from "./Header.module.css";
 
-type NavItem = { label: string; href: string; match?: string };
+// The nav is driven entirely by siteSettings.pages[]. Flipping a page's
+// `published` flag is the one change EKAA needs to make to turn it on in the
+// header, drawer, and footer at once.
+const PRIMARY_ORDER = ["home", "decode", "hypnotherapy", "tasso", "born-again", "workshops"] as const;
+const MORE_ORDER = ["about", "roadmap", "trainers", "therapists", "franchisees", "blog", "books", "contact"] as const;
 
-const PRIMARY_NAV: NavItem[] = [
-  { label: "Home", href: "/", match: "home" },
-  { label: "DECODE", href: "/decode", match: "decode" },
-  { label: "Hypnotherapy", href: "/hypnotherapy", match: "hypnotherapy" },
-  { label: "TASSO", href: "/tasso", match: "tasso" },
-  { label: "Born Again", href: "/born-again", match: "born-again" },
-  { label: "Workshop", href: "/workshops", match: "workshops" },
-];
+type NavItem = { label: string; href: string; key: string };
 
-const MORE_NAV: NavItem[] = [
-  { label: "About EKAA", href: "/about" },
-  { label: "Roadmap", href: "/roadmap" },
-  { label: "Trainers", href: "/trainers" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-];
+function buildNav(order: readonly string[]): NavItem[] {
+  return order
+    .map((key) => {
+      const p = siteSettings.pages[key];
+      return p && p.published ? { label: p.label, href: p.href, key } : null;
+    })
+    .filter((x): x is NavItem => x !== null);
+}
 
-function isActive(pathname: string, item: NavItem): boolean {
-  if (item.href === "/") return pathname === "/";
-  return pathname === item.href || pathname.startsWith(`${item.href}/`);
+function isActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function Header() {
@@ -37,13 +34,15 @@ export function Header() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  const primary = buildNav(PRIMARY_ORDER);
+  const more = buildNav(MORE_ORDER);
+  const schedule = siteSettings.pages.schedule;
+
   const closeAll = useCallback(() => {
     setMoreOpen(false);
     setDrawerOpen(false);
   }, []);
-
   useEffect(() => { closeAll(); }, [pathname, closeAll]);
-
   useEffect(() => {
     if (!drawerOpen && !moreOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeAll(); };
@@ -67,10 +66,10 @@ export function Header() {
 
         <nav className={styles.deskNav} aria-label="Primary">
           <ul className={styles.deskList}>
-            {PRIMARY_NAV.map((item) => {
-              const active = isActive(pathname, item);
+            {primary.map((item) => {
+              const active = isActive(pathname, item.href);
               return (
-                <li key={item.href}>
+                <li key={item.key}>
                   <Link
                     href={item.href}
                     className={active ? `${styles.deskLink} ${styles.deskLinkActive}` : styles.deskLink}
@@ -81,40 +80,44 @@ export function Header() {
                 </li>
               );
             })}
-            <li className={styles.moreWrap}>
-              <button
-                type="button"
-                className={styles.deskLink}
-                aria-expanded={moreOpen}
-                aria-haspopup="true"
-                aria-controls="desk-more"
-                onClick={() => setMoreOpen((v) => !v)}
-              >
-                More <span aria-hidden="true">▾</span>
-              </button>
-              {moreOpen && (
-                <ul id="desk-more" className={styles.morePopover} role="menu">
-                  {MORE_NAV.map((item) => (
-                    <li key={item.href} role="none">
-                      <Link href={item.href} className={styles.moreLink} role="menuitem">
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
+            {more.length > 0 && (
+              <li className={styles.moreWrap}>
+                <button
+                  type="button"
+                  className={styles.deskLink}
+                  aria-expanded={moreOpen}
+                  aria-haspopup="true"
+                  aria-controls="desk-more"
+                  onClick={() => setMoreOpen((v) => !v)}
+                >
+                  More <span aria-hidden="true">▾</span>
+                </button>
+                {moreOpen && (
+                  <ul id="desk-more" className={styles.morePopover} role="menu">
+                    {more.map((item) => (
+                      <li key={item.key} role="none">
+                        <Link href={item.href} className={styles.moreLink} role="menuitem">
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            )}
           </ul>
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/schedule" className={`${styles.scheduleDesk} ${styles.actionDesk}`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
-            Schedule
-          </Link>
+          {schedule?.published && (
+            <Link href={schedule.href} className={`${styles.scheduleDesk} ${styles.actionDesk}`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              Schedule
+            </Link>
+          )}
           <a
             href={siteSettings.studentPortalUrl}
             target="_blank"
@@ -129,14 +132,15 @@ export function Header() {
             Login
           </a>
 
-          {/* Phone/tablet controls */}
-          <Link href="/schedule" className={styles.scheduleMobile}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-            </svg>
-            Schedule
-          </Link>
+          {schedule?.published && (
+            <Link href={schedule.href} className={styles.scheduleMobile}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              Schedule
+            </Link>
+          )}
           <a
             href={siteSettings.studentPortalUrl}
             target="_blank"
@@ -173,10 +177,10 @@ export function Header() {
         <div id="mobile-drawer" className={styles.drawer}>
           <nav aria-label="Primary mobile" className={styles.drawerNav}>
             <ul>
-              {[...PRIMARY_NAV, ...MORE_NAV].map((item) => {
-                const active = isActive(pathname, item);
+              {[...primary, ...more].map((item) => {
+                const active = isActive(pathname, item.href);
                 return (
-                  <li key={item.href}>
+                  <li key={item.key}>
                     <Link
                       href={item.href}
                       className={active ? `${styles.drawerLink} ${styles.drawerLinkActive}` : styles.drawerLink}
