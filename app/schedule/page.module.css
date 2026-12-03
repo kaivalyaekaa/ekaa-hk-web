@@ -1,0 +1,72 @@
+.filters {
+  max-width: var(--container-phone);
+  margin: 20px auto 0;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filterGroup { display: flex; flex-direction: column; gap: 8px; }
+
+.filterLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(201, 168, 120, .55);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--plum); color: #fff; border-color: var(--plum); }
+.chip:hover { border-color: var(--plum); }
+
+.emptyWrap {
+  max-width: var(--container-phone);
+  margin: 20px auto 0;
+  padding: 0 22px;
+}
+
+.empty {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--tint-lilac);
+  border-radius: 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.formWrap {
+  max-width: var(--container-phone);
+  margin: 24px auto 0;
+  padding: 0 22px;
+}
+
+@media (min-width: 1024px) {
+  .filters, .emptyWrap, .formWrap {
+    max-width: var(--container-inner);
+    padding: 0 40px;
+  }
+  .filters { margin-top: 36px; flex-direction: row; flex-wrap: wrap; gap: 24px 40px; }
+  .filterGroup { flex: 1; min-width: 260px; }
+  .emptyWrap { margin-top: 36px; }
+  .empty { padding: 22px 26px; font-size: 17px; }
+  .formWrap { margin-top: 36px; }
+}

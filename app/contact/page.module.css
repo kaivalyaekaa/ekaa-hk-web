@@ -1,0 +1,116 @@
+.cols {
+  max-width: var(--container-phone);
+  margin: 20px auto 0;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formCol { }
+
+.panel {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panelTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--hull);
+  line-height: 1.25;
+}
+
+.waBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--whatsapp-link);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 16px;
+}
+.waBtn:hover { background: #0C6933; color: #fff; }
+
+.contactList {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactLine {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contactLabel {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.contactValue {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.link { color: var(--plum); text-decoration: none; }
+.link:hover { color: var(--plum-deep); text-decoration: underline; }
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(106, 29, 4, .14);
+}
+.socialLink { color: var(--plum); font-size: 14px; font-weight: 600; text-decoration: none; }
+.socialLink:hover { color: var(--plum-deep); text-decoration: underline; }
+
+.other {
+  padding-top: 12px;
+  border-top: 1px solid rgba(106, 29, 4, .14);
+}
+.otherLabel {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.otherList { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.otherLink { color: var(--plum); font-size: 14px; text-decoration: none; }
+.otherLink:hover { color: var(--plum-deep); text-decoration: underline; }
+
+@media (min-width: 1024px) {
+  .cols {
+    max-width: var(--container-inner);
+    padding: 0 40px;
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 40px;
+    align-items: start;
+  }
+  .panel { padding: 26px 28px 28px; }
+  .panelTitle { font-size: 22px; }
+}
