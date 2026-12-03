@@ -1,0 +1,226 @@
+/*
+  EKAA Hong Kong — design tokens and resets.
+  Values come straight from docs/BUILD_BRIEF.md §1. Nothing else in the app
+  should reference raw colours or font sizes; everything goes through these.
+*/
+
+:root {
+  --paper:        #FBF7EE;
+  --card:         #F4ECDF;
+  --tint-lilac:   #F4ECF6;
+  --tint-rose:    #F6EDF1;
+  --tint-plum:    #F1E6F2;
+  --plum:         #6E2D79;
+  --plum-deep:    #4A164A;
+  --hull:         #6A1D04;
+  --ink:          #2C2C2A;
+  --secondary:    #6A6258;
+  --sail:         #D36C67;
+  --sail-deep:    #A84B45;
+  --gold:         #C9A878;
+  --gold-light:   #E3C99A;
+  --hairline:     rgba(106, 29, 4, .12);
+  --hairline-strong: rgba(106, 29, 4, .22);
+  --input-border: rgba(106, 29, 4, .2);
+  --whatsapp:     #25D366;
+  --whatsapp-link: #0F7A3D;
+
+  --font-display: var(--font-lora), Georgia, serif;
+  --font-sans:    var(--font-source), system-ui, -apple-system, Segoe UI, sans-serif;
+
+  --radius-pill:     9999px;
+  --radius-input:    12px;
+  --radius-card:     16px;
+  --radius-card-lg:  20px;
+  --radius-card-xl:  24px;
+
+  --container-home:  1320px;
+  --container-inner: 1240px;
+  --container-phone: 720px;
+
+  --header-logo-h-phone: 40px;
+  --header-logo-h-desk:  62px;
+  --bottombar-h:         68px;
+
+  --z-header:    100;
+  --z-bottombar: 150;
+  --z-float:     200;
+  --z-drawer:    300;
+  --z-skip:      400;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.55;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* phone/tablet: reserve space for the fixed bottom tab bar + home indicator */
+@media (max-width: 1023.98px) {
+  body {
+    padding-bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 22px);
+  }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.22;
+  margin: 0;
+}
+
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--plum); text-decoration: none; }
+a:hover { color: var(--plum-deep); }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img, video, svg { display: block; max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* skip link */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-skip);
+  padding: 8px 14px;
+  background: var(--plum);
+  color: #fff;
+  border-bottom-right-radius: 10px;
+  transform: translateY(-120%);
+  transition: transform .18s ease-out;
+}
+.skip-link:focus { transform: translateY(0); color: #fff; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ====================================================== shared primitives */
+
+/* pill button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background .18s ease-out, color .18s ease-out, transform .18s ease-out;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn--primary { background: var(--plum); color: #fff; border: 0; }
+.btn--primary:hover { background: var(--plum-deep); color: #fff; }
+
+.btn--outline {
+  background: transparent;
+  color: var(--plum);
+  border: 1.5px solid var(--plum);
+}
+.btn--outline:hover { background: var(--tint-plum); color: var(--plum-deep); }
+
+.btn--wa {
+  background: var(--whatsapp-link);
+  color: #fff;
+  border: 0;
+}
+.btn--wa:hover { background: #0C6933; color: #fff; }
+
+.btn--small { height: 44px; padding: 0 20px; font-size: 15px; }
+.btn--table { height: 38px; padding: 0 16px; font-size: 14px; }
+
+/* dash bullet lists — no discs */
+.dash-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.dash-list > li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.55;
+}
+.dash-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 14px;
+  height: 1px;
+  background: var(--sail);
+}
+
+/* eyebrow / breadcrumb line */
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+/* gold hairline rule */
+.gold-rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  border: 0;
+  margin: 0;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

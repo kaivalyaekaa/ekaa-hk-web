@@ -1,0 +1,94 @@
+.band {
+  background: var(--plum-deep);
+  color: #fff;
+  margin-top: 36px;
+}
+
+.inner {
+  max-width: var(--container-phone);
+  margin: 0 auto;
+  padding: 36px 22px 40px;
+  text-align: center;
+}
+
+/* small eyebrow above the italic caption — names the scope of the numbers */
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.caption {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(255, 255, 255, .78);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 24px 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: rgba(255, 255, 255, .82);
+}
+
+@media (min-width: 1024px) {
+  .band { margin-top: 96px; }
+
+  .inner {
+    max-width: var(--container-home);
+    padding: 60px 40px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .caption {
+    margin: 0 0 36px;
+    font-size: 19px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 28px 16px;
+  }
+
+  .value {
+    font-size: 46px;
+  }
+
+  .label {
+    font-size: 12px;
+    letter-spacing: .18em;
+  }
+}

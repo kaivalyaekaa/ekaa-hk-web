@@ -1,0 +1,23 @@
+.float {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .float {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    z-index: var(--z-float);
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    background: var(--whatsapp);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, .32);
+    transition: transform .18s ease-out;
+  }
+  .float:hover { transform: translateY(-1px); color: #fff; }
+}

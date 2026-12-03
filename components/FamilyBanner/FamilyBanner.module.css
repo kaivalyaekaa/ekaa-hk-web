@@ -1,0 +1,182 @@
+.band {
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* phone / tablet: image is a 3:1 strip; words sit below in the paper area */
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+}
+
+.image {
+  object-fit: cover;
+  object-position: right 30%;
+}
+
+.overlay { display: none; }
+
+.inner {
+  max-width: var(--container-phone);
+  margin: 0 auto;
+  padding: 20px 22px 0;
+}
+
+.breadcrumb { margin: 0; font-size: 12px; }
+.breadcrumbLink { color: inherit; text-decoration: none; }
+.breadcrumbLink:hover { color: var(--plum); }
+
+.title {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--hull);
+}
+
+.lead {
+  margin: 12px 0 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.facts {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.fact { display: inline-flex; align-items: baseline; gap: 6px; }
+
+.factNumber {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hull);
+}
+
+.factLabel { white-space: nowrap; display: none; }
+.factShort { white-space: nowrap; }
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Phone: single primary CTA. The WA secondary is kept in the DOM but hidden
+   so a tap isn't accidentally triggered; shows from laptop width up. */
+.waBtn { display: none; }
+
+.primaryBtn {
+  height: 46px;
+  justify-content: center;
+}
+
+.keywords {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  color: var(--sail-deep);
+}
+
+@media (min-width: 1024px) {
+  .band {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+  }
+
+  .imageWrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .overlay {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--paper) 0%,
+      rgba(251, 247, 238, .8) 34%,
+      rgba(251, 247, 238, 0) 58%
+    );
+  }
+
+  .inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--container-home);
+    padding: 40px;
+  }
+
+  .breadcrumb { font-size: 13px; }
+
+  .title {
+    margin: 14px 0 0;
+    font-size: 50px;
+    line-height: 1.08;
+  }
+
+  .lead {
+    margin: 16px 0 0;
+    max-width: 50ch;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .facts {
+    margin-top: 26px;
+    gap: 34px;
+    font-size: 14px;
+  }
+
+  .factNumber { font-size: 22px; margin-right: 2px; }
+
+  .factLabel { display: inline; }
+  .factShort { display: none; }
+
+  .actions {
+    margin-top: 26px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .primaryBtn {
+    padding: 0 28px;
+    height: 48px;
+  }
+
+  .waBtn {
+    display: inline-flex;
+    height: 48px;
+    padding: 0 22px;
+  }
+
+  .keywords {
+    margin-top: 22px;
+    font-size: 13px;
+    letter-spacing: .04em;
+  }
+}

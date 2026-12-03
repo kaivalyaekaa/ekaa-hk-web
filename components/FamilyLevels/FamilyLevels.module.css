@@ -1,0 +1,297 @@
+/* ============================ Phone / tablet (< 1024) =================== */
+
+.wrap {
+  max-width: var(--container-phone);
+  margin: 0 auto;
+  padding: 24px 22px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.level {
+  border-radius: 18px;
+  background: var(--card);
+  padding: 18px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardHead {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.thumbSm {
+  position: relative;
+  flex: none;
+  width: 118px;
+  aspect-ratio: 118 / 94;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.thumbImg { object-fit: cover; }
+
+.play {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, .94);
+  color: var(--plum);
+}
+
+.playSm {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  box-shadow: 0 2px 10px rgba(44, 44, 42, .18);
+}
+
+.playLg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -34px 0 0 -34px;
+  box-shadow: 0 4px 16px rgba(44, 44, 42, .18);
+}
+
+.cardMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.cardSub {
+  margin: -6px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+
+.durPill {
+  align-self: flex-start;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(201, 168, 120, .8);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.durValue { color: var(--hull); }
+
+/* desktop columns are kept in the DOM but collapsed to nothing on phone */
+.deskLeft { display: contents; }
+.deskBody { display: contents; }
+.deskEyebrow, .numeral, .deskTitle, .deskMedia { display: none; }
+
+/* the expandable details section — closed by default on phone except level 1 */
+.details[data-open="false"] { display: none; }
+.details[data-open="true"] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.intro {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.learnLabel { display: none; }
+
+.learn { gap: 6px; }
+.learn > li {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--secondary);
+  padding-left: 20px;
+}
+.learn > li::before { top: 12px; width: 12px; }
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(106, 29, 4, .14);
+}
+
+.toggle {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.toggle:hover { color: var(--plum-deep); }
+
+.knowMore {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--plum);
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.knowMore:hover { background: var(--tint-plum); color: var(--plum-deep); }
+
+/* ============================ Laptop / desktop (≥ 1024) ================= */
+
+@media (min-width: 1024px) {
+  .wrap {
+    max-width: var(--container-inner);
+    padding: 44px 40px 0;
+    gap: 0;
+  }
+
+  .level {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 56px;
+    align-items: center;
+    background: none;
+    border-radius: 0;
+    padding: 0 0 36px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .cardHead { display: none; }
+
+  .deskLeft {
+    display: flex;
+    gap: 28px;
+  }
+
+  .numeral {
+    display: block;
+    flex: none;
+    width: 64px;
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 400;
+    line-height: .9;
+    color: var(--gold);
+  }
+
+  .deskBody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .deskEyebrow {
+    display: block;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--sail-deep);
+  }
+
+  .deskTitle {
+    display: block;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.22;
+  }
+
+  /* desktop: always visible, regardless of the phone accordion state */
+  .details,
+  .details[data-open="false"],
+  .details[data-open="true"] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .intro {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .learnLabel {
+    display: block;
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+
+  .learn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 28px;
+  }
+  .learn > li {
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--secondary);
+    padding-left: 22px;
+  }
+  .learn > li::before { top: 13px; width: 14px; }
+
+  .footerRow {
+    padding-top: 6px;
+    border-top: 0;
+    justify-content: flex-start;
+  }
+
+  .toggle { display: none; }
+
+  .knowMore {
+    padding: 0 26px;
+    font-size: 15.5px;
+  }
+
+  .deskMedia {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 44px -30px rgba(74, 22, 74, .45);
+  }
+
+  .deskMediaImg { object-fit: cover; }
+}

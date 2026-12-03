@@ -1,0 +1,193 @@
+/* ============================ Phone / tablet (< 1024) =================== */
+
+.wrap {
+  max-width: var(--container-phone);
+  margin: 0 auto;
+  padding: 28px 22px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.col { display: flex; flex-direction: column; }
+
+.colTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--hull);
+  line-height: 1.22;
+}
+
+.learn {
+  margin-top: 12px;
+  gap: 8px;
+}
+
+.learn > li {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  padding-left: 20px;
+}
+.learn > li::before { top: 11px; width: 12px; }
+
+/* cards — cream accordions on phone */
+.cardCol { padding: 0; }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.cardSub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.toggle {
+  flex: none;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.toggle:hover { color: var(--plum-deep); }
+
+.body[data-open="false"] { display: none; }
+.body[data-open="true"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(106, 29, 4, .14);
+}
+
+.groupLabel {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.points { gap: 5px; }
+.points > li {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  padding-left: 18px;
+}
+.points > li::before { top: 11px; width: 10px; }
+
+.curriculum {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cmItem {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.cmNum {
+  flex: none;
+  width: 22px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--sail-deep);
+}
+
+/* ============================ Laptop / desktop (≥ 1024) ================= */
+
+@media (min-width: 1024px) {
+  .wrap {
+    max-width: var(--container-inner);
+    padding: 48px 40px 0;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .colTitle { font-size: 24px; }
+
+  .learn { margin-top: 14px; gap: 9px; }
+  .learn > li {
+    font-size: 16px;
+    line-height: 1.5;
+    padding-left: 22px;
+  }
+  .learn > li::before { top: 11px; width: 12px; }
+
+  .cardCol { padding: 0; }
+
+  .card {
+    padding: 22px 24px;
+    border-radius: 18px;
+  }
+
+  .cardHeader { display: block; }
+  .cardHeading { gap: 2px; }
+  .cardTitle { font-size: 20px; }
+  .cardSub { font-size: 13px; }
+
+  .toggle { display: none; }
+
+  /* always expanded on laptop regardless of state */
+  .body,
+  .body[data-open="false"],
+  .body[data-open="true"] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .points > li { font-size: 14.5px; }
+}

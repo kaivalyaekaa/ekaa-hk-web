@@ -1,0 +1,40 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-bottombar);
+  height: calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  background: #fff;
+  border-top: 1px solid var(--hairline);
+  box-shadow: 0 -4px 14px rgba(44, 44, 42, .06);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.item:hover { color: var(--plum); }
+
+.itemActive { color: var(--plum); }
+
+.itemChat { color: var(--whatsapp-link); }
+.itemChat:hover { color: #0C6933; }
+
+@media (min-width: 1024px) {
+  .bar { display: none; }
+}

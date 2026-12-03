@@ -1,0 +1,189 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: #fff;
+  box-shadow: 0 1px 0 var(--hairline), 0 2px 8px rgba(44, 44, 42, .05);
+}
+
+/* -------------------------------- Phone / tablet (< 1024) layout */
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 8px 0 16px;
+  max-width: var(--container-home);
+  margin: 0 auto;
+}
+
+.brand { display: flex; align-items: center; text-decoration: none; }
+
+.logo {
+  height: var(--header-logo-h-phone);
+  width: auto;
+  object-fit: contain;
+}
+
+.deskNav { display: none; }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.actionDesk { display: none; }
+
+.scheduleMobile {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--plum);
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.loginIcon {
+  width: 44px;
+  height: 44px;
+  color: var(--plum);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.hamburger {
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.drawer {
+  background: #fff;
+  border-top: 1px solid var(--hairline);
+  box-shadow: 0 10px 20px rgba(44, 44, 42, .08);
+}
+
+.drawerNav ul {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 16px;
+}
+
+.drawerLink {
+  display: block;
+  padding: 14px 22px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+.drawerLinkActive { color: var(--plum); font-weight: 600; }
+
+/* -------------------------------- Laptop / desktop (≥ 1024) layout */
+
+@media (min-width: 1024px) {
+  .inner {
+    height: auto;
+    padding: 14px 40px;
+    gap: 12px 28px;
+    flex-wrap: wrap;
+  }
+
+  .logo { height: var(--header-logo-h-desk); }
+
+  .scheduleMobile, .loginIcon, .hamburger { display: none; }
+
+  .deskNav { display: block; }
+
+  .deskList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    align-items: center;
+    font-size: 15.5px;
+    font-weight: 500;
+  }
+
+  .deskLink {
+    color: var(--ink);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 4px 0;
+    font: inherit;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .deskLink:hover { color: var(--plum); }
+  .deskLinkActive { color: var(--plum); font-weight: 600; }
+
+  .moreWrap { position: relative; }
+
+  .morePopover {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 200px;
+    padding: 8px 0;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px -20px rgba(44, 44, 42, .22);
+    list-style: none;
+    margin: 0;
+  }
+
+  .moreLink {
+    display: block;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .moreLink:hover { background: var(--tint-plum); color: var(--plum-deep); }
+
+  .actions { gap: 12px; }
+
+  .actionDesk { display: inline-flex; }
+
+  .scheduleDesk {
+    height: 42px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    background: var(--tint-lilac);
+    color: var(--plum);
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .loginDesk {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--plum);
+    color: var(--plum);
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    background: transparent;
+  }
+  .loginDesk:hover { background: var(--tint-plum); color: var(--plum-deep); }
+
+  .drawer { display: none; }
+}

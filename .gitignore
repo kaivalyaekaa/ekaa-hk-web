@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+dist/
+.env*
+*.log
+*.tsbuildinfo
+.DS_Store
+.vscode/
+
+# per-user Claude Code allow-list (shared settings go in .claude/settings.json)
+.claude/settings.local.json
+
+# full-page acceptance captures and Lighthouse JSON — regenerate with
+# `node tools/screenshots.mjs --all --clean` and `npx lighthouse ...`
+screenshots/
+lighthouse/
+
+# visitor PII (names, phones, emails from the enquiry form)
+# lives outside public/ so it can never be served
+/data/

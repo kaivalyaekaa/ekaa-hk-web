@@ -1,0 +1,13 @@
+.formSection {
+  max-width: var(--container-phone);
+  margin: 24px auto 0;
+  padding: 0 22px;
+}
+
+@media (min-width: 1024px) {
+  .formSection {
+    max-width: var(--container-inner);
+    margin-top: 40px;
+    padding: 0 40px;
+  }
+}
