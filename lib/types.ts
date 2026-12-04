@@ -62,13 +62,40 @@ export type Programme = {
 export type SessionMode = "on-site" | "virtual";
 export type SessionStatus = "open" | "closed" | "full";
 
+// A single teaching slot. Most sessions have one slot (a day or date range);
+// multi-slot sessions are the virtual ones that run in two evening blocks on
+// the same calendar day (see the mockups' "Slot 1 / Slot 2" rows).
+export type SessionSlot = {
+  dateStart: string;         // ISO date, HKT (inclusive)
+  dateEnd: string;           // ISO date, HKT (inclusive, equals dateStart for single-day)
+  timeStart: string;         // "10:00"
+  timeEnd: string;           // "18:00"
+  mode: SessionMode;
+};
+
 export type Session = {
   id: string;
   programme: string;          // programme slug
-  dateStart: string;          // ISO date, HKT
-  dateEnd: string;            // ISO date, HKT
-  timeStart: string;          // "10:00"
-  timeEnd: string;            // "18:00"
+  // Event label override. When a session's display name differs from the
+  // programme's fullName (e.g. "Decode The Child" instead of "The Child"),
+  // supply `event`; otherwise lib/sessions falls back to programme.fullName.
+  event?: string;
+  // Part 3: one-or-more slots is the canonical source. Older flat fields are
+  // kept (below) so Part 2 components still compile until stages 3 / 5 / 6
+  // migrate them; lib/sessions prefers slots when present.
+  slots?: SessionSlot[];
+  participantsText?: string;  // "Not Limited", "Up to 20", "12 seats"
+  feeText?: string;           // "Free", "HK$ 8,000" — hidden if unset
+  trainerVideoUrl?: string;   // trainer intro video (optional)
+  registrationClosed?: boolean;
+
+  // Legacy flat shape — a single-slot shorthand. Required for now so the Part
+  // 2 ScheduleTable / roadmap JSON-LD keep working; they move to `slots` as
+  // their pages are redesigned.
+  dateStart: string;
+  dateEnd: string;
+  timeStart: string;
+  timeEnd: string;
   timezone: "Asia/Hong_Kong";
   mode: SessionMode;
   venue?: string;
