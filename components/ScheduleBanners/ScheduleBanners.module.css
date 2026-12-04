@@ -1,0 +1,69 @@
+.wrap {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 22px 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card-lg);
+  background: var(--card);
+}
+
+.link { display: block; }
+
+.img { display: block; width: 100%; height: auto; }
+
+/* Phone image (~16:9) visible by default; desktop image hidden until ≥ 700. */
+.imgPhone { display: block; }
+.imgDesk { display: none; }
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: var(--plum);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(28, 25, 23, .18);
+}
+.arrow:hover { background: #fff; color: var(--plum-deep); }
+.arrowLeft { left: 12px; }
+.arrowRight { right: 12px; }
+
+.dots {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(110, 45, 121, .32);
+  cursor: pointer;
+}
+.dot:hover { background: rgba(110, 45, 121, .55); }
+.dotActive { background: var(--plum); }
+
+@media (min-width: 700px) {
+  .imgPhone { display: none; }
+  .imgDesk { display: block; }
+}
+
+@media (min-width: 1024px) {
+  .wrap { padding: 24px 40px 0; }
+  .arrowLeft { left: 20px; }
+  .arrowRight { right: 20px; }
+}
