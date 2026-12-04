@@ -19,3 +19,7 @@ lighthouse/
 # visitor PII (names, phones, emails from the enquiry form)
 # lives outside public/ so it can never be served
 /data/
+
+# Part 3 reference zip — the extracted docs/design-reference/ folder has the
+# same content; keeping the zip out of git stops it sitting in history forever.
+docs/design-reference.zip

@@ -3,7 +3,7 @@
   top: 0;
   z-index: var(--z-header);
   background: #fff;
-  box-shadow: 0 1px 0 var(--hairline), 0 2px 8px rgba(44, 44, 42, .05);
+  box-shadow: 0 1px 0 var(--hairline), 0 2px 8px rgba(28, 25, 23, .04);
 }
 
 /* -------------------------------- Phone / tablet (< 1024) layout */
@@ -71,7 +71,7 @@
 .drawer {
   background: #fff;
   border-top: 1px solid var(--hairline);
-  box-shadow: 0 10px 20px rgba(44, 44, 42, .08);
+  box-shadow: 0 10px 20px rgba(28, 25, 23, .08);
 }
 
 .drawerNav ul {
@@ -90,6 +90,20 @@
   border-bottom: 1px solid var(--hairline);
 }
 .drawerLinkActive { color: var(--plum); font-weight: 600; }
+
+.drawerSub {
+  padding: 4px 0 8px !important;
+  background: var(--tint-lilac);
+  border-bottom: 1px solid var(--hairline);
+}
+.drawerSubLink {
+  display: block;
+  padding: 10px 40px;
+  color: var(--ink);
+  font-size: 15px;
+  font-family: var(--font-display);
+  text-decoration: none;
+}
 
 /* -------------------------------- Laptop / desktop (≥ 1024) layout */
 
@@ -110,13 +124,14 @@
   .deskList {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 26px;
+    gap: 6px 34px;
     align-items: center;
     font-size: 15.5px;
     font-weight: 500;
   }
 
   .deskLink {
+    position: relative;
     color: var(--ink);
     text-decoration: none;
     background: none;
@@ -125,35 +140,154 @@
     font: inherit;
     cursor: pointer;
     line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .deskLink:hover { color: var(--plum); }
   .deskLinkActive { color: var(--plum); font-weight: 600; }
+  .deskLinkActive::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 18px;
+    bottom: -8px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--plum);
+  }
+  /* Underline reaches the whole label when there is no chevron. */
+  .deskLink:not([aria-expanded]).deskLinkActive::after { right: 0; }
 
-  .moreWrap { position: relative; }
+  .chev { font-size: .85em; line-height: 1; }
+
+  .menuWrap { position: relative; }
+
+  .panel {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 980px;
+    max-width: calc(100vw - 48px);
+    display: grid;
+    grid-template-columns: 1fr 1fr 280px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow:
+      0 40px 80px -40px rgba(74, 22, 74, .55),
+      0 0 0 1px var(--hairline);
+  }
+
+  .panelCol {
+    padding: 28px 30px 26px;
+  }
+  .panelColDivided { border-left: 1px solid var(--hairline); }
+
+  .panelEyebrow {
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--plum);
+  }
+  .panelEyebrowHeal { color: var(--sail-deep); }
+
+  .panelList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .panelItem {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    margin: 0 -14px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .panelItem:hover { background: var(--tint-lilac); color: var(--ink); }
+  .panelItemTitle { font-family: var(--font-display); font-size: 18px; }
+  .panelItemSub { font-size: 13.5px; color: var(--secondary); }
+
+  .panelCta {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 26px;
+    background: var(--tint-lilac);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .panelCtaRing1 {
+    position: absolute;
+    right: -50px; top: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 120, .55);
+  }
+  .panelCtaRing2 {
+    position: absolute;
+    right: -15px; top: -15px;
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 120, .35);
+  }
+  .panelCtaEyebrow {
+    position: relative;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--sail-deep);
+  }
+  .panelCtaTitle {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--hull);
+  }
+  .panelCtaMore {
+    position: relative;
+    margin-top: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--plum);
+  }
 
   .morePopover {
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 18px);
     right: 0;
-    min-width: 200px;
-    padding: 8px 0;
-    background: var(--card);
-    border: 1px solid var(--hairline);
-    border-radius: 12px;
-    box-shadow: 0 20px 40px -20px rgba(44, 44, 42, .22);
+    min-width: 220px;
+    padding: 10px 0;
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 24px 48px -24px rgba(74, 22, 74, .45), 0 0 0 1px var(--hairline);
     list-style: none;
     margin: 0;
   }
-
   .moreLink {
     display: block;
-    padding: 10px 18px;
+    padding: 10px 20px;
     font-size: 15px;
     font-weight: 500;
     color: var(--ink);
     text-decoration: none;
   }
-  .moreLink:hover { background: var(--tint-plum); color: var(--plum-deep); }
+  .moreLink:hover { background: var(--tint-lilac); color: var(--plum); }
 
   .actions { gap: 12px; }
 

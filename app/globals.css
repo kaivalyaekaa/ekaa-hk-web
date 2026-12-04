@@ -1,7 +1,9 @@
 /*
   EKAA Hong Kong — design tokens and resets.
-  Values come straight from docs/BUILD_BRIEF.md §1. Nothing else in the app
-  should reference raw colours or font sizes; everything goes through these.
+  Part 1 tokens (BUILD_BRIEF.md §1) are kept for pages that haven't moved to
+  the Part 3 design language yet. Part 3 tokens (BUILD_BRIEF_PART3.md §2) are
+  added below and used by the redesigned pages. Where both describe the same
+  slot — body ink, primary plum, hull, gold — they agree.
 */
 
 :root {
@@ -12,16 +14,22 @@
   --tint-plum:    #F1E6F2;
   --plum:         #6E2D79;
   --plum-deep:    #4A164A;
+  --plum-table:   #55205F;  /* Part 3: schedule table heading bar / active-nav underline */
   --hull:         #6A1D04;
-  --ink:          #2C2C2A;
-  --secondary:    #6A6258;
+  --ink:          #1C1917;  /* Part 3: single body ink (was #2C2C2A) */
+  --secondary:        #6A6258;
+  --secondary-strong: #4A443E;  /* Part 3: hero / landing-lead paragraphs */
   --sail:         #D36C67;
-  --sail-deep:    #A84B45;
+  --sail-deep:    #A84B45;  /* Part 3: eyebrow / "heal yourself" accents */
   --gold:         #C9A878;
   --gold-light:   #E3C99A;
+  --gold-deep:    #B8925A;  /* Part 3: medallion rim / hairlines */
+  --rose-tint:    #FBEAE8;  /* Part 3: "Free" fee pill, DECODE medallion wash */
   --hairline:     rgba(106, 29, 4, .12);
   --hairline-strong: rgba(106, 29, 4, .22);
+  --hairline-ink: rgba(28, 25, 23, .14);     /* Part 3: 1px rules between home start-rows */
   --input-border: rgba(106, 29, 4, .2);
+  --input-under:  rgba(106, 29, 4, .28);     /* Part 3: underline-field border */
   --whatsapp:     #25D366;
   --whatsapp-link: #0F7A3D;
 
@@ -46,6 +54,7 @@
   --z-bottombar: 150;
   --z-float:     200;
   --z-drawer:    300;
+  --z-popup:     350;
   --z-skip:      400;
 }
 
@@ -170,6 +179,80 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
 .btn--small { height: 44px; padding: 0 20px; font-size: 15px; }
 .btn--table { height: 38px; padding: 0 16px; font-size: 14px; }
 
+/* Part 3 button variants — primary pill has a plum gradient + soft shadow,
+   secondary is white with a 1.5px plum outline. Used on the new redesigned
+   pages; Part 1 .btn--primary stays in place for anything not yet rebuilt. */
+.btn--p3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: var(--radius-pill);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  background: linear-gradient(180deg, #7E3B8A 0%, #5C2366 100%);
+  color: #FFFFFF;
+  border: 0;
+  box-shadow:
+    0 18px 28px -16px rgba(92, 35, 102, .7),
+    inset 0 1px 0 rgba(255, 255, 255, .28);
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+}
+.btn--p3:hover { color: #fff; transform: translateY(-1px); }
+.btn--p3:active { transform: translateY(1px); }
+
+.btn--p3-out {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: var(--radius-pill);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  background: #FFFFFF;
+  color: var(--plum);
+  border: 1.5px solid var(--plum);
+  box-shadow: 0 14px 24px -18px rgba(92, 35, 102, .45), inset 0 1px 0 rgba(255, 255, 255, .9);
+  transition: transform .18s ease-out, background .18s ease-out;
+}
+.btn--p3-out:hover { background: var(--tint-plum); color: var(--plum); transform: translateY(-1px); }
+.btn--p3-out:active { transform: translateY(1px); }
+
+.btn--p3-sm { height: 50px; padding: 0 22px; font-size: 15.5px; }
+
+.btn--p3-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--whatsapp);
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px -14px rgba(37, 211, 102, .55);
+  transition: transform .18s ease-out;
+}
+.btn--p3-wa:hover { color: #fff; transform: translateY(-1px); }
+.btn--p3-wa:active { transform: translateY(1px); }
+
 /* dash bullet lists — no discs */
 .dash-list {
   margin: 0;
@@ -205,6 +288,16 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
   color: var(--sail-deep);
 }
 
+/* Part 3 eyebrow — tighter, heavier, used on hero / section headings */
+.eyebrow-p3 {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
 /* gold hairline rule */
 .gold-rule {
   display: block;
@@ -213,6 +306,61 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
   background: var(--gold);
   border: 0;
   margin: 0;
+}
+
+/* Part 3 paper grain overlay — pins to its positioned parent; aria-hidden by
+   convention wherever it is used. Mix-blend multiply means the grain only
+   darkens; it never adds colour the image doesn't already have. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  opacity: .55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .22  0 0 0 .11 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Part 3 underline form field — one-line input with a thin rule under it,
+   no box. Used in the interest form, contact form and schedule search.
+   Keyboard focus moves the underline to plum and darkens the text. */
+.fld-p3 {
+  width: 100%;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--input-under);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+}
+.fld-p3::placeholder { color: #8A8176; }
+.fld-p3:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--plum);
+  border-bottom-width: 1.5px;
+}
+
+.fld-p3-area {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 90px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--input-under);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  resize: vertical;
+}
+.fld-p3-area::placeholder { color: #8A8176; }
+.fld-p3-area:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--plum);
+  border-bottom-width: 1.5px;
 }
 
 /* reduced motion */

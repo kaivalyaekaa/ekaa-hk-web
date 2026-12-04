@@ -1,0 +1,208 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { siteSettings } from "@/content/siteSettings";
+import styles from "./InterestForm.module.css";
+
+export type InterestDropdown = {
+  /** Visible label for screen readers; also shown above the field. */
+  label: string;
+  /** Options; the first option becomes the empty / placeholder entry. */
+  options: Array<{ value: string; label: string }>;
+};
+
+type Props = {
+  /** Used in the heading: "I'm interested in {programmeTitle}". Optional. */
+  programmeTitle?: string;
+  /** Carried into the API payload as `programme`. Optional. */
+  programmeSlug?: string;
+  /** URL used as sourcePage; defaults to the current pathname. */
+  sourcePage?: string;
+  /** First field, when the form is a programme family form (§6). */
+  dropdown?: InterestDropdown;
+  /** Show an optional message field (Contact uses this). */
+  withMessage?: boolean;
+  /** Section heading override; defaults to "I'm interested in {programmeTitle}" or a generic line. */
+  heading?: string;
+};
+
+type Status = "idle" | "submitting" | "success" | "error";
+
+// Reads session hints from the URL fragment ("#interest-form?s=<id>&d=<date>")
+// so a visitor clicking "Enquire" on a specific session row arrives with the
+// form's hidden fields pre-filled.
+function readSessionHints(): { sessionId?: string; sessionDateStart?: string; programme?: string } {
+  if (typeof window === "undefined") return {};
+  const hash = window.location.hash || "";
+  const idx = hash.indexOf("?");
+  if (idx < 0) return {};
+  const params = new URLSearchParams(hash.slice(idx + 1));
+  return {
+    sessionId: params.get("s") || undefined,
+    sessionDateStart: params.get("d") || undefined,
+    programme: params.get("p") || undefined,
+  };
+}
+
+export function InterestForm({
+  programmeTitle,
+  programmeSlug,
+  sourcePage,
+  dropdown,
+  withMessage,
+  heading,
+}: Props) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [message, setMessage] = useState<string | null>(null);
+  const [sessionId, setSessionId] = useState("");
+  const [sessionDate, setSessionDate] = useState("");
+  const [dropdownValue, setDropdownValue] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Pre-fill from the URL fragment on mount and on hashchange. The dropdown
+  // can also be pre-selected from `?p=<slug>` — the Schedule page uses that
+  // when an Enquire button points to a specific row.
+  useEffect(() => {
+    const apply = () => {
+      const hints = readSessionHints();
+      if (hints.sessionId) setSessionId(hints.sessionId);
+      if (hints.sessionDateStart) setSessionDate(hints.sessionDateStart);
+      if (hints.programme && dropdown) setDropdownValue(hints.programme);
+    };
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, [dropdown]);
+
+  const title = heading ?? (programmeTitle
+    ? `I'm interested in ${programmeTitle}`
+    : "Tell us what you're interested in");
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("submitting");
+    setMessage(null);
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get("name") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      // A dropdown value wins over the fixed programmeSlug prop. The dropdown
+      // only appears on family / schedule forms where programmeSlug is unset.
+      programme: dropdown ? (dropdownValue || undefined) : programmeSlug,
+      sourcePage: sourcePage ?? (typeof window !== "undefined" ? window.location.pathname : "/"),
+      sessionId: sessionId || undefined,
+      sessionDateStart: sessionDate || undefined,
+    };
+
+    if (!payload.name || !payload.phone || !payload.email) {
+      setStatus("error");
+      setMessage("Please fill in your name, phone and email.");
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setMessage("Something went wrong. Please WhatsApp us instead.");
+    }
+  };
+
+  if (status === "success") {
+    const wa = `https://wa.me/${siteSettings.whatsappNumber}`;
+    return (
+      <div className={styles.wrap} role="status" aria-live="polite">
+        <h2 className={styles.title}>Thank you — we&rsquo;ll be in touch.</h2>
+        <p className={styles.success}>
+          Our team will follow up with dates and details. For a faster reply, you can also{" "}
+          <a href={wa} target="_blank" rel="noopener noreferrer" className={styles.waLink}>WhatsApp us</a>.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form className={styles.wrap} ref={formRef} onSubmit={onSubmit} noValidate>
+      <h2 className={styles.title}>{title}</h2>
+      {sessionId && (
+        <p className={styles.sessionLine}>
+          About the session on <strong>{sessionDate}</strong>.
+        </p>
+      )}
+
+      <div className={styles.grid}>
+        {dropdown && (
+          <label className={`${styles.field} ${styles.fieldFull}`}>
+            <span className={styles.label}>{dropdown.label}</span>
+            <select
+              name="programmeChoice"
+              className="fld-p3"
+              value={dropdownValue}
+              onChange={(e) => setDropdownValue(e.target.value)}
+              required
+            >
+              <option value="" disabled>Select…</option>
+              {dropdown.options.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          </label>
+        )}
+
+        <label className={styles.field}>
+          <span className={styles.label}>Your name</span>
+          <input name="name" type="text" required autoComplete="name" placeholder="Name" className="fld-p3" />
+        </label>
+        <label className={styles.field}>
+          <span className={styles.label}>Phone or WhatsApp</span>
+          <input name="phone" type="tel" required autoComplete="tel" placeholder="+852" className="fld-p3" />
+        </label>
+        <label className={`${styles.field} ${styles.fieldFull}`}>
+          <span className={styles.label}>Email</span>
+          <input name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" className="fld-p3" />
+        </label>
+
+        {withMessage && (
+          <label className={`${styles.field} ${styles.fieldFull}`}>
+            <span className={styles.label}>Anything you&rsquo;d like to tell us <em className={styles.optional}>(optional)</em></span>
+            <textarea name="message" className="fld-p3-area" rows={3} />
+          </label>
+        )}
+      </div>
+
+      {/* hidden fields — visible in the DOM, carried to the API */}
+      <input type="hidden" name="programmeSlug" value={programmeSlug ?? ""} />
+      <input type="hidden" name="sessionId" value={sessionId} />
+      <input type="hidden" name="sessionDateStart" value={sessionDate} />
+
+      <div className={styles.actions}>
+        <button type="submit" className={`btn--p3 ${styles.submit}`} disabled={status === "submitting"}>
+          {status === "submitting" ? "Sending…" : "Send"}
+        </button>
+        <p className={styles.fineprint}>
+          By sending you agree to be contacted about this programme.{" "}
+          <a href="/privacy" className={styles.privacy}>Privacy</a>
+          {" · Or "}
+          <a
+            href={`https://wa.me/${siteSettings.whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.waLink}
+          >WhatsApp us</a>
+        </p>
+      </div>
+      {status === "error" && message && (
+        <p className={styles.error} role="alert">{message}</p>
+      )}
+    </form>
+  );
+}

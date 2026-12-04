@@ -27,26 +27,10 @@ function InIcon() {
   );
 }
 
-// Columns for the footer links row. Order matches brief §B exactly; any page
-// whose siteSettings.pages[...].published is false is silently dropped.
-const COLUMNS = [
-  {
-    key: "programme",
-    label: "Programmes",
-    keys: ["hypnotherapy", "decode", "tasso", "born-again", "workshops"] as const,
-  },
-  {
-    key: "ekaa",
-    label: "EKAA",
-    keys: ["about", "roadmap", "schedule", "contact"] as const,
-  },
-  {
-    key: "legal",
-    label: "Legal",
-    keys: ["privacy", "terms"] as const,
-  },
-];
-
+// The Part 3 footer is plainer than Part 2's — the brief shows just the
+// artwork band, logo, email, socials, copyright and the two legal links.
+// The earlier "programmes / ekaa / legal" link columns are retired; the
+// Programmes dropdown in the header now covers that navigation.
 export function Footer() {
   const socialItems = [
     { key: "fb", label: "Facebook", url: siteSettings.socials.fb, Icon: FbIcon },
@@ -54,7 +38,10 @@ export function Footer() {
     { key: "in", label: "LinkedIn", url: siteSettings.socials.in, Icon: InIcon },
   ].filter((s) => Boolean(s.url));
 
-  const socialList = (extraClass: string) => (
+  const termsPublished = Boolean(siteSettings.pages.terms?.published);
+  const privacyPublished = Boolean(siteSettings.pages.privacy?.published);
+
+  const renderSocials = (extraClass: string) => (
     <ul className={`${styles.socials} ${extraClass}`}>
       {socialItems.map(({ key, label, url, Icon }) => (
         <li key={key}>
@@ -71,13 +58,6 @@ export function Footer() {
       ))}
     </ul>
   );
-
-  const nonEmptyColumns = COLUMNS.map((col) => ({
-    ...col,
-    items: col.keys
-      .map((k) => siteSettings.pages[k])
-      .filter((p) => p && p.published),
-  })).filter((col) => col.items.length > 0);
 
   return (
     <footer className={styles.footer}>
@@ -100,59 +80,35 @@ export function Footer() {
             className={styles.logo}
           />
           <span className={styles.vrule} aria-hidden="true" />
+          {/* Laptop/desktop: email + socials stacked next to the logo */}
           <div className={styles.contact}>
-            <a
-              href={`mailto:${siteSettings.email}`}
-              className={`${styles.email} ${styles.emailDesktop}`}
-            >
+            <a href={`mailto:${siteSettings.email}`} className={styles.email}>
               {siteSettings.email}
             </a>
-            {socialItems.length > 0 && socialList(styles.socialsStack)}
+            {socialItems.length > 0 && renderSocials(styles.socialsDesk)}
           </div>
-          {socialItems.length > 0 && socialList(styles.socialsBand)}
+          {/* Phone/tablet: socials inline with the logo in the band */}
+          {socialItems.length > 0 && renderSocials(styles.socialsPhone)}
         </div>
       </div>
 
-      {/* Footer links row — between the scene and the gold rule, per §B */}
-      {nonEmptyColumns.length > 0 && (
-        <nav className={styles.linksRow} aria-label="Footer">
-          <div className={styles.linksInner}>
-            {nonEmptyColumns.map((col) => (
-              <div key={col.key} className={styles.linksCol}>
-                <p className={styles.linksColLabel}>{col.label}</p>
-                <ul className={styles.linksList}>
-                  {col.items.map((p) => (
-                    <li key={p.href}>
-                      <Link href={p.href} className={styles.linksLink}>{p.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </nav>
-      )}
-
       <div className={styles.bottom}>
-        <a
-          href={`mailto:${siteSettings.email}`}
-          className={`${styles.email} ${styles.emailMobile}`}
-        >
+        <a href={`mailto:${siteSettings.email}`} className={`${styles.email} ${styles.emailPhone}`}>
           {siteSettings.email}
         </a>
-        <div className={styles.copyright}>
-          <span>© 2026 EKAA HONG KONG. ALL RIGHTS RESERVED.</span>
-          <span className={styles.terms}>
-            {siteSettings.pages.terms?.published && (
-              <>
-                <Link href="/terms" className={styles.bottomLink}>TERMS &amp; CONDITIONS</Link>
-                <span aria-hidden="true"> · </span>
-              </>
-            )}
-            {siteSettings.pages.privacy?.published && (
-              <Link href="/privacy" className={styles.bottomLink}>PRIVACY POLICY</Link>
-            )}
-          </span>
+        <div className={styles.copyBlock}>
+          <span className={styles.copyright}>© 2026 EKAA HONG KONG. ALL RIGHTS RESERVED.</span>
+          {(termsPublished || privacyPublished) && (
+            <span className={styles.legal}>
+              {termsPublished && (
+                <Link href="/terms" className={styles.legalLink}>TERMS &amp; CONDITIONS</Link>
+              )}
+              {termsPublished && privacyPublished && <span aria-hidden="true"> · </span>}
+              {privacyPublished && (
+                <Link href="/privacy" className={styles.legalLink}>PRIVACY POLICY</Link>
+              )}
+            </span>
+          )}
         </div>
       </div>
     </footer>

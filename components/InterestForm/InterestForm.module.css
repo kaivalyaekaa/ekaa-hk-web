@@ -1,0 +1,88 @@
+.wrap {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 0 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.22;
+  color: var(--hull);
+}
+
+.sessionLine {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--secondary-strong);
+}
+
+.grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.optional {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--secondary);
+}
+
+.actions {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.submit {
+  align-self: flex-start;
+  min-width: 180px;
+}
+.submit:disabled { opacity: .7; cursor: default; transform: none; }
+
+.fineprint {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--secondary);
+}
+.privacy { color: var(--plum); }
+.waLink { color: var(--whatsapp-link); font-weight: 600; }
+
+.success {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--secondary-strong);
+}
+.error {
+  margin-top: 14px;
+  color: var(--sail-deep);
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .title { font-size: 32px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .fieldFull { grid-column: 1 / -1; }
+
+  .actions { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
+  .submit { align-self: auto; }
+}

@@ -33,7 +33,8 @@ export const siteSettings: SiteSettings = {
     hypnotherapy:  { href: "/hypnotherapy", label: "Hypnotherapy", group: "programme", published: true  },
     tasso:         { href: "/tasso",        label: "TASSO",        group: "programme", published: true  },
     "born-again":  { href: "/born-again",   label: "Born Again",   group: "programme", published: true  },
-    workshops:     { href: "/workshops",    label: "Workshop",     group: "programme", published: true  },
+    workshops:     { href: "/workshops",    label: "Workshops",    group: "programme", published: true  },
+    programmes:    { href: "/programmes",   label: "Programmes",   group: "programme", published: true  },
 
     about:         { href: "/about",        label: "About EKAA",   group: "ekaa",      published: true  },
     roadmap:       { href: "/roadmap",      label: "Roadmap",      group: "ekaa",      published: true  },

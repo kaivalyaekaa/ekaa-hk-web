@@ -59,7 +59,7 @@ export function BottomBar() {
   const pathname = usePathname() ?? "/";
   const items: Item[] = [
     { key: "home", label: "Home", href: "/" },
-    { key: "programmes", label: "Programmes", href: "/hypnotherapy" },
+    { key: "programmes", label: "Programmes", href: "/programmes" },
     { key: "schedule", label: "Schedule", href: "/schedule" },
     { key: "chat", label: "Chat", href: `https://wa.me/${siteSettings.whatsappNumber}`, external: true, tone: "chat" },
   ];

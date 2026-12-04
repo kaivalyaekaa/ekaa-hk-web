@@ -1,57 +1,111 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteSettings } from "@/content/siteSettings";
 import styles from "./Header.module.css";
 
-// The nav is driven entirely by siteSettings.pages[]. Flipping a page's
-// `published` flag is the one change EKAA needs to make to turn it on in the
-// header, drawer, and footer at once.
-const PRIMARY_ORDER = ["home", "decode", "hypnotherapy", "tasso", "born-again", "workshops"] as const;
-const MORE_ORDER = ["about", "roadmap", "trainers", "therapists", "franchisees", "blog", "books", "contact"] as const;
+// Which siteSettings.pages keys end up in the overflow "More" menu. Programme
+// families don't live here (they're inside the Programmes panel); Schedule
+// and Workshops are their own top-level items. Privacy and Terms stay in the
+// footer. Published flags are respected by the renderer.
+const MORE_ORDER = ["contact", "roadmap", "trainers", "therapists", "franchisees", "blog", "books"] as const;
 
-type NavItem = { label: string; href: string; key: string };
+// Programmes panel: two columns of per-programme entries, each with a short
+// subtitle. The entries point at existing routes; a subtitle that references
+// counts of levels or days comes from the family metadata, not the brief.
+const THERAPIST_ENTRIES = [
+  { key: "hypnotherapy", title: "Integrated Clinical Hypnotherapy", sub: "Levels 1–5 · 26 days" },
+  { key: "born-again",   title: "Born Again",                        sub: "Inner child healing · 7 days" },
+  { key: "tasso",        title: "TASSO",                             sub: "Modules 1–6 · 30 days" },
+] as const;
 
-function buildNav(order: readonly string[]): NavItem[] {
-  return order
-    .map((key) => {
-      const p = siteSettings.pages[key];
-      return p && p.published ? { label: p.label, href: p.href, key } : null;
-    })
-    .filter((x): x is NavItem => x !== null);
-}
+const HEAL_ENTRIES = [
+  { key: "decode",     title: "DECODE",                     sub: "Levels 1–4 · 7 days" },
+  // DECODE awareness sessions live on the DECODE landing; link via a hash so
+  // the page scrolls there once Stage 5 adds that section.
+  { key: "decode",     title: "DECODE awareness sessions",  sub: "Free · 2 hours", hash: "#awareness-sessions" },
+  { key: "workshops",  title: "Workshops & retreats",       sub: "Family Constellation, Hidden Colors and more" },
+] as const;
+
+type PanelItem = { title: string; sub: string; href: string };
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function buildPanel(entries: readonly { key: string; title: string; sub: string; hash?: string }[]): PanelItem[] {
+  return entries
+    .map((e) => {
+      const p = siteSettings.pages[e.key];
+      if (!p || !p.published) return null;
+      return { title: e.title, sub: e.sub, href: `${p.href}${e.hash ?? ""}` };
+    })
+    .filter((x): x is PanelItem => x !== null);
+}
+
+function buildMore(): PanelItem[] {
+  return MORE_ORDER
+    .map((key) => {
+      const p = siteSettings.pages[key];
+      return p && p.published ? { title: p.label, sub: "", href: p.href } : null;
+    })
+    .filter((x): x is PanelItem => x !== null);
+}
+
 export function Header() {
   const pathname = usePathname() ?? "/";
+  const [progOpen, setProgOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const primary = buildNav(PRIMARY_ORDER);
-  const more = buildNav(MORE_ORDER);
-  const schedule = siteSettings.pages.schedule;
-
   const closeAll = useCallback(() => {
+    setProgOpen(false);
     setMoreOpen(false);
     setDrawerOpen(false);
   }, []);
+
   useEffect(() => { closeAll(); }, [pathname, closeAll]);
+
+  const anyOpen = progOpen || moreOpen || drawerOpen;
   useEffect(() => {
-    if (!drawerOpen && !moreOpen) return;
+    if (!anyOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeAll(); };
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (rootRef.current && !rootRef.current.contains(target)) closeAll();
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [drawerOpen, moreOpen, closeAll]);
+    window.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("click", onClick);
+    };
+  }, [anyOpen, closeAll]);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const therapist = buildPanel(THERAPIST_ENTRIES);
+  const heal = buildPanel(HEAL_ENTRIES);
+  const more = buildMore();
+  const schedule = siteSettings.pages.schedule;
+  const programmes = siteSettings.pages.programmes;
+  const workshops = siteSettings.pages.workshops;
+  const about = siteSettings.pages.about;
+  const panelHasAny = therapist.length + heal.length > 0;
+
+  const progPanelActive = pathname === "/programmes"
+    || pathname.startsWith("/hypnotherapy")
+    || pathname.startsWith("/decode")
+    || pathname.startsWith("/tasso")
+    || pathname.startsWith("/born-again");
 
   return (
-    <header className={styles.header} role="banner">
+    <header className={styles.header} role="banner" ref={rootRef}>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand} aria-label="EKAA Hong Kong — home">
           <Image
@@ -66,39 +120,122 @@ export function Header() {
 
         <nav className={styles.deskNav} aria-label="Primary">
           <ul className={styles.deskList}>
-            {primary.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.key}>
-                  <Link
-                    href={item.href}
-                    className={active ? `${styles.deskLink} ${styles.deskLinkActive}` : styles.deskLink}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+            <li>
+              <Link
+                href="/"
+                className={isActive(pathname, "/") ? `${styles.deskLink} ${styles.deskLinkActive}` : styles.deskLink}
+                aria-current={isActive(pathname, "/") ? "page" : undefined}
+              >
+                Home
+              </Link>
+            </li>
+
+            {panelHasAny && (
+              <li className={styles.menuWrap}>
+                <button
+                  type="button"
+                  className={progPanelActive ? `${styles.deskLink} ${styles.deskLinkActive}` : styles.deskLink}
+                  aria-expanded={progOpen}
+                  aria-haspopup="true"
+                  aria-controls="desk-programmes"
+                  onClick={() => { setMoreOpen(false); setProgOpen((v) => !v); }}
+                >
+                  Programmes <span aria-hidden="true" className={styles.chev}>▾</span>
+                </button>
+                {progOpen && (
+                  <div id="desk-programmes" className={styles.panel} role="menu">
+                    <div className={styles.panelCol}>
+                      <p className={styles.panelEyebrow}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M22 10 12 5 2 10l10 5 10-5z" />
+                          <path d="M6 12v5c3 2 9 2 12 0v-5" />
+                        </svg>
+                        Become a therapist
+                      </p>
+                      <ul className={styles.panelList}>
+                        {therapist.map((item) => (
+                          <li key={item.href}>
+                            <Link href={item.href} className={styles.panelItem} role="menuitem">
+                              <span className={styles.panelItemTitle}>{item.title}</span>
+                              {item.sub && <span className={styles.panelItemSub}>{item.sub}</span>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className={`${styles.panelCol} ${styles.panelColDivided}`}>
+                      <p className={`${styles.panelEyebrow} ${styles.panelEyebrowHeal}`}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z" />
+                        </svg>
+                        Heal yourself
+                      </p>
+                      <ul className={styles.panelList}>
+                        {heal.map((item) => (
+                          <li key={item.href}>
+                            <Link href={item.href} className={styles.panelItem} role="menuitem">
+                              <span className={styles.panelItemTitle}>{item.title}</span>
+                              {item.sub && <span className={styles.panelItemSub}>{item.sub}</span>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    {programmes?.published && (
+                      <Link href={programmes.href} className={styles.panelCta} role="menuitem">
+                        <span aria-hidden="true" className={styles.panelCtaRing1} />
+                        <span aria-hidden="true" className={styles.panelCtaRing2} />
+                        <span className={styles.panelCtaEyebrow}>Not sure?</span>
+                        <span className={styles.panelCtaTitle}>See both paths side by side</span>
+                        <span className={styles.panelCtaMore}>All programmes →</span>
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </li>
+            )}
+
+            {workshops?.published && (
+              <li>
+                <Link
+                  href={workshops.href}
+                  className={isActive(pathname, workshops.href) ? `${styles.deskLink} ${styles.deskLinkActive}` : styles.deskLink}
+                  aria-current={isActive(pathname, workshops.href) ? "page" : undefined}
+                >
+                  Workshops
+                </Link>
+              </li>
+            )}
+
+            {about?.published && (
+              <li>
+                <Link
+                  href={about.href}
+                  className={isActive(pathname, about.href) ? `${styles.deskLink} ${styles.deskLinkActive}` : styles.deskLink}
+                  aria-current={isActive(pathname, about.href) ? "page" : undefined}
+                >
+                  About
+                </Link>
+              </li>
+            )}
+
             {more.length > 0 && (
-              <li className={styles.moreWrap}>
+              <li className={styles.menuWrap}>
                 <button
                   type="button"
                   className={styles.deskLink}
                   aria-expanded={moreOpen}
                   aria-haspopup="true"
                   aria-controls="desk-more"
-                  onClick={() => setMoreOpen((v) => !v)}
+                  onClick={() => { setProgOpen(false); setMoreOpen((v) => !v); }}
                 >
-                  More <span aria-hidden="true">▾</span>
+                  More <span aria-hidden="true" className={styles.chev}>▾</span>
                 </button>
                 {moreOpen && (
                   <ul id="desk-more" className={styles.morePopover} role="menu">
                     {more.map((item) => (
-                      <li key={item.key} role="none">
-                        <Link href={item.href} className={styles.moreLink} role="menuitem">
-                          {item.label}
-                        </Link>
+                      <li key={item.href} role="none">
+                        <Link href={item.href} className={styles.moreLink} role="menuitem">{item.title}</Link>
                       </li>
                     ))}
                   </ul>
@@ -177,20 +314,65 @@ export function Header() {
         <div id="mobile-drawer" className={styles.drawer}>
           <nav aria-label="Primary mobile" className={styles.drawerNav}>
             <ul>
-              {[...primary, ...more].map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <li key={item.key}>
-                    <Link
-                      href={item.href}
-                      className={active ? `${styles.drawerLink} ${styles.drawerLinkActive}` : styles.drawerLink}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
+              <li>
+                <Link href="/" className={isActive(pathname, "/") ? `${styles.drawerLink} ${styles.drawerLinkActive}` : styles.drawerLink}>Home</Link>
+              </li>
+              {panelHasAny && programmes?.published && (
+                <li>
+                  <Link
+                    href={programmes.href}
+                    className={progPanelActive ? `${styles.drawerLink} ${styles.drawerLinkActive}` : styles.drawerLink}
+                  >
+                    Programmes
+                  </Link>
+                </li>
+              )}
+              {panelHasAny && (
+                <li>
+                  <ul className={styles.drawerSub}>
+                    {therapist.map((item) => (
+                      <li key={`t-${item.href}`}>
+                        <Link href={item.href} className={styles.drawerSubLink}>{item.title}</Link>
+                      </li>
+                    ))}
+                    {heal.map((item) => (
+                      <li key={`h-${item.href}`}>
+                        <Link href={item.href} className={styles.drawerSubLink}>{item.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )}
+              {workshops?.published && (
+                <li>
+                  <Link
+                    href={workshops.href}
+                    className={isActive(pathname, workshops.href) ? `${styles.drawerLink} ${styles.drawerLinkActive}` : styles.drawerLink}
+                  >
+                    Workshops
+                  </Link>
+                </li>
+              )}
+              {about?.published && (
+                <li>
+                  <Link
+                    href={about.href}
+                    className={isActive(pathname, about.href) ? `${styles.drawerLink} ${styles.drawerLinkActive}` : styles.drawerLink}
+                  >
+                    About
+                  </Link>
+                </li>
+              )}
+              {more.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={isActive(pathname, item.href) ? `${styles.drawerLink} ${styles.drawerLinkActive}` : styles.drawerLink}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>
