@@ -1,0 +1,573 @@
+/* ------------- Hero -------------------------------------------------- */
+
+.hero {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 22px 30px;
+}
+
+.heroEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.eyebrowLine { width: 36px; height: 1px; background: var(--gold); flex: none; }
+
+.heroTitle {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.015em;
+  color: var(--hull);
+}
+.heroTitleItalic { font-style: italic; color: var(--plum); }
+
+.heroLead {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.heroActions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.heroPillTherapist, .heroPillHeal {
+  height: 50px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.heroPillTherapist {
+  background: var(--tint-lilac);
+  color: var(--plum);
+  box-shadow: inset 0 0 0 1px rgba(110, 45, 121, .18);
+}
+.heroPillHeal {
+  background: var(--rose-tint);
+  color: var(--sail-deep);
+  box-shadow: inset 0 0 0 1px rgba(168, 75, 69, .18);
+}
+
+@media (min-width: 1100px) {
+  .hero { padding: 72px 40px 60px; }
+  .heroTitle { font-size: 68px; }
+  .heroLead { font-size: 19px; }
+  .heroActions { margin-top: 28px; gap: 14px; }
+  .heroPillTherapist, .heroPillHeal { height: 54px; padding: 0 28px; font-size: 16px; }
+}
+
+/* ------------- Phone tabs (< 1100px shows only active path) ---------- */
+
+.tabsWrap {
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  max-width: 720px;
+  margin: 8px auto 0;
+  padding: 10px 22px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tab {
+  flex: 1;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabActive { background: var(--tint-lilac); color: var(--plum); }
+
+@media (min-width: 1100px) { .tabsWrap { display: none; } }
+
+/* ------------- Path sections ----------------------------------------- */
+
+.path {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0 56px;
+}
+
+.pathTherapist {
+  background:
+    radial-gradient(760px 420px at calc(50% - 190px) 72%, rgba(251, 243, 228, .95) 0%, rgba(251, 243, 228, 0) 100%),
+    radial-gradient(700px 500px at 12% 70%, rgba(236, 222, 240, .8) 0%, rgba(236, 222, 240, 0) 100%),
+    #F7F0F5;
+}
+
+.pathHeal {
+  background:
+    radial-gradient(560px 440px at 50% 68%, rgba(255, 246, 240, .95) 0%, rgba(255, 246, 240, 0) 100%),
+    linear-gradient(180deg, #F7F0F5 0%, #F9EEEC 14%, #F9EEEC 86%, var(--paper) 100%);
+}
+
+.pathActive { display: block; }
+.pathHiddenPhone { display: none; }
+
+@media (min-width: 1100px) {
+  .path { padding: 80px 0 90px; }
+  .pathActive, .pathHiddenPhone { display: block; }
+}
+
+.pathInner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 22px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1100px) { .pathInner { padding: 0 40px; } }
+
+/* Ornament rings sit behind each path section, bleeding off the viewport
+   edge. Phone size (240x240) is the default, laptop (520x520) at ≥1100px.
+   `max-width: none` opts them out of the globals.css `svg { max-width: 100% }`
+   reset — otherwise the width clamps to the container and only the height
+   stays at 520px, which renders a stretched oval instead of a circle. */
+.ornamentL, .ornamentR {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  max-width: none;
+  pointer-events: none;
+  z-index: 0;
+}
+.ornamentL { left: -120px; top: -60px; }
+.ornamentR { right: -120px; top: -30px; }
+
+@media (min-width: 1100px) {
+  .ornamentL, .ornamentR { width: 520px; height: 520px; }
+  .ornamentL { left: -260px; top: -120px; }
+  .ornamentR { right: -260px; top: -60px; }
+}
+
+.pathEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+.pathEyebrowHeal { color: var(--sail-deep); }
+.eyebrowLineShort { width: 32px; height: 1px; background: var(--gold); }
+
+.pathHead {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--hull);
+}
+.pathHeadItalic { font-style: italic; color: var(--plum); }
+.pathHeadItalicRose { font-style: italic; color: var(--sail-deep); }
+
+@media (min-width: 1100px) { .pathHead { font-size: 50px; } }
+
+.divider { display: block; margin: 18px auto 0; }
+
+.pathLead {
+  margin: 14px auto 0;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+@media (min-width: 1100px) { .pathLead { font-size: 18px; } }
+
+/* ------------- Canvas (SVG + medallions + labels) -------------------- */
+
+.canvas {
+  position: relative;
+  margin: 28px auto 0;
+  width: 100%;
+}
+
+/* phone canvases: 346 wide ratios */
+.canvasP1Phone { aspect-ratio: 346 / 474; max-width: 346px; }
+.canvasP2Phone { aspect-ratio: 346 / 424; max-width: 346px; }
+/* laptop canvases: 1160 wide ratios */
+.canvasP1Lap   { display: none; aspect-ratio: 1160 / 520; max-width: 1160px; margin-top: 56px; }
+.canvasP2Lap   { display: none; aspect-ratio: 1160 / 430; max-width: 1160px; margin-top: 56px; }
+
+@media (min-width: 1100px) {
+  .canvasP1Phone, .canvasP2Phone { display: none; }
+  .canvasP1Lap, .canvasP2Lap { display: block; }
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Label blocks — pixel typography anchored at viewBox-% coordinates. */
+.label {
+  display: block;
+  text-align: center;
+}
+
+.label.labelLeft  { text-align: left; }
+.label.labelRight { text-align: right; }
+
+.labelKicker {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold-deep);
+}
+.labelKickerPlum { color: var(--plum); }
+.labelKickerRose { color: var(--sail-deep); }
+
+.labelTitle {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.labelTitleSmall {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.labelTitleBig {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.labelSub {
+  display: block;
+  margin-top: 6px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--secondary);
+}
+
+.labelLink {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: none;
+}
+.labelLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+.kindPill {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.kindPillGold {
+  background: #FBF3E4;
+  box-shadow: inset 0 0 0 1px rgba(184, 146, 90, .35);
+  color: #8A6A34;
+}
+.kindPillRose {
+  background: var(--rose-tint);
+  box-shadow: inset 0 0 0 1px rgba(201, 96, 90, .3);
+  color: var(--sail-deep);
+}
+
+.orSep {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--gold-deep);
+  text-align: center;
+}
+
+/* Scale label font sizes down on phone — the phone canvas is only 346px wide,
+   same font as laptop would overflow. */
+.canvasP1Phone .labelTitle,
+.canvasP1Phone .labelTitleSmall,
+.canvasP1Phone .labelTitleBig,
+.canvasP2Phone .labelTitle,
+.canvasP2Phone .labelTitleSmall,
+.canvasP2Phone .labelTitleBig {
+  font-size: 18px;
+}
+.canvasP1Phone .labelSub,
+.canvasP2Phone .labelSub { font-size: 13px; }
+.canvasP1Phone .labelKicker,
+.canvasP2Phone .labelKicker { font-size: 14px; }
+.canvasP1Phone .orSep,
+.canvasP2Phone .orSep { font-size: 20px; }
+.canvasP1Phone .kindPill,
+.canvasP2Phone .kindPill { font-size: 11px; padding: 3px 10px; margin-top: 6px; }
+.canvasP1Phone .labelLink,
+.canvasP2Phone .labelLink { font-size: 13px; margin-top: 6px; }
+
+/* ------------- Travelling lights + ripples (ambient) ----------------- */
+
+.gl {
+  position: absolute;
+  left: 0; top: 0;
+  width: 9px; height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  opacity: 0;
+  offset-rotate: 0deg;
+}
+.glGold { box-shadow: 0 0 10px 4px rgba(201, 168, 120, .75), 0 0 2px 1px rgba(201, 168, 120, .9); }
+.glRose { box-shadow: 0 0 10px 4px rgba(211, 108, 103, .75), 0 0 2px 1px rgba(211, 108, 103, .9); }
+
+.gl26 { animation: gl26 14s linear infinite; }
+.gl34 { animation: gl34 14s linear infinite; }
+
+@keyframes gl26 {
+  0%, 26% { offset-distance: 0%; opacity: 0; }
+  28% { opacity: 1; }
+  42% { opacity: 1; }
+  44%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes gl34 {
+  0%, 34% { offset-distance: 0%; opacity: 0; }
+  36% { opacity: 1; }
+  60% { opacity: 1; }
+  62%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+.rip {
+  border-radius: 50%;
+  box-sizing: border-box;
+  opacity: 0;
+  animation: rip 4.6s ease-out infinite;
+  pointer-events: none;
+}
+.ripGold { border: 1px solid rgba(184, 146, 90, .8); }
+.ripRose { border: 1px solid rgba(211, 108, 103, .75); }
+.ripDelay { animation-delay: 2.3s; }
+
+@keyframes rip {
+  0% { transform: scale(.8); opacity: 0; }
+  15% { opacity: .6; }
+  100% { transform: scale(1.62); opacity: 0; }
+}
+
+/* Mandala — the slowly rotating rose petal pattern behind Path Two's
+   DECODE medallion. Positioned as viewBox percentages (phone 360x360 at
+   left:114 top:28 of the 346x424 canvas; laptop 600x600 at left:280 top:-120
+   of the 1160x430 canvas). The inner SVG keeps its viewBox `-104 -104 208
+   208` so the petals scale with the wrapper, and `rotate(360deg) / 180s` on
+   the <svg> gives the slow spin. max-width:none keeps the global SVG reset
+   from squashing it. The reveal is still gated on .inView via .fd17. */
+.mandala {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(circle, #000 24%, transparent 62%);
+          mask: radial-gradient(circle, #000 24%, transparent 62%);
+}
+.mandala > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: .5;
+  animation: mandala-rot 180s linear infinite;
+}
+
+@keyframes mandala-rot { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mandala > svg { animation: none; }
+}
+
+/* ------------- Build sequence (plays once when section is in view) --- */
+
+/* Line draw — gated. `stroke-dashoffset` is animated from 1 to 0 against
+   the normalised `pathLength="1"` attribute on each <path>. */
+.dr5, .dr12, .dr20 {
+  stroke-dasharray: 1;
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .dr5  { animation-name: dr5;  animation-play-state: running; }
+.inView .dr12 { animation-name: dr12; animation-play-state: running; }
+.inView .dr20 { animation-name: dr20; animation-play-state: running; }
+
+@keyframes dr5 {
+  0%, 5%     { stroke-dashoffset: 1;    opacity: 0; }
+  6%         { stroke-dashoffset: .96;  opacity: 1; }
+  17%, 100%  { stroke-dashoffset: 0;    opacity: 1; }
+}
+@keyframes dr12 {
+  0%, 12%    { stroke-dashoffset: 1;    opacity: 0; }
+  13%        { stroke-dashoffset: .96;  opacity: 1; }
+  24%, 100%  { stroke-dashoffset: 0;    opacity: 1; }
+}
+@keyframes dr20 {
+  0%, 20%    { stroke-dashoffset: 1;    opacity: 0; }
+  21%        { stroke-dashoffset: .96;  opacity: 1; }
+  32%, 100%  { stroke-dashoffset: 0;    opacity: 1; }
+}
+
+/* Medallion reveal — scales up from .8 and fades in at the slot time. */
+.pp1, .pp5, .pp16, .pp23, .pp31 {
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .pp1  { animation-name: pp1;  animation-play-state: running; }
+.inView .pp5  { animation-name: pp5;  animation-play-state: running; }
+.inView .pp16 { animation-name: pp16; animation-play-state: running; }
+.inView .pp23 { animation-name: pp23; animation-play-state: running; }
+.inView .pp31 { animation-name: pp31; animation-play-state: running; }
+
+@keyframes pp1  { 0%, 1%  { opacity: 0; transform: scale(.8); } 5%,  100% { opacity: 1; transform: scale(1); } }
+@keyframes pp5  { 0%, 5%  { opacity: 0; transform: scale(.8); } 9%,  100% { opacity: 1; transform: scale(1); } }
+@keyframes pp16 { 0%, 16% { opacity: 0; transform: scale(.8); } 20%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes pp23 { 0%, 23% { opacity: 0; transform: scale(.8); } 27%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes pp31 { 0%, 31% { opacity: 0; transform: scale(.8); } 35%, 100% { opacity: 1; transform: scale(1); } }
+
+/* Text fade-in — gated. */
+.fd2, .fd6, .fd9, .fd17, .fd24, .fd27, .fd32 {
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .fd2  { animation-name: fd2;  animation-play-state: running; }
+.inView .fd6  { animation-name: fd6;  animation-play-state: running; }
+.inView .fd9  { animation-name: fd9;  animation-play-state: running; }
+.inView .fd17 { animation-name: fd17; animation-play-state: running; }
+.inView .fd24 { animation-name: fd24; animation-play-state: running; }
+.inView .fd27 { animation-name: fd27; animation-play-state: running; }
+.inView .fd32 { animation-name: fd32; animation-play-state: running; }
+
+@keyframes fd2  { 0%, 2%  { opacity: 0; transform: translateY(8px); } 6%,  100% { opacity: 1; transform: none; } }
+@keyframes fd6  { 0%, 6%  { opacity: 0; transform: translateY(8px); } 10%, 100% { opacity: 1; transform: none; } }
+@keyframes fd9  { 0%, 9%  { opacity: 0; transform: translateY(8px); } 13%, 100% { opacity: 1; transform: none; } }
+@keyframes fd17 { 0%, 17% { opacity: 0; transform: translateY(8px); } 21%, 100% { opacity: 1; transform: none; } }
+@keyframes fd24 { 0%, 24% { opacity: 0; transform: translateY(8px); } 28%, 100% { opacity: 1; transform: none; } }
+@keyframes fd27 { 0%, 27% { opacity: 0; transform: translateY(8px); } 31%, 100% { opacity: 1; transform: none; } }
+@keyframes fd32 { 0%, 32% { opacity: 0; transform: translateY(8px); } 36%, 100% { opacity: 1; transform: none; } }
+
+/* ------------- Reduced motion: show the finished state, no animation */
+
+@media (prefers-reduced-motion: reduce) {
+  .dr5, .dr12, .dr20 { stroke-dashoffset: 0; opacity: 1; animation: none; }
+  .pp1, .pp5, .pp16, .pp23, .pp31,
+  .fd2, .fd6, .fd9, .fd17, .fd24, .fd27, .fd32 {
+    opacity: 1; transform: none; animation: none;
+  }
+  .gl, .rip { animation: none; opacity: 0; }
+}
+
+/* ------------- Bottom CTAs ------------------------------------------- */
+
+.pathCta {
+  margin: 36px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.pathCtaNote {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--secondary);
+  text-align: center;
+}
+.inlineLink { color: var(--plum); font-weight: 600; text-decoration: none; }
+.inlineLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 1100px) {
+  .pathCta { flex-direction: row; justify-content: center; gap: 28px; }
+}
+
+/* ------------- Closing ---------------------------------------------- */
+
+.closing {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 22px 60px;
+  text-align: center;
+}
+
+.closingHead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--hull);
+}
+.closingHeadItalic { font-style: italic; color: var(--plum); }
+
+.closingLead {
+  margin: 14px auto 0;
+  max-width: 48ch;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--secondary-strong);
+}
+
+.closingActions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (min-width: 1100px) {
+  .closing { padding: 72px 40px 90px; }
+  .closingHead { font-size: 40px; }
+}

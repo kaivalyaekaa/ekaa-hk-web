@@ -1,0 +1,118 @@
+/* When `size` is unset the medallion fills its positioned wrapper so a
+   percentage-sized wrapper scales everything proportionally. The inset values
+   below are percentages of the medallion's own width, so the layered rim /
+   face / inner-ring stay in the same visual proportion at every size. */
+.wrap {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+/* An ambient "breath" pulse on the outer glow — brief §2 lists this under
+   ambient motion that may continue after the build sequence. */
+.glow {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--_glow) 0%, transparent 64%);
+  pointer-events: none;
+  animation: medallion-breath 5s ease-in-out infinite alternate;
+}
+
+@keyframes medallion-breath {
+  from { transform: scale(.92); opacity: .75; }
+  to   { transform: scale(1.12); opacity: 1; }
+}
+
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--_rim);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+}
+
+/* Dashed orbit — used on Path Two medallions in the reference. Reference
+   insets are -16px / -19px on ~160/172px discs, i.e. ~10–11% of the disc,
+   so inset:-10.5% scales correctly at every medallion size. */
+.orbit {
+  position: absolute;
+  inset: -10.5%;
+  border-radius: 50%;
+  border: 1px dashed var(--_orbit);
+  animation: medallion-orbit 70s linear infinite;
+  pointer-events: none;
+}
+@keyframes medallion-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .orbit { animation: none; }
+}
+
+.face {
+  position: absolute;
+  inset: 7.5%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 22%, #FFFFFF 0%, #FFFFFF 22%, var(--_face-tint) 82%);
+  box-shadow:
+    0 24% 44% -24% rgba(74, 22, 74, .5),
+    inset 0 2px 0 rgba(255, 255, 255, .95),
+    inset 0 -16% 26% -12% var(--_face-inner);
+}
+
+.innerRing {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid var(--_inner-ring);
+}
+
+.icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--_icon);
+}
+.icon > svg {
+  width: 40%;
+  height: 40%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation: none; opacity: .85; transform: scale(1.02); }
+}
+
+/* -------------------------- Variants -------------------------- */
+
+.gold {
+  --_rim: conic-gradient(from 210deg, #F3E3BF, #B8925A, #F7EDD3, #C9A878, #EAD5A8, #B8925A, #F3E3BF);
+  --_glow: rgba(201, 168, 120, .24);
+  --_face-tint: #F4ECF6;
+  --_face-inner: rgba(201, 168, 120, .22);
+  --_inner-ring: rgba(201, 168, 120, .5);
+  --_orbit: rgba(201, 168, 120, .6);
+  --_icon: var(--plum);
+}
+
+.rose {
+  --_rim: conic-gradient(from 210deg, #F8DEDA, #D36C67, #FBEAE8, #E39A95, #F3C9C4, #C9605A, #F8DEDA);
+  --_glow: rgba(211, 108, 103, .24);
+  --_face-tint: #FBEAE8;
+  --_face-inner: rgba(211, 108, 103, .22);
+  --_inner-ring: rgba(211, 108, 103, .38);
+  --_orbit: rgba(201, 96, 90, .6);
+  --_icon: var(--sail-deep);
+}
+
+.plum {
+  --_rim: conic-gradient(from 210deg, #E8D8EA, #6E2D79, #F4ECF6, #8E4D97, #D7BFDA, #55205F, #E8D8EA);
+  --_glow: rgba(110, 45, 121, .22);
+  --_face-tint: #F4ECF6;
+  --_face-inner: rgba(110, 45, 121, .22);
+  --_inner-ring: rgba(110, 45, 121, .5);
+  --_orbit: rgba(110, 45, 121, .5);
+  --_icon: var(--plum);
+}
