@@ -1,0 +1,146 @@
+.section {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 22px 0;
+  box-sizing: border-box;
+}
+
+.head { text-align: center; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.title {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.5vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--hull);
+}
+.titleItalic { font-style: italic; color: var(--sail-deep); }
+
+.lead {
+  margin: 14px auto 0;
+  max-width: 54ch;
+  font-size: clamp(15px, 2vw, 17.5px);
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+/* List — hairline-separated rows, no boxes (P3 §2). */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  border-top: 1px solid var(--hairline-ink);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 2px;
+  border-bottom: 1px solid var(--hairline-ink);
+}
+
+.rowBody { min-width: 0; }
+
+.rowKicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.rowTitle {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.22;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rowTitle:hover { color: var(--plum); }
+
+.rowDesc {
+  margin: 8px 0 0;
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--secondary-strong);
+}
+
+.rowLink {
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: none;
+}
+.rowLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Masterclass — a wider closing row with its own emphasis, still no box. */
+.masterclass {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 2px 0;
+  text-align: left;
+}
+
+.mcKicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+
+.mcTitle {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.6vw, 30px);
+  line-height: 1.2;
+  color: var(--hull);
+}
+
+.mcDesc {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--secondary-strong);
+}
+
+@media (min-width: 700px) {
+  .row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .rowLink { white-space: nowrap; }
+
+  .masterclass {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .section { padding: 72px 40px 0; }
+}

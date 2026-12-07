@@ -4,22 +4,26 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
-import { FamilyBanner } from "@/components/FamilyBanner/FamilyBanner";
-import { FamilyLevels } from "@/components/FamilyLevels/FamilyLevels";
+import { DecodeHero } from "@/components/DecodeHero/DecodeHero";
+import { DecodeJourney } from "@/components/DecodeJourney/DecodeJourney";
+import { DecodeOthers } from "@/components/DecodeOthers/DecodeOthers";
 import { TestimonialStrip } from "@/components/TestimonialStrip/TestimonialStrip";
+import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
+import { InterestForm } from "@/components/InterestForm/InterestForm";
 import {
   getFamily,
   getProgrammesForFamilyGrid,
-  familyTotalDays,
   getTestimonialsForFamily,
 } from "@/lib/content";
+import { getUpcomingSessionsByProgrammeSlugs } from "@/lib/sessions";
+import { programmeId } from "@/lib/programmes";
 
 const FAMILY_SLUG = "decode" as const;
 const family = getFamily(FAMILY_SLUG);
 
 export const metadata: Metadata = family
   ? {
-      title: `${family.name} in Hong Kong | EKAA Hong Kong`,
+      title: `${family.name} in Hong Kong`,
       description: family.lead,
       alternates: { canonical: "/decode" },
       openGraph: {
@@ -33,18 +37,30 @@ export const metadata: Metadata = family
 
 export default function DecodePage() {
   if (!family) notFound();
+
   const levels = getProgrammesForFamilyGrid(FAMILY_SLUG, "level");
   const awareness = getProgrammesForFamilyGrid(FAMILY_SLUG, "awareness");
-  const masterclass = getProgrammesForFamilyGrid(FAMILY_SLUG, "masterclass");
-  const totalDays = familyTotalDays(FAMILY_SLUG);
+  const masterclass = getProgrammesForFamilyGrid(FAMILY_SLUG, "masterclass")[0];
   const testimonials = getTestimonialsForFamily(FAMILY_SLUG);
+
+  // All sessions across DECODE's published programmes (levels + awareness
+  // + masterclass), keyed by composite id so Hypnotherapy's Level 1 does
+  // not leak in (Part 4 §A1).
+  const allProgrammes = [...levels, ...awareness, ...(masterclass ? [masterclass] : [])];
+  const sessions = getUpcomingSessionsByProgrammeSlugs(allProgrammes.map(programmeId));
+
+  const dropdownOptions = [
+    ...allProgrammes.map((p) => ({ value: programmeId(p), label: p.fullName })),
+    { value: "", label: "Not sure yet" },
+  ];
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-      { "@type": "ListItem", position: 2, name: family.navLabel, item: "/decode" },
+      { "@type": "ListItem", position: 2, name: "Programmes", item: "/programmes" },
+      { "@type": "ListItem", position: 3, name: family.navLabel, item: "/decode" },
     ],
   };
 
@@ -52,41 +68,31 @@ export default function DecodePage() {
     <>
       <Header />
       <main id="main">
-        <FamilyBanner
-          title={family.headline}
-          lead={family.lead}
-          facts={[
-            { number: String(levels.length), label: "levels", shortLabel: "levels" },
-            { number: String(totalDays), label: "days in total", shortLabel: "days" },
-            { number: String(awareness.length), label: "free awareness sessions", shortLabel: "awareness" },
-          ]}
-          keywords={family.keywords}
-          primaryHref="#l1"
-          primaryLabel="Start with Level 1"
-          breadcrumbLabel={family.navLabel}
-        />
-
-        <FamilyLevels
-          programmes={levels}
+        <DecodeHero />
+        <DecodeJourney programmes={levels} detailBase="/decode" />
+        <DecodeOthers
+          awareness={awareness}
+          masterclass={masterclass}
           detailBase="/decode"
-          sectionTitle="The four levels"
         />
 
-        <FamilyLevels
-          programmes={awareness}
-          detailBase="/decode"
-          sectionTitle="DECODE for…"
-          sectionLead="Free awareness sessions for parents, leaders, doctors and yoga practitioners."
-        />
-
-        <FamilyLevels
-          programmes={masterclass}
-          detailBase="/decode"
-          sectionTitle="The Masterclass"
-          sectionLead="A two-hour overview of the whole DECODE journey."
-        />
-
+        {/* "What people say" renders null when empty (production) */}
         <TestimonialStrip testimonials={testimonials} />
+
+        <section id="enquire" aria-labelledby="decode-interest-h">
+          <InterestForm
+            programmeTitle="DECODE"
+            sourcePage="/decode"
+            dropdown={{ label: "Which level or session are you interested in?", options: dropdownOptions }}
+          />
+        </section>
+
+        <SessionsBlock
+          sessions={sessions}
+          programmeNavLabel={family.navLabel}
+          programmeFullName={family.name}
+          heading="Upcoming DECODE sessions in Hong Kong"
+        />
       </main>
       <Footer />
       <BottomBar />

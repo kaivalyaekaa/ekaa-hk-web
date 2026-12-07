@@ -1,0 +1,180 @@
+.section {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px 22px 0;
+  box-sizing: border-box;
+}
+
+.head { text-align: center; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--hull);
+}
+.titleItalic { font-style: italic; color: var(--sail-deep); }
+
+.divider { display: block; margin: 18px auto 0; }
+
+/* -------- Canvases ---------------------------------------------------- */
+
+.canvas { position: relative; margin: 20px auto 0; width: 100%; }
+
+.canvasPhone { aspect-ratio: 346 / 650; max-width: 346px; }
+.canvasLap   { display: none; aspect-ratio: 1160 / 480; max-width: 1160px; margin-top: 32px; }
+
+@media (min-width: 1100px) {
+  .section { padding: 76px 40px 0; }
+  .canvasPhone { display: none; }
+  .canvasLap { display: block; }
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.medWrap { display: block; text-decoration: none; outline-offset: 4px; }
+.medWrap:focus-visible { outline: 2px solid var(--plum); }
+
+.label { display: block; text-align: center; }
+.labelAlignLeft  { text-align: left; }
+.labelAlignRight { text-align: right; }
+
+.labelKicker {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--sail-deep);
+}
+.labelTitle {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.labelSub {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+.labelLink {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: none;
+}
+.labelLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+.canvasPhone .labelTitle { font-size: 18px; }
+.canvasPhone .labelKicker { font-size: 13.5px; }
+.canvasPhone .labelSub { font-size: 12.5px; }
+.canvasPhone .labelLink { font-size: 13px; }
+
+/* -------- Travelling rose light (ambient) ---------------------------- */
+
+.gl {
+  position: absolute;
+  left: 0; top: 0;
+  width: 9px; height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  opacity: 0;
+  box-shadow: 0 0 10px 4px rgba(211, 108, 103, .75), 0 0 2px 1px rgba(211, 108, 103, .9);
+  offset-rotate: 0deg;
+}
+.gq { animation: gq 14s linear infinite; }
+@keyframes gq {
+  0%, 52% { offset-distance: 0%; opacity: 0; }
+  54% { opacity: 1; }
+  84% { opacity: 1; }
+  86%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* -------- Build sequence (gated on .inView) -------------------------- */
+
+.dq4, .dq16, .dq28 {
+  stroke-dasharray: 1;
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .dq4  { animation-name: dq4;  animation-play-state: running; }
+.inView .dq16 { animation-name: dq16; animation-play-state: running; }
+.inView .dq28 { animation-name: dq28; animation-play-state: running; }
+
+@keyframes dq4  { 0%, 4%  { stroke-dashoffset: 1;   opacity: 0; } 5%  { stroke-dashoffset: .96; opacity: 1; } 13%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes dq16 { 0%, 16% { stroke-dashoffset: 1;   opacity: 0; } 17% { stroke-dashoffset: .96; opacity: 1; } 25%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes dq28 { 0%, 28% { stroke-dashoffset: 1;   opacity: 0; } 29% { stroke-dashoffset: .96; opacity: 1; } 37%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+
+.pq1, .pq14, .pq26, .pq38 {
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .pq1  { animation-name: pq1;  animation-play-state: running; }
+.inView .pq14 { animation-name: pq14; animation-play-state: running; }
+.inView .pq26 { animation-name: pq26; animation-play-state: running; }
+.inView .pq38 { animation-name: pq38; animation-play-state: running; }
+
+@keyframes pq1  { 0%, 1%  { opacity: 0; transform: scale(.8); } 5%,  100% { opacity: 1; transform: scale(1); } }
+@keyframes pq14 { 0%, 14% { opacity: 0; transform: scale(.8); } 18%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes pq26 { 0%, 26% { opacity: 0; transform: scale(.8); } 30%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes pq38 { 0%, 38% { opacity: 0; transform: scale(.8); } 42%, 100% { opacity: 1; transform: scale(1); } }
+
+.fq2, .fq15, .fq27, .fq39 {
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .fq2  { animation-name: fq2;  animation-play-state: running; }
+.inView .fq15 { animation-name: fq15; animation-play-state: running; }
+.inView .fq27 { animation-name: fq27; animation-play-state: running; }
+.inView .fq39 { animation-name: fq39; animation-play-state: running; }
+
+@keyframes fq2  { 0%, 2%  { opacity: 0; transform: translateY(8px); } 6%,  100% { opacity: 1; transform: none; } }
+@keyframes fq15 { 0%, 15% { opacity: 0; transform: translateY(8px); } 19%, 100% { opacity: 1; transform: none; } }
+@keyframes fq27 { 0%, 27% { opacity: 0; transform: translateY(8px); } 31%, 100% { opacity: 1; transform: none; } }
+@keyframes fq39 { 0%, 39% { opacity: 0; transform: translateY(8px); } 43%, 100% { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dq4, .dq16, .dq28 { stroke-dashoffset: 0; opacity: 1; animation: none; }
+  .pq1, .pq14, .pq26, .pq38,
+  .fq2, .fq15, .fq27, .fq39 {
+    opacity: 1; transform: none; animation: none;
+  }
+  .gl { animation: none; opacity: 0; }
+}
