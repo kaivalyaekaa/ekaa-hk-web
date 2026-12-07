@@ -1,185 +1,185 @@
-/* Vision / Mission */
+/* Part 4 §E: hairlines + open space. No cream panels. No director portrait
+   frame (equal treatment with no photos is correct until all three ship). */
 
-.vmSection { margin: 0 0 32px; }
-
-.visuallyHiddenH2 {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+.hero {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 22px 24px;
+  text-align: center;
 }
 
+.title {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.015em;
+  color: var(--hull);
+}
+.titleItalic { font-style: italic; color: var(--plum); }
+
+.lead {
+  margin: 16px auto 0;
+  max-width: 54ch;
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.6;
+  color: var(--secondary-strong);
+}
+
+/* Vision + Mission — two blocks, hairline rule between, not panels. */
+.vmSection {
+  max-width: 1040px;
+  margin: 32px auto 0;
+  padding: 0 22px;
+}
 .vmGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--gold);
+}
+.vmBlock { padding: 24px 0 0; }
+.vmLabel {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+.vmText {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.8vw, 24px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.sectionHead { text-align: center; }
+.sectionTitle {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--hull);
+}
+
+/* Directors — three equal articles, hairline between them. */
+.directorsSection {
+  max-width: 1040px;
+  margin: 72px auto 0;
+  padding: 0 22px;
+}
+.directorsGrid {
+  margin-top: 32px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
 }
-
-.vmPanel {
-  background: var(--card);
-  border-radius: 18px;
-  padding: 20px 22px;
+.director {
+  padding: 32px 0;
+  border-top: 1px solid var(--hairline-ink);
+  max-width: 680px;
 }
-
-.vmLabel {
-  margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .12em;
+.director:last-child { border-bottom: 1px solid var(--hairline-ink); }
+.directorRole {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--sail-deep);
 }
+.directorName {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 28px);
+  color: var(--ink);
+  line-height: 1.2;
+}
+.directorBio {
+  margin: 14px 0 0;
+  font-size: clamp(15.5px, 2vw, 17px);
+  line-height: 1.7;
+  color: var(--ink);
+}
 
-.vmText {
+/* Affiliations — hairline rows, no logos (see PART4_QUESTIONS Q1). */
+.affSection {
+  max-width: 1040px;
+  margin: 72px auto 0;
+  padding: 0 22px;
+}
+.affList {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  border-top: 1px solid var(--gold);
+}
+.affItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 2px;
+  border-bottom: 1px solid var(--hairline-ink);
+}
+.affName {
   margin: 0;
   font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--hull);
-}
-
-/* Shared section title */
-.sectionTitle {
-  margin: 36px 0 18px;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--hull);
-}
-
-/* Directors */
-.directorsSection { }
-
-.director {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--hairline);
-}
-.director:last-child { border-bottom: 0; }
-
-.directorPhoto {
-  width: 160px;
-  height: 190px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--card);
-  position: relative;
-}
-.directorPhotoImg { object-fit: cover; width: 100%; height: 100%; }
-
-.directorBody { }
-
-.directorRole {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--sail-deep);
-}
-
-.directorName {
-  margin: 4px 0 10px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 500;
+  line-height: 1.22;
   color: var(--ink);
 }
-
-.directorBio {
-  margin: 0 0 10px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink);
-}
-
-/* Franchisee teaser row */
-.franchiseeTeaser {
-  background: var(--tint-lilac);
-  border-radius: 16px;
-  padding: 18px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 24px 0;
-}
-.franchiseeTeaser p { margin: 0; font-size: 15px; color: var(--ink); }
-.franchiseeLink {
-  color: var(--plum);
-  font-weight: 600;
-  text-decoration: none;
-  font-size: 14px;
-}
-.franchiseeLink:hover { color: var(--plum-deep); }
-
-/* Affiliations */
-.affSection { }
-
-.affGrid {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.affItem { }
-
-.affName {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
 .affLine {
-  margin: 0 0 6px;
+  margin: 6px 0 0;
   font-size: 15px;
   line-height: 1.55;
-  color: var(--secondary);
+  color: var(--secondary-strong);
 }
-
 .affVisit {
-  font-size: 13.5px;
+  align-self: flex-start;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--plum);
   text-decoration: none;
 }
-.affVisit:hover { color: var(--plum-deep); text-decoration: underline; }
+.affVisit:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
 
-@media (min-width: 1024px) {
-  .vmGrid { flex-direction: row; gap: 24px; }
-  .vmPanel { flex: 1; padding: 26px 28px; }
-  .vmText { font-size: 22px; }
+.franchiseeTeaser {
+  max-width: 1040px;
+  margin: 32px auto 0;
+  padding: 24px 22px;
+  background: var(--tint-lilac);
+  border-radius: var(--radius-card-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.franchiseeLink { color: var(--plum); font-weight: 600; }
 
-  .sectionTitle { font-size: 28px; margin: 48px 0 24px; }
+.cta {
+  max-width: 1040px;
+  margin: 72px auto 0;
+  padding: 0 22px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
 
-  .director {
-    flex-direction: row;
-    gap: 32px;
-    padding: 28px 0;
-    align-items: flex-start;
-  }
-  .directorPhoto {
-    flex: none;
-    width: 220px;
-    height: 260px;
-  }
-  .directorBody { flex: 1; min-width: 0; }
-  .directorName { font-size: 26px; }
-  .directorBio { font-size: 17px; line-height: 1.7; }
+@media (min-width: 700px) {
+  .vmGrid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .vmBlock { padding: 28px 0 0; }
+  .director { max-width: none; }
+  .affItem { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
+  .affVisit { white-space: nowrap; }
+  .cta { flex-direction: row; justify-content: center; gap: 18px; }
+}
 
-  .affGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 32px;
-  }
+@media (min-width: 1100px) {
+  .hero { padding: 72px 40px 32px; }
+  .vmSection, .directorsSection, .affSection, .cta, .franchiseeTeaser { padding-left: 40px; padding-right: 40px; }
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
-import { LongTextBanner } from "@/components/LongTextBanner/LongTextBanner";
-import { LongTextPage, type TocEntry } from "@/components/LongTextPage/LongTextPage";
 import { about } from "@/content/about";
 import { isPagePublished, siteSettings } from "@/lib/content";
 import styles from "./page.module.css";
@@ -25,12 +22,10 @@ export const metadata: Metadata = {
   },
 };
 
-const toc: TocEntry[] = [
-  { id: "vision-mission", title: "Vision and Mission" },
-  { id: "directors",      title: "Meet Our Directors" },
-  { id: "affiliations",   title: "Our Affiliations" },
-];
-
+// Part 4 §E: every director rendered identically (same heading level, same
+// layout, same spacing). Yuvraj's existing yuvraj-kapadia photo is not
+// surfaced here until Abhishek + Priya portraits ship — see docs/
+// PART4_QUESTIONS.md Q2. Unequal treatment is not acceptable.
 export default function AboutPage() {
   const showFranchiseeTeaser = isPagePublished("franchisees");
 
@@ -47,87 +42,85 @@ export default function AboutPage() {
     <>
       <Header />
       <main id="main">
-        <LongTextBanner
-          eyebrow="About EKAA"
-          title="About EKAA"
-          lead="A world where every person lives with emotional clarity, inner peace, and holistic well-being."
-          breadcrumb={[{ label: "Home", href: "/" }, { label: "About" }]}
-        />
-        <LongTextPage toc={toc}>
-          {/* Vision + Mission as two cream panels side by side on laptop, stacked on phone */}
-          <section id="vision-mission" className={styles.vmSection}>
-            <h2 className={styles.visuallyHiddenH2}>Vision and Mission</h2>
-            <div className={styles.vmGrid}>
-              <div className={styles.vmPanel}>
-                <p className={styles.vmLabel}>Vision</p>
-                <p className={styles.vmText}>{about.vision}</p>
-              </div>
-              <div className={styles.vmPanel}>
-                <p className={styles.vmLabel}>Mission</p>
-                <p className={styles.vmText}>{about.mission}</p>
-              </div>
-            </div>
-          </section>
+        <section className={styles.hero} aria-labelledby="about-h1">
+          <p className="eyebrow-p3">About EKAA</p>
+          <h1 id="about-h1" className={styles.title}>About <span className={styles.titleItalic}>EKAA</span></h1>
+          <p className={styles.lead}>
+            A world where every person lives with emotional clarity, inner
+            peace, and holistic well-being.
+          </p>
+        </section>
 
-          {/* Directors */}
-          <section id="directors" className={styles.directorsSection}>
-            <h2 className={styles.sectionTitle}>Meet Our Directors</h2>
+        <section id="vision-mission" className={styles.vmSection} aria-labelledby="vm-h">
+          <h2 id="vm-h" className="sr-only">Vision and Mission</h2>
+          <div className={styles.vmGrid}>
+            <div className={styles.vmBlock}>
+              <p className={styles.vmLabel}>Vision</p>
+              <p className={styles.vmText}>{about.vision}</p>
+            </div>
+            <div className={styles.vmBlock}>
+              <p className={styles.vmLabel}>Mission</p>
+              <p className={styles.vmText}>{about.mission}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="directors" className={styles.directorsSection} aria-labelledby="dir-h">
+          <div className={styles.sectionHead}>
+            <p className="eyebrow-p3">Leadership</p>
+            <h2 id="dir-h" className={styles.sectionTitle}>Meet our <span className={styles.titleItalic}>directors</span></h2>
+          </div>
+          <div className={styles.directorsGrid}>
             {about.directors.map((d) => (
               <article key={d.id} className={styles.director}>
-                {d.photoBase && (
-                  <div className={styles.directorPhoto}>
-                    <Image
-                      src={`/assets/media/${d.photoBase}-600.jpg`}
-                      alt={d.name}
-                      width={220}
-                      height={260}
-                      sizes="(min-width: 1024px) 220px, 160px"
-                      className={styles.directorPhotoImg}
-                    />
-                  </div>
-                )}
-                <div className={styles.directorBody}>
-                  <p className={styles.directorRole}>{d.role}</p>
-                  <h3 className={styles.directorName}>{d.name}</h3>
-                  {d.paragraphs.map((p, i) => (
-                    <p key={i} className={styles.directorBio}>{p}</p>
-                  ))}
-                </div>
+                <p className={styles.directorRole}>{d.role}</p>
+                <h3 className={styles.directorName}>{d.name}</h3>
+                {d.paragraphs.map((p, i) => (
+                  <p key={i} className={styles.directorBio}>{p}</p>
+                ))}
               </article>
             ))}
-          </section>
+          </div>
+        </section>
 
-          {/* Franchisee teaser (only when /franchisees is published) */}
-          {showFranchiseeTeaser && (
-            <aside className={styles.franchiseeTeaser}>
-              <p>{about.franchiseeTeaser}</p>
-              <Link href="/franchisees" className={styles.franchiseeLink}>
-                Explore EKAA Franchisees →
-              </Link>
-            </aside>
-          )}
+        {showFranchiseeTeaser && (
+          <aside className={styles.franchiseeTeaser}>
+            <p>{about.franchiseeTeaser}</p>
+            <Link href="/franchisees" className={styles.franchiseeLink}>
+              Explore EKAA Franchisees →
+            </Link>
+          </aside>
+        )}
 
-          {/* Affiliations */}
-          <section id="affiliations" className={styles.affSection}>
-            <h2 className={styles.sectionTitle}>Our Affiliations</h2>
-            <ul className={styles.affGrid}>
-              {about.affiliations.map((a) => (
-                <li key={a.name} className={styles.affItem}>
+        <section id="affiliations" className={styles.affSection} aria-labelledby="aff-h">
+          <div className={styles.sectionHead}>
+            <p className="eyebrow-p3">In good company</p>
+            <h2 id="aff-h" className={styles.sectionTitle}>Our <span className={styles.titleItalic}>affiliations</span></h2>
+          </div>
+          <ul className={styles.affList}>
+            {about.affiliations.map((a) => (
+              <li key={a.name} className={styles.affItem}>
+                <div>
                   <h3 className={styles.affName}>{a.name}</h3>
                   <p className={styles.affLine}>{a.firstSentence}</p>
-                  <a
-                    href={a.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.affVisit}
-                  >
-                    Visit website ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </LongTextPage>
+                </div>
+                <a
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.affVisit}
+                >
+                  Visit website ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.cta}>
+          <Link href="/programmes" className="btn--p3">Our programmes</Link>
+          <Link href="/contact" className="btn--p3-out">Contact us</Link>
+        </section>
       </main>
       <Footer />
       <BottomBar />
