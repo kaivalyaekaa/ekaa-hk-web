@@ -1,0 +1,79 @@
+.hero {
+  position: relative;
+  min-height: clamp(420px, 60vw, 540px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.banner { object-fit: cover; object-position: right center; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    rgba(251, 247, 238, .82) 28%,
+    rgba(251, 247, 238, 0) 52%
+  );
+}
+
+/* Phone: banner is top, text below. The bottom gradient fades into paper
+   so the text column reads cleanly. */
+.bottomFade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 0%, var(--paper) 100%);
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 56px 22px;
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 9vw, 80px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  color: var(--hull);
+}
+.titleItalic { font-style: italic; color: var(--plum); }
+
+.lead {
+  margin: 20px 0 0;
+  max-width: 40ch;
+  font-size: clamp(16px, 2.4vw, 20.5px);
+  line-height: 1.6;
+  color: var(--secondary-strong);
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (min-width: 1100px) {
+  .hero { min-height: 540px; }
+  .inner { padding: 56px 40px; }
+  .bottomFade { display: none; }
+}

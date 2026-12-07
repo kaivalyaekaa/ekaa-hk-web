@@ -1,0 +1,67 @@
+.section {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 22px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.card {
+  padding-top: 24px;
+  border-top: 1px solid var(--gold);
+}
+
+.cardTitle {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.5vw, 44px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--hull);
+}
+
+.cardLead {
+  margin: 14px 0 20px;
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.55;
+  max-width: 44ch;
+  color: var(--secondary-strong);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.pastLink { color: var(--plum); font-weight: 600; text-decoration: none; }
+.pastLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+.trainersLine {
+  margin: 10px 0 0;
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline-ink);
+}
+.trainersLink {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--plum);
+  text-decoration: none;
+}
+.trainersLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 900px) {
+  .section {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  /* Trainers line spans both columns when present */
+  .trainersLine { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1100px) {
+  .section { padding: 72px 40px 0; }
+}
