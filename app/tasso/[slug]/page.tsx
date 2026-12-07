@@ -81,6 +81,7 @@ export default async function TassoDetailPage({ params }: { params: Promise<Para
           programme={programme}
           sourcePage={url}
           sessions={sessions}
+          programmeNavLabel={family.navLabel}
           breadcrumb={[
             { label: "Home", href: "/" },
             { label: family.navLabel, href: "/tasso" },

@@ -81,6 +81,7 @@ export default async function DecodeDetailPage({ params }: { params: Promise<Par
           programme={programme}
           sourcePage={url}
           sessions={sessions}
+          programmeNavLabel={family.navLabel}
           breadcrumb={[
             { label: "Home", href: "/" },
             { label: family.navLabel, href: "/decode" },

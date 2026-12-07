@@ -65,6 +65,7 @@ export default function BornAgainPage() {
           programme={p}
           sourcePage="/born-again"
           sessions={sessions}
+          programmeNavLabel="Born Again"
           breadcrumb={[
             { label: "Home", href: "/" },
             { label: "Born Again" },

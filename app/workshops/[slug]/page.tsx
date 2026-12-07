@@ -6,7 +6,7 @@ import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { DetailBanner } from "@/components/DetailBanner/DetailBanner";
 import { AccordionSections } from "@/components/AccordionSections/AccordionSections";
-import { EnquiryForm } from "@/components/EnquiryForm/EnquiryForm";
+import { InterestForm } from "@/components/InterestForm/InterestForm";
 import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
 import { workshops } from "@/content/workshops";
 import { getSessionsForProgramme } from "@/lib/content";
@@ -94,7 +94,11 @@ export default async function WorkshopDetailPage({ params }: { params: Promise<P
         />
 
         <section id="interest-form" className={styles.formSection}>
-          <EnquiryForm programmeTitle={w.name} programmeSlug={w.slug} sourcePage={url} />
+          <InterestForm
+            programmeTitle={w.name}
+            programmeSlug={`workshops/${w.slug}`}
+            sourcePage={url}
+          />
         </section>
       </main>
       <Footer />

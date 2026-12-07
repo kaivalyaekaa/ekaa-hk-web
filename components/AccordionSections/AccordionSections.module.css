@@ -7,11 +7,16 @@
   gap: 16px;
 }
 
+/* Part 4 §D: no cream panels. Phone view uses a gold hairline between
+   sections and transparent backgrounds — the collapsible head/body
+   does the visual work, no container needed. */
 .section {
-  background: var(--card);
-  border-radius: 16px;
-  padding: 16px 18px;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--hairline-ink);
+  padding: 18px 2px 0;
 }
+.section:first-child { border-top: 0; padding-top: 0; }
 
 .head {
   display: flex;
@@ -81,7 +86,7 @@
     background: transparent;
     border-radius: 0;
     padding: 0;
-    border-top: 1px solid var(--hairline);
+    border-top: 1px solid var(--gold);
     padding-top: 24px;
   }
   .section:first-child { border-top: 0; padding-top: 0; }
