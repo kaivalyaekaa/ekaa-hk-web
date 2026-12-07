@@ -3,7 +3,6 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
-import { LongTextBanner } from "@/components/LongTextBanner/LongTextBanner";
 import { ContactForm } from "@/components/ContactForm/ContactForm";
 import { siteSettings } from "@/content/siteSettings";
 import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
@@ -30,17 +29,20 @@ const OTHER_EKAA_SITES = [
 ];
 
 export default function ContactPage() {
-
   return (
     <>
       <Header />
       <main id="main">
-        <LongTextBanner
-          eyebrow="Contact Us"
-          title="Contact Us"
-          lead="We'd love to hear from you."
-          breadcrumb={[{ label: "Home", href: "/" }, { label: "Contact" }]}
-        />
+        <section className={styles.hero} aria-labelledby="contact-h1">
+          <p className="eyebrow-p3">Contact Us</p>
+          <h1 id="contact-h1" className={styles.title}>
+            Let&rsquo;s <span className={styles.titleItalic}>talk</span>
+          </h1>
+          <p className={styles.lead}>
+            Tell us where you are, and we&rsquo;ll point you at the next step.
+            WhatsApp, email, or a note through the form — whatever is easiest.
+          </p>
+        </section>
 
         <div className={styles.cols}>
           <div className={styles.formCol}>
@@ -57,7 +59,7 @@ export default function ContactPage() {
             <h2 className={styles.panelTitle}>Other ways to reach us</h2>
 
             {whatsappEnabled() && (
-              <a href={whatsappHref()} {...whatsappAttrs()} className={styles.waBtn}>
+              <a href={whatsappHref()} {...whatsappAttrs()} className="btn--p3-wa">
                 {whatsappLabel()}
               </a>
             )}
