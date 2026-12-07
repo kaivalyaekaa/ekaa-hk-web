@@ -1,0 +1,192 @@
+/* Geometry mirrors HypnotherapyJourney's — same route paths and medallion
+   positions in the reference — but the canvas is 1160x490 (not 1160x500)
+   and labels number "Module N" rather than "Level N". Stylistically
+   identical otherwise; both use the shared dh3/12/21/30/39 draw sequence
+   and ph1/11/20/29/38/47 medallion reveals. */
+
+.section {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px 22px 0;
+  box-sizing: border-box;
+}
+
+.head { text-align: center; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+
+.title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--hull);
+}
+.titleItalic { font-style: italic; color: var(--plum); }
+
+.divider { display: block; margin: 18px auto 0; }
+
+.canvas { position: relative; margin: 20px auto 0; width: 100%; }
+
+.canvasPhone { aspect-ratio: 346 / 788; max-width: 346px; }
+.canvasLap   { display: none; aspect-ratio: 1160 / 490; max-width: 1160px; margin-top: 32px; }
+
+@media (min-width: 1100px) {
+  .section { padding: 76px 40px 0; }
+  .canvasPhone { display: none; }
+  .canvasLap { display: block; }
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.medWrap { display: block; text-decoration: none; outline-offset: 4px; }
+.medWrap:focus-visible { outline: 2px solid var(--plum); }
+
+.label { display: block; text-align: center; }
+.labelAlignLeft  { text-align: left; }
+.labelAlignRight { text-align: right; }
+
+.labelKicker {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--gold-deep);
+}
+.labelTitle {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.labelSub {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+.labelLink {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: none;
+}
+.labelLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+.canvasPhone .labelTitle { font-size: 17px; }
+.canvasPhone .labelKicker { font-size: 13.5px; }
+.canvasPhone .labelSub { font-size: 12.5px; }
+.canvasPhone .labelLink { font-size: 13px; }
+
+.gl {
+  position: absolute;
+  left: 0; top: 0;
+  width: 9px; height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  opacity: 0;
+  box-shadow: 0 0 10px 4px rgba(201, 168, 120, .75), 0 0 2px 1px rgba(201, 168, 120, .9);
+  offset-rotate: 0deg;
+}
+.gh { animation: gh 14s linear infinite; }
+@keyframes gh {
+  0%, 52% { offset-distance: 0%; opacity: 0; }
+  54% { opacity: 1; }
+  84% { opacity: 1; }
+  86%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+.dh3, .dh12, .dh21, .dh30, .dh39 {
+  stroke-dasharray: 1;
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .dh3  { animation-name: dh3;  animation-play-state: running; }
+.inView .dh12 { animation-name: dh12; animation-play-state: running; }
+.inView .dh21 { animation-name: dh21; animation-play-state: running; }
+.inView .dh30 { animation-name: dh30; animation-play-state: running; }
+.inView .dh39 { animation-name: dh39; animation-play-state: running; }
+
+@keyframes dh3  { 0%, 3%  { stroke-dashoffset: 1;   opacity: 0; } 4%  { stroke-dashoffset: .96; opacity: 1; } 12%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes dh12 { 0%, 12% { stroke-dashoffset: 1;   opacity: 0; } 13% { stroke-dashoffset: .96; opacity: 1; } 21%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes dh21 { 0%, 21% { stroke-dashoffset: 1;   opacity: 0; } 22% { stroke-dashoffset: .96; opacity: 1; } 30%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes dh30 { 0%, 30% { stroke-dashoffset: 1;   opacity: 0; } 31% { stroke-dashoffset: .96; opacity: 1; } 39%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes dh39 { 0%, 39% { stroke-dashoffset: 1;   opacity: 0; } 40% { stroke-dashoffset: .96; opacity: 1; } 48%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+
+.ph1, .ph11, .ph20, .ph29, .ph38, .ph47 {
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .ph1  { animation-name: ph1;  animation-play-state: running; }
+.inView .ph11 { animation-name: ph11; animation-play-state: running; }
+.inView .ph20 { animation-name: ph20; animation-play-state: running; }
+.inView .ph29 { animation-name: ph29; animation-play-state: running; }
+.inView .ph38 { animation-name: ph38; animation-play-state: running; }
+.inView .ph47 { animation-name: ph47; animation-play-state: running; }
+
+@keyframes ph1  { 0%, 1%  { opacity: 0; transform: scale(.8); } 5%,  100% { opacity: 1; transform: scale(1); } }
+@keyframes ph11 { 0%, 11% { opacity: 0; transform: scale(.8); } 15%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ph20 { 0%, 20% { opacity: 0; transform: scale(.8); } 24%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ph29 { 0%, 29% { opacity: 0; transform: scale(.8); } 33%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ph38 { 0%, 38% { opacity: 0; transform: scale(.8); } 42%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ph47 { 0%, 47% { opacity: 0; transform: scale(.8); } 51%, 100% { opacity: 1; transform: scale(1); } }
+
+.fh1, .fh11, .fh20, .fh29, .fh38, .fh47 {
+  opacity: 0;
+  animation-duration: 14s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.inView .fh1  { animation-name: fh1;  animation-play-state: running; }
+.inView .fh11 { animation-name: fh11; animation-play-state: running; }
+.inView .fh20 { animation-name: fh20; animation-play-state: running; }
+.inView .fh29 { animation-name: fh29; animation-play-state: running; }
+.inView .fh38 { animation-name: fh38; animation-play-state: running; }
+.inView .fh47 { animation-name: fh47; animation-play-state: running; }
+
+@keyframes fh1  { 0%, 2%  { opacity: 0; transform: translateY(8px); } 6%,  100% { opacity: 1; transform: none; } }
+@keyframes fh11 { 0%, 12% { opacity: 0; transform: translateY(8px); } 16%, 100% { opacity: 1; transform: none; } }
+@keyframes fh20 { 0%, 21% { opacity: 0; transform: translateY(8px); } 25%, 100% { opacity: 1; transform: none; } }
+@keyframes fh29 { 0%, 30% { opacity: 0; transform: translateY(8px); } 34%, 100% { opacity: 1; transform: none; } }
+@keyframes fh38 { 0%, 39% { opacity: 0; transform: translateY(8px); } 43%, 100% { opacity: 1; transform: none; } }
+@keyframes fh47 { 0%, 48% { opacity: 0; transform: translateY(8px); } 52%, 100% { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dh3, .dh12, .dh21, .dh30, .dh39 { stroke-dashoffset: 0; opacity: 1; animation: none; }
+  .ph1, .ph11, .ph20, .ph29, .ph38, .ph47,
+  .fh1, .fh11, .fh20, .fh29, .fh38, .fh47 {
+    opacity: 1; transform: none; animation: none;
+  }
+  .gl { animation: none; opacity: 0; }
+}

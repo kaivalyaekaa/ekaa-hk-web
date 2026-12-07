@@ -1,0 +1,63 @@
+/* "After TASSO" callout to Born Again. No panel — a medallion sits beside
+   a short text column, separated by whitespace per Part 3 §2. */
+
+.after {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 22px 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.afterMed {
+  display: block;
+  width: 110px;
+  height: 110px;
+  flex: none;
+}
+
+.afterBody { max-width: 520px; }
+
+.afterKicker {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+
+.afterTitle {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.5vw, 40px);
+  line-height: 1.15;
+  color: var(--hull);
+}
+.afterTitleItalic { font-style: italic; color: var(--plum); }
+
+.afterLead {
+  margin: 10px 0 18px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--secondary-strong);
+}
+
+@media (min-width: 700px) {
+  .after {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .after { padding: 72px 40px 0; }
+  .afterMed { width: 140px; height: 140px; }
+}
