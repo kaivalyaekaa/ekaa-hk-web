@@ -6,6 +6,7 @@ import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { ProgrammeDetailBody } from "@/components/ProgrammeDetailBody/ProgrammeDetailBody";
 import { getProgramme, getSessionsForProgramme } from "@/lib/content";
+import { programmeId } from "@/lib/programmes";
 
 const SLUG = "born-again";
 const FAMILY_SLUG = "born-again" as const;
@@ -29,7 +30,7 @@ export const metadata: Metadata = programme
 export default function BornAgainPage() {
   const p = getProgramme(SLUG, FAMILY_SLUG);
   if (!p) notFound();
-  const sessions = getSessionsForProgramme(p.slug);
+  const sessions = getSessionsForProgramme(programmeId(p));
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",

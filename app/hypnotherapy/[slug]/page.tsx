@@ -11,6 +11,7 @@ import {
   getProgrammesInFamily,
   getSessionsForProgramme,
 } from "@/lib/content";
+import { programmeId } from "@/lib/programmes";
 
 const FAMILY_SLUG = "hypnotherapy" as const;
 
@@ -43,7 +44,7 @@ export default async function LevelDetailPage({ params }: { params: Promise<Para
   const family = getFamily(FAMILY_SLUG);
   const programme = getProgramme(slug, FAMILY_SLUG);
   if (!family || !programme) notFound();
-  const sessions = getSessionsForProgramme(programme.slug);
+  const sessions = getSessionsForProgramme(programmeId(programme));
 
   const url = `/hypnotherapy/${programme.slug}`;
   const breadcrumbJsonLd = {

@@ -63,6 +63,7 @@ export default function DecodePage() {
           keywords={family.keywords}
           primaryHref="#l1"
           primaryLabel="Start with Level 1"
+          breadcrumbLabel={family.navLabel}
         />
 
         <FamilyLevels

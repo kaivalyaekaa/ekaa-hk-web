@@ -1,7 +1,8 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { siteSettings } from "@/content/siteSettings";
-import { getProgramme } from "@/lib/content";
+import { programmeFamilies } from "@/content/programmeFamilies";
+import { findProgrammeById } from "@/lib/programmes";
 import type { Enquiry } from "@/lib/types";
 
 // Enquiries store lives OUTSIDE public/ so the file is never web-served.
@@ -42,10 +43,20 @@ export function validateEnquiry(input: EnquiryInput): ValidationResult {
   if (!phone || phone.replace(/\D+/g, "").length < 6) errors.phone = "Please enter a phone number we can reach you on.";
   if (!email || !EMAIL_RE.test(email) || email.length > 200) errors.email = "Please enter a valid email address.";
 
-  // Programme must be either unset or an existing published slug.
+  // The programme field is either unset, a composite programme id
+  // ("family/slug", e.g. "hypnotherapy/level-1"), a workshop composite
+  // ("workshops/<slug>" — not a Programme row, resolved by the schedule
+  // form), or a bare family slug ("hypnotherapy" from the schedule's
+  // family dropdown). Reject anything else.
   if (input.programme) {
-    const p = getProgramme(input.programme);
-    if (!p) errors.programme = "Unknown programme.";
+    const id = input.programme.trim();
+    const looksLikeCompositeId = id.includes("/");
+    const resolved = looksLikeCompositeId ? findProgrammeById(id) : null;
+    const isFamily = programmeFamilies.some((f) => f.slug === id && f.published);
+    const isWorkshopId = id.startsWith("workshops/");
+    if (!resolved && !isFamily && !isWorkshopId) {
+      errors.programme = "Unknown programme.";
+    }
   }
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };

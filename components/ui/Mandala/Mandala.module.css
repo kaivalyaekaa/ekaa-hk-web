@@ -1,0 +1,26 @@
+/* Wrapper: callers position via inline style. The radial mask fades the
+   mandala out at the edges so it blends with the background behind the main
+   medallion. `max-width: none` opts the inner SVG out of the globals.css
+   `svg { max-width: 100% }` reset. */
+.wrap {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(circle, #000 24%, transparent 62%);
+          mask: radial-gradient(circle, #000 24%, transparent 62%);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: .5;
+  animation: mandala-rot 180s linear infinite;
+}
+
+@keyframes mandala-rot { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg { animation: none; }
+}

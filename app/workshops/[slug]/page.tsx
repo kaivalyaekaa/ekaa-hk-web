@@ -7,6 +7,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { DetailBanner } from "@/components/DetailBanner/DetailBanner";
 import { AccordionSections } from "@/components/AccordionSections/AccordionSections";
 import { EnquiryForm } from "@/components/EnquiryForm/EnquiryForm";
+import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
 import { workshops } from "@/content/workshops";
 import { getSessionsForProgramme } from "@/lib/content";
 import styles from "./page.module.css";
@@ -39,9 +40,11 @@ export default async function WorkshopDetailPage({ params }: { params: Promise<P
   const { slug } = await params;
   const w = workshops.find((x) => x.slug === slug && x.published);
   if (!w) notFound();
-  // Workshops share the sessions store with programmes; empty today, the
-  // detail page therefore shows the calm "Dates will be announced…" line.
-  const sessions = getSessionsForProgramme(w.slug);
+  // Workshops are a separate content type from Programme but share the
+  // sessions store; their composite id in `sessions[].programme` is
+  // `workshops/<slug>` (see content/sessions.sample.ts). SessionsBlock
+  // (P3 §5) renders the result consistently with the rest of the site.
+  const sessions = getSessionsForProgramme(`workshops/${w.slug}`);
 
   const chips: string[] = [];
   if (w.durationLabel) chips.push(w.durationLabel);
@@ -83,24 +86,12 @@ export default async function WorkshopDetailPage({ params }: { params: Promise<P
 
         <AccordionSections sections={w.sections} />
 
-        <section className={styles.schedule} aria-labelledby="schedule-title">
-          <h2 id="schedule-title" className={styles.scheduleTitle}>
-            Upcoming {w.name} sessions in Hong Kong
-          </h2>
-          {sessions.length === 0 ? (
-            <p className={styles.scheduleEmpty}>
-              Dates for Hong Kong will be announced soon — leave your details below.
-            </p>
-          ) : (
-            <ul className={styles.sessionList}>
-              {sessions.map((s) => (
-                <li key={s.id}>
-                  {s.dateStart} → {s.dateEnd}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        <SessionsBlock
+          sessions={sessions}
+          programmeNavLabel="Workshops"
+          programmeFullName={w.name}
+          heading={`Upcoming ${w.name} sessions in Hong Kong`}
+        />
 
         <section id="interest-form" className={styles.formSection}>
           <EnquiryForm programmeTitle={w.name} programmeSlug={w.slug} sourcePage={url} />

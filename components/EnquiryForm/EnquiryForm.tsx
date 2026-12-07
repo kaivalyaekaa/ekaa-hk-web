@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { siteSettings } from "@/content/siteSettings";
+import { whatsappAttrs, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./EnquiryForm.module.css";
 
 type Props = {
@@ -88,18 +88,17 @@ export function EnquiryForm({ programmeTitle, programmeSlug, sourcePage }: Props
       setStatus("success");
     } catch {
       setStatus("error");
-      setMessage("Something went wrong. Please WhatsApp us instead.");
+      setMessage("Something went wrong. Please try again or contact us another way.");
     }
   };
 
   if (status === "success") {
-    const wa = `https://wa.me/${siteSettings.whatsappNumber}`;
     return (
       <div className={styles.card} role="status" aria-live="polite">
         <h2 className={styles.title}>Thank you — we&rsquo;ll be in touch.</h2>
         <p className={styles.success}>
           Our team will follow up with dates and details. For a faster reply, you can also{" "}
-          <a href={wa} target="_blank" rel="noopener noreferrer" className={styles.waLink}>WhatsApp us</a>.
+          <a href={whatsappHref()} {...whatsappAttrs()} className={styles.waLink}>{whatsappLabel()}</a>.
         </p>
       </div>
     );
@@ -142,11 +141,10 @@ export function EnquiryForm({ programmeTitle, programmeSlug, sourcePage }: Props
           <a href="/privacy" className={styles.privacy}>Privacy</a>
           {" · Or "}
           <a
-            href={`https://wa.me/${siteSettings.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappHref()}
+            {...whatsappAttrs()}
             className={styles.waLink}
-          >WhatsApp us</a>
+          >{whatsappLabel()}</a>
         </p>
       </div>
       {status === "error" && message && (

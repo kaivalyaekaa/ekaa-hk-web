@@ -392,33 +392,9 @@
   100% { transform: scale(1.62); opacity: 0; }
 }
 
-/* Mandala — the slowly rotating rose petal pattern behind Path Two's
-   DECODE medallion. Positioned as viewBox percentages (phone 360x360 at
-   left:114 top:28 of the 346x424 canvas; laptop 600x600 at left:280 top:-120
-   of the 1160x430 canvas). The inner SVG keeps its viewBox `-104 -104 208
-   208` so the petals scale with the wrapper, and `rotate(360deg) / 180s` on
-   the <svg> gives the slow spin. max-width:none keeps the global SVG reset
-   from squashing it. The reveal is still gated on .inView via .fd17. */
-.mandala {
-  position: absolute;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask: radial-gradient(circle, #000 24%, transparent 62%);
-          mask: radial-gradient(circle, #000 24%, transparent 62%);
-}
-.mandala > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  opacity: .5;
-  animation: mandala-rot 180s linear infinite;
-}
-
-@keyframes mandala-rot { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .mandala > svg { animation: none; }
-}
+/* Mandala — the slowly rotating rose petal pattern behind Path Two's DECODE
+   medallion. Primitive lives at components/ui/Mandala/. Reveal gating on
+   .inView is still applied here via the fd17 class passed as revealClass. */
 
 /* ------------- Build sequence (plays once when section is in view) --- */
 

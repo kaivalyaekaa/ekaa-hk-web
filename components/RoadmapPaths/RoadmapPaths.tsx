@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Medallion } from "@/components/Medallion/Medallion";
-import { siteSettings } from "@/content/siteSettings";
+import { MandalaBackdrop } from "@/components/ui/Mandala/Mandala";
+import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./RoadmapPaths.module.css";
 
 // --- Icons (each single-path so they scale cleanly inside the medallion) ---
@@ -128,19 +129,17 @@ export function RoadmapPaths() {
           Tell us a little about where you are, and we&rsquo;ll point you at what fits best.
         </p>
         <div className={styles.closingActions}>
-          <a
-            href={`https://wa.me/${siteSettings.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn--p3-wa"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.38-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z" />
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z" />
-            </svg>
-            WhatsApp us
-          </a>
-          <Link href="/contact" className="btn--p3-out">Enquire</Link>
+          {whatsappEnabled() ? (
+            <a href={whatsappHref()} {...whatsappAttrs()} className="btn--p3-wa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.38-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z" />
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z" />
+              </svg>
+              {whatsappLabel()}
+            </a>
+          ) : (
+            <Link href="/contact" className="btn--p3">Enquire</Link>
+          )}
         </div>
       </section>
     </>
@@ -387,13 +386,11 @@ function PathTwo({ active }: { active: boolean }) {
 
         {/* ----- Laptop canvas: 1160 x 430 ----- */}
         <div className={`${styles.canvas} ${styles.canvasP2Lap}`}>
-          <span
-            aria-hidden="true"
-            className={`${styles.mandala} ${styles.fd17}`}
+          <MandalaBackdrop
+            variant="rose"
+            revealClass={styles.fd17}
             style={abs(280, -120, 600, 600, 1160, 430)}
-          >
-            <Mandala />
-          </span>
+          />
           <svg
             className={styles.lines}
             viewBox="0 0 1160 430"
@@ -473,13 +470,11 @@ function PathTwo({ active }: { active: boolean }) {
 
         {/* ----- Phone canvas: 346 x 424 ----- */}
         <div className={`${styles.canvas} ${styles.canvasP2Phone}`}>
-          <span
-            aria-hidden="true"
-            className={`${styles.mandala} ${styles.fd17}`}
+          <MandalaBackdrop
+            variant="rose"
+            revealClass={styles.fd17}
             style={abs(114, 28, 360, 360, 346, 424)}
-          >
-            <Mandala />
-          </span>
+          />
           <svg
             className={styles.lines}
             viewBox="0 0 346 424"
@@ -580,34 +575,6 @@ function labelAbs(x: number, y: number, w: number, vbW: number, vbH: number): Re
     top: `${(y / vbH) * 100}%`,
     width: `${(w / vbW) * 100}%`,
   };
-}
-
-// Rotating mandala: a 100-radius circle with dashed outer ring and 24 outer
-// + 12 inner rose petals. Ports the <svg class="rot"> block in the reference
-// behind Path Two's DECODE medallion. viewBox stays at `-104 -104 208 208`
-// so the composition always fills its wrapper; the CSS .mandala class
-// handles the radial mask and the 180s rotation.
-function Mandala() {
-  const OUTER_PETAL = "M0 -62 C 7 -73.9, 7 -85.8, 0 -96 C -7 -85.8, -7 -73.9, 0 -62Z";
-  const INNER_PETAL = "M0 -36 C 9 -45.1, 9 -54.2, 0 -62 C -9 -54.2, -9 -45.1, 0 -36Z";
-  const outer: number[] = [];
-  for (let a = 0; a < 360; a += 15) outer.push(a);
-  const inner: number[] = [];
-  for (let a = 0; a < 360; a += 30) inner.push(a);
-  return (
-    <svg viewBox="-104 -104 208 208" aria-hidden="true">
-      <g fill="none" stroke="#D36C67" strokeWidth=".5">
-        <circle r="100" />
-        <circle r="96" strokeDasharray=".6 3.2" />
-        {outer.map((a) => (
-          <path key={`o-${a}`} transform={`rotate(${a})`} d={OUTER_PETAL} />
-        ))}
-        {inner.map((a) => (
-          <path key={`i-${a}`} transform={`rotate(${a})`} d={INNER_PETAL} />
-        ))}
-      </g>
-    </svg>
-  );
 }
 
 // Decorative ornament rings behind each path section (matches the dotted rings

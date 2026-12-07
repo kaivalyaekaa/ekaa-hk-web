@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { siteSettings } from "@/content/siteSettings";
 import { programmes } from "@/content/programmes";
 import { workshops } from "@/content/workshops";
+import { programmeId } from "@/lib/programmes";
+import { whatsappAttrs, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -63,13 +64,15 @@ export function ContactForm({
   }, []);
 
   // Programme options: every published programme + every published workshop.
+  // Values are composite ids so Hypnotherapy Level 2 and DECODE Level 2 can be
+  // told apart by the enquiry handler (Part 4 §A1).
   const options: ProgrammeOption[] = useMemo(() => {
     const prog = programmes
       .filter((p) => p.published)
-      .map((p) => ({ value: p.slug, label: p.fullName }));
+      .map((p) => ({ value: programmeId(p), label: p.fullName }));
     const wk = workshops
       .filter((w) => w.published)
-      .map((w) => ({ value: w.slug, label: `${w.name} (workshop)` }));
+      .map((w) => ({ value: `workshops/${w.slug}`, label: `${w.name} (workshop)` }));
     return [...prog, ...wk];
   }, []);
 
@@ -110,18 +113,17 @@ export function ContactForm({
       setStatus("success");
     } catch {
       setStatus("error");
-      setMessage("Something went wrong. Please WhatsApp us instead.");
+      setMessage("Something went wrong. Please try again or contact us another way.");
     }
   };
 
   if (status === "success") {
-    const wa = `https://wa.me/${siteSettings.whatsappNumber}`;
     return (
       <div className={styles.card} role="status" aria-live="polite">
         <h2 className={styles.title}>Thank you — we&rsquo;ll be in touch.</h2>
         <p className={styles.success}>
           Our team will follow up with dates and details. For a faster reply, you can also{" "}
-          <a href={wa} target="_blank" rel="noopener noreferrer" className={styles.waLink}>WhatsApp us</a>.
+          <a href={whatsappHref()} {...whatsappAttrs()} className={styles.waLink}>{whatsappLabel()}</a>.
         </p>
       </div>
     );
@@ -202,11 +204,10 @@ export function ContactForm({
           <a href="/privacy" className={styles.privacy}>Privacy</a>
           {" · Or "}
           <a
-            href={`https://wa.me/${siteSettings.whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappHref()}
+            {...whatsappAttrs()}
             className={styles.waLink}
-          >WhatsApp us</a>
+          >{whatsappLabel()}</a>
         </p>
       </div>
 

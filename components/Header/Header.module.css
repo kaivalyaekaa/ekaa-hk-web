@@ -115,7 +115,7 @@
     flex-wrap: wrap;
   }
 
-  .logo { height: var(--header-logo-h-desk); }
+  .logo { height: var(--header-logo-h-desk); width: auto; }
 
   .scheduleMobile, .loginIcon, .hamburger { display: none; }
 

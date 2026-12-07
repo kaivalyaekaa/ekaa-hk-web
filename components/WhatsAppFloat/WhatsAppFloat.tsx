@@ -1,13 +1,16 @@
-import { siteSettings } from "@/content/siteSettings";
+import { whatsappAttrs, whatsappEnabled, whatsappHref } from "@/lib/whatsapp";
 import styles from "./WhatsAppFloat.module.css";
 
+// Laptop/desktop float. Part 4 §A6: when no HK WhatsApp number is configured,
+// render nothing — a floating green bubble that lands on /contact is more
+// confusing than its absence. When the real number arrives, the bubble
+// reappears automatically.
 export function WhatsAppFloat() {
-  const href = `https://wa.me/${siteSettings.whatsappNumber}`;
+  if (!whatsappEnabled()) return null;
   return (
     <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={whatsappHref()}
+      {...whatsappAttrs()}
       aria-label="Chat on WhatsApp"
       className={styles.float}
     >

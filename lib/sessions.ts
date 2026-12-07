@@ -12,6 +12,20 @@ export function getUpcomingSessions(
     .sort((a, b) => sessionEarliestDate(a).localeCompare(sessionEarliestDate(b)));
 }
 
+// Family-level filter — any session whose programme slug is in the given set.
+// Used by programme landings (Hypnotherapy / DECODE / TASSO / Workshops)
+// to surface all sessions across their member programmes.
+export function getUpcomingSessionsByProgrammeSlugs(
+  programmeSlugs: string[],
+  now: Date = new Date()
+): Session[] {
+  const today = now.toISOString().slice(0, 10);
+  const slugSet = new Set(programmeSlugs);
+  return sessions
+    .filter((s) => s.published && slugSet.has(s.programme) && sessionEarliestDate(s) >= today)
+    .sort((a, b) => sessionEarliestDate(a).localeCompare(sessionEarliestDate(b)));
+}
+
 // Canonical slot list: use `slots` when present, else synthesise one from the
 // legacy flat fields. Used everywhere the UI needs per-slot rendering.
 export function getSlots(s: Session): SessionSlot[] {
@@ -38,71 +52,16 @@ export function sessionLatestDate(s: Session): string {
   return slots.reduce((max, slot) => slot.dateEnd > max ? slot.dateEnd : max, slots[0].dateEnd);
 }
 
-export function formatHKDate(iso: string): string {
-  const d = new Date(`${iso}T00:00:00+08:00`);
-  return d.toLocaleDateString("en-HK", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Hong_Kong",
-  });
-}
-
-export function formatHKDateRange(start: string, end: string): string {
-  if (start === end) return formatHKDate(start);
-  const a = new Date(`${start}T00:00:00+08:00`);
-  const b = new Date(`${end}T00:00:00+08:00`);
-  const sameMonth = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
-  if (sameMonth) {
-    const month = a.toLocaleDateString("en-HK", { month: "short", timeZone: "Asia/Hong_Kong" });
-    const year = a.toLocaleDateString("en-HK", { year: "numeric", timeZone: "Asia/Hong_Kong" });
-    return `${a.getDate()}–${b.getDate()} ${month} ${year}`;
-  }
-  return `${formatHKDate(start)} – ${formatHKDate(end)}`;
-}
-
-// Short date like "12 Dec 2026" (no weekday) — matches the Part 3 table.
-export function formatHKDateShort(iso: string): string {
-  const d = new Date(`${iso}T00:00:00+08:00`);
-  return d.toLocaleDateString("en-HK", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Hong_Kong",
-  });
-}
-
-// Short range like "19 – 20 Dec 2026" or "30 – 31 Jan 2027". Uses an en-dash
-// with spaces for legibility, matching the mockup copy exactly.
-export function formatHKDateShortRange(start: string, end: string): string {
-  if (start === end) return formatHKDateShort(start);
-  const a = new Date(`${start}T00:00:00+08:00`);
-  const b = new Date(`${end}T00:00:00+08:00`);
-  const sameMonth = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
-  if (sameMonth) {
-    const month = a.toLocaleDateString("en-HK", { month: "short", timeZone: "Asia/Hong_Kong" });
-    const year = a.toLocaleDateString("en-HK", { year: "numeric", timeZone: "Asia/Hong_Kong" });
-    return `${a.getDate()} – ${b.getDate()} ${month} ${year}`;
-  }
-  return `${formatHKDateShort(start)} – ${formatHKDateShort(end)}`;
-}
-
-// "10:00 am – 12:00 pm". The mockups use lower-case am/pm; we match.
-export function formatTimeRange(timeStart: string, timeEnd: string): string {
-  return `${formatTime(timeStart)} – ${formatTime(timeEnd)}`;
-}
-
-function formatTime(hhmm: string): string {
-  const [hStr, mStr] = hhmm.split(":");
-  const h = Number(hStr);
-  const m = Number(mStr);
-  if (!Number.isFinite(h) || !Number.isFinite(m)) return hhmm;
-  const period = h < 12 ? "am" : "pm";
-  const twelve = ((h + 11) % 12) + 1;
-  const mm = m === 0 ? "" : `:${String(m).padStart(2, "0")}`;
-  return `${twelve}${mm} ${period}`;
-}
+// Pure date formatters live in lib/dates.ts so the test harness can import
+// them directly under `node --experimental-strip-types`. Re-export them
+// here so existing call sites don't have to change their import path.
+export {
+  formatHKDate,
+  formatHKDateRange,
+  formatHKDateShort,
+  formatHKDateShortRange,
+  formatTimeRange,
+} from "./dates";
 
 // Location label: explicit venue wins; else derive from the first slot's
 // mode (virtual ⇒ "Online (Zoom)", on-site ⇒ "Hong Kong"). Hong Kong is the

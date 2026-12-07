@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteSettings } from "@/content/siteSettings";
+import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./DetailBanner.module.css";
 
 export type Crumb = { label: string; href?: string };
@@ -27,7 +27,6 @@ function WhatsAppIcon() {
 }
 
 export function DetailBanner({ breadcrumb, title, description, factChips }: Props) {
-  const wa = `https://wa.me/${siteSettings.whatsappNumber}`;
   const back = breadcrumb.length >= 2 ? breadcrumb[breadcrumb.length - 2] : breadcrumb[0];
   return (
     <section className={styles.band} aria-labelledby="detail-h1">
@@ -76,12 +75,11 @@ export function DetailBanner({ breadcrumb, title, description, factChips }: Prop
         <div className={styles.actions}>
           <Link href="#interest-form" className={`btn btn--primary ${styles.primaryBtn}`}>I&rsquo;m Interested</Link>
           <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappHref()}
+            {...whatsappAttrs()}
             className={`btn btn--outline ${styles.waBtn}`}
           >
-            <WhatsAppIcon /> Ask on WhatsApp
+            {whatsappEnabled() && <WhatsAppIcon />} {whatsappEnabled() ? "Ask on WhatsApp" : whatsappLabel()}
           </a>
         </div>
       </div>

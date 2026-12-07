@@ -4,16 +4,19 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
-import { FamilyBanner } from "@/components/FamilyBanner/FamilyBanner";
-import { FamilyLevels } from "@/components/FamilyLevels/FamilyLevels";
+import { HypnotherapyHero } from "@/components/HypnotherapyHero/HypnotherapyHero";
+import { HypnotherapyJourney } from "@/components/HypnotherapyJourney/HypnotherapyJourney";
 import { HealingNote } from "@/components/HealingNote/HealingNote";
 import { TestimonialStrip } from "@/components/TestimonialStrip/TestimonialStrip";
+import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
+import { InterestForm } from "@/components/InterestForm/InterestForm";
 import {
   getFamily,
   getProgrammesForFamilyGrid,
-  familyTotalDays,
   getTestimonialsForFamily,
 } from "@/lib/content";
+import { getUpcomingSessionsByProgrammeSlugs } from "@/lib/sessions";
+import { programmeId } from "@/lib/programmes";
 
 const FAMILY_SLUG = "hypnotherapy" as const;
 const family = getFamily(FAMILY_SLUG);
@@ -34,18 +37,27 @@ export const metadata: Metadata = family
 
 export default function HypnotherapyPage() {
   if (!family) notFound();
-  // Only kind='level' shows in the family grid — L1 TTP (kind='extra') is
-  // reachable by direct URL (/hypnotherapy/level-1-ttp) but not listed here.
+
   const programmes = getProgrammesForFamilyGrid(FAMILY_SLUG, "level");
-  const totalDays = familyTotalDays(FAMILY_SLUG);
   const testimonials = getTestimonialsForFamily(FAMILY_SLUG);
+  // Programme slugs collide across families ("level-1" is a Hypnotherapy
+  // programme AND a DECODE programme), so we key off composite ids in both
+  // the session filter and the dropdown — bare slugs would surface DECODE
+  // sessions on this page and confuse the enquiry API.
+  const sessions = getUpcomingSessionsByProgrammeSlugs(programmes.map(programmeId));
+
+  const dropdownOptions = [
+    ...programmes.map((p) => ({ value: programmeId(p), label: p.fullName })),
+    { value: "", label: "Not sure yet" },
+  ];
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-      { "@type": "ListItem", position: 2, name: family.navLabel, item: "/hypnotherapy" },
+      { "@type": "ListItem", position: 2, name: "Programmes", item: "/programmes" },
+      { "@type": "ListItem", position: 3, name: family.navLabel, item: "/hypnotherapy" },
     ],
   };
 
@@ -53,24 +65,30 @@ export default function HypnotherapyPage() {
     <>
       <Header />
       <main id="main">
-        <FamilyBanner
-          title={family.headline}
-          lead={family.lead}
-          facts={[
-            { number: String(totalDays), label: "days of training", shortLabel: "days" },
-            { number: String(programmes.length), label: "levels", shortLabel: "levels" },
-            { number: "1", label: "professional certification", shortLabel: "certification" },
-          ]}
-          keywords={family.keywords}
-          primaryHref="#l1"
-          primaryLabel="Start with Level 1"
-        />
+        <HypnotherapyHero />
+        <HypnotherapyJourney programmes={programmes} detailBase="/hypnotherapy" />
 
-        <FamilyLevels programmes={programmes} detailBase="/hypnotherapy" />
+        {family.noteTitle && family.noteBody && (
+          <HealingNote title={family.noteTitle} body={family.noteBody} />
+        )}
 
-        <HealingNote title={family.noteTitle} body={family.noteBody} />
-
+        {/* "What people say" renders null when empty (production) */}
         <TestimonialStrip testimonials={testimonials} />
+
+        <section id="enquire" aria-labelledby="interest-h">
+          <InterestForm
+            programmeTitle="Hypnotherapy"
+            sourcePage="/hypnotherapy"
+            dropdown={{ label: "Which level are you interested in?", options: dropdownOptions }}
+          />
+        </section>
+
+        <SessionsBlock
+          sessions={sessions}
+          programmeNavLabel={family.navLabel}
+          programmeFullName={family.name}
+          heading={`Upcoming Hypnotherapy sessions in Hong Kong`}
+        />
       </main>
       <Footer />
       <BottomBar />

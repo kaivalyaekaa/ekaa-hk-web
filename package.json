@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "test:dates": "node --experimental-strip-types --no-warnings=ExperimentalWarning tools/test-dates.mjs",
     "screenshots": "node tools/screenshots.mjs",
     "check-overflow": "node tools/check-overflow.mjs"
   },

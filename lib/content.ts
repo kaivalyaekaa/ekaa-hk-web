@@ -7,6 +7,7 @@ import { glimpses } from "@/content/glimpses";
 import { homeIntents } from "@/content/homeIntents";
 import { siteSettings } from "@/content/siteSettings";
 import type { PageEntry, Programme, ProgrammeFamily, ProgrammeFamilySlug, ProgrammeKind, Session, Testimonial } from "@/lib/types";
+import { programmeId } from "@/lib/programmes";
 
 export function getFamily(slug: ProgrammeFamilySlug): ProgrammeFamily | undefined {
   return programmeFamilies.find((f) => f.slug === slug && f.published);
@@ -37,9 +38,12 @@ export function getProgramme(slug: string, family?: ProgrammeFamilySlug): Progra
   );
 }
 
-export function getSessionsForProgramme(programmeSlug: string): Session[] {
+// `programmeId` here is the composite `"<family>/<slug>"`, not a bare slug.
+// Callers should build it via `programmeId(programme)` from @/lib/programmes.
+// Passing a bare slug will not match (two Level 1s otherwise look identical).
+export function getSessionsForProgramme(programmeId: string): Session[] {
   return sessions
-    .filter((s) => s.published && s.programme === programmeSlug)
+    .filter((s) => s.published && s.programme === programmeId)
     .sort((a, b) => a.dateStart.localeCompare(b.dateStart));
 }
 
@@ -55,8 +59,10 @@ export function getTestimonialsForHome(): Testimonial[] {
 }
 
 export function getTestimonialsForFamily(slug: ProgrammeFamilySlug): Testimonial[] {
-  const programmeSlugs = new Set(getProgrammesInFamily(slug).map((p) => p.slug));
-  return testimonials.filter((t) => t.programme === slug || programmeSlugs.has(t.programme));
+  // Testimonials may key off either the family slug or a composite programme
+  // id ("family/slug"). Match either so existing content continues to work.
+  const programmeIds = new Set(getProgrammesInFamily(slug).map(programmeId));
+  return testimonials.filter((t) => t.programme === slug || programmeIds.has(t.programme));
 }
 
 export function getPage(key: string): PageEntry | undefined {

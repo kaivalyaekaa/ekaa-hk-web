@@ -6,6 +6,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { LongTextBanner } from "@/components/LongTextBanner/LongTextBanner";
 import { ContactForm } from "@/components/ContactForm/ContactForm";
 import { siteSettings } from "@/content/siteSettings";
+import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -29,7 +30,6 @@ const OTHER_EKAA_SITES = [
 ];
 
 export default function ContactPage() {
-  const wa = `https://wa.me/${siteSettings.whatsappNumber}`;
 
   return (
     <>
@@ -56,9 +56,11 @@ export default function ContactPage() {
           <aside className={styles.panel} aria-label="Other ways to reach us">
             <h2 className={styles.panelTitle}>Other ways to reach us</h2>
 
-            <a href={wa} target="_blank" rel="noopener noreferrer" className={styles.waBtn}>
-              WhatsApp us
-            </a>
+            {whatsappEnabled() && (
+              <a href={whatsappHref()} {...whatsappAttrs()} className={styles.waBtn}>
+                {whatsappLabel()}
+              </a>
+            )}
 
             <dl className={styles.contactList}>
               <div className={styles.contactLine}>

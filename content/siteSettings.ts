@@ -8,7 +8,11 @@ import type { SiteSettings } from "@/lib/types";
 // `pages` drives header, drawer, footer and sitemap visibility (Part 2 §B).
 // Flipping `published` on a page is a one-line change — no component edits.
 export const siteSettings: SiteSettings = {
-  whatsappNumber: "919833402654",
+  // EKAA has not supplied a Hong Kong WhatsApp number yet (Part 4 §A6).
+  // Keep this empty — every WhatsApp CTA falls back to /contact and reads
+  // "Enquire" instead of "WhatsApp us" via lib/whatsapp.ts. When the real
+  // HK number arrives it is a one-line change here. Never ship India's.
+  whatsappNumber: "",
   email: "support@ekaa.global",
   studentPortalUrl: "https://www.ekaa.global/studentportal/login",
 

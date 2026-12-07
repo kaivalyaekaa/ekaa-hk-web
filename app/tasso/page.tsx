@@ -62,6 +62,7 @@ export default function TassoPage() {
           keywords={family.keywords}
           primaryHref="#l1"
           primaryLabel="Start with Module 1"
+          breadcrumbLabel={family.navLabel}
         />
 
         <FamilyLevels programmes={modules} detailBase="/tasso" />

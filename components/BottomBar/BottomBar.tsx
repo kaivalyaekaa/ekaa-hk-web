@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteSettings } from "@/content/siteSettings";
+import { whatsappEnabled, whatsappHref } from "@/lib/whatsapp";
 import styles from "./BottomBar.module.css";
 
 type Item = {
@@ -57,11 +57,16 @@ const ICONS = {
 
 export function BottomBar() {
   const pathname = usePathname() ?? "/";
+  // When no HK WhatsApp number is set (Part 4 §A6) the Chat tab points at
+  // /contact and keeps its green tone so the row still has four discoverable
+  // destinations. When the real number arrives it becomes an external wa.me
+  // link automatically.
+  const chatEnabled = whatsappEnabled();
   const items: Item[] = [
     { key: "home", label: "Home", href: "/" },
     { key: "programmes", label: "Programmes", href: "/programmes" },
     { key: "schedule", label: "Schedule", href: "/schedule" },
-    { key: "chat", label: "Chat", href: `https://wa.me/${siteSettings.whatsappNumber}`, external: true, tone: "chat" },
+    { key: "chat", label: "Chat", href: whatsappHref(), external: chatEnabled, tone: "chat" },
   ];
 
   const isActive = (item: Item) => {

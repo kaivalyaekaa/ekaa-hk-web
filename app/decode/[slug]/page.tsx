@@ -11,6 +11,7 @@ import {
   getProgrammesInFamily,
   getSessionsForProgramme,
 } from "@/lib/content";
+import { programmeId } from "@/lib/programmes";
 
 const FAMILY_SLUG = "decode" as const;
 
@@ -43,7 +44,7 @@ export default async function DecodeDetailPage({ params }: { params: Promise<Par
   const family = getFamily(FAMILY_SLUG);
   const programme = getProgramme(slug, FAMILY_SLUG);
   if (!family || !programme) notFound();
-  const sessions = getSessionsForProgramme(programme.slug);
+  const sessions = getSessionsForProgramme(programmeId(programme));
   const url = `/decode/${programme.slug}`;
 
   const breadcrumbJsonLd = {

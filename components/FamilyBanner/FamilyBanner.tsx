@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteSettings } from "@/content/siteSettings";
 import styles from "./FamilyBanner.module.css";
+import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 
 type Fact = {
   number: string;
@@ -19,6 +19,10 @@ type Props = {
   /** anchor on the same page that the primary button scrolls to */
   primaryHref: string;
   primaryLabel: string;
+  /** Family name shown as the last breadcrumb segment. Part 4 §A4: must be
+     driven from the family being rendered so /decode and /tasso don't read
+     "HOME · HYPNOTHERAPY". */
+  breadcrumbLabel: string;
 };
 
 function WhatsAppIcon() {
@@ -30,8 +34,7 @@ function WhatsAppIcon() {
   );
 }
 
-export function FamilyBanner({ title, lead, facts, keywords, primaryHref, primaryLabel }: Props) {
-  const wa = `https://wa.me/${siteSettings.whatsappNumber}`;
+export function FamilyBanner({ title, lead, facts, keywords, primaryHref, primaryLabel, breadcrumbLabel }: Props) {
   return (
     <section className={styles.band} aria-labelledby="family-h1">
       <div className={styles.imageWrap}>
@@ -50,7 +53,7 @@ export function FamilyBanner({ title, lead, facts, keywords, primaryHref, primar
         <nav className={`eyebrow ${styles.breadcrumb}`} aria-label="Breadcrumb">
           <Link href="/" className={styles.breadcrumbLink}>Home</Link>
           <span aria-hidden="true"> · </span>
-          <span>Hypnotherapy</span>
+          <span>{breadcrumbLabel}</span>
         </nav>
 
         <h1 id="family-h1" className={styles.title}>{title}</h1>
@@ -71,12 +74,11 @@ export function FamilyBanner({ title, lead, facts, keywords, primaryHref, primar
         <div className={styles.actions}>
           <Link href={primaryHref} className={`btn btn--primary ${styles.primaryBtn}`}>{primaryLabel}</Link>
           <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappHref()}
+            {...whatsappAttrs()}
             className={`btn btn--outline ${styles.waBtn}`}
           >
-            <WhatsAppIcon /> Ask us on WhatsApp
+            {whatsappEnabled() && <WhatsAppIcon />} {whatsappEnabled() ? "Ask us on WhatsApp" : whatsappLabel()}
           </a>
         </div>
 

@@ -21,7 +21,7 @@ import type { Session } from "@/lib/types";
 export const sampleSessions: Session[] = [
   {
     id: "sample-decode-child-2026-12-12",
-    programme: "the-child",
+    programme: "decode/the-child",
     event: "Decode The Child",
     slots: [{ dateStart: "2026-12-12", dateEnd: "2026-12-12", timeStart: "10:00", timeEnd: "12:00", mode: "virtual" }],
     dateStart: "2026-12-12", dateEnd: "2026-12-12",
@@ -37,7 +37,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-hypno-l1-2026-12-19",
-    programme: "level-1",
+    programme: "hypnotherapy/level-1",
     event: "Level 1: Basic Course",
     slots: [{ dateStart: "2026-12-19", dateEnd: "2026-12-20", timeStart: "10:00", timeEnd: "18:00", mode: "on-site" }],
     dateStart: "2026-12-19", dateEnd: "2026-12-20",
@@ -52,7 +52,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-decode-l1-2027-01-09",
-    programme: "decode-level-1",
+    programme: "decode/level-1",
     event: "Level 1: Decode Your Mind",
     slots: [{ dateStart: "2027-01-09", dateEnd: "2027-01-09", timeStart: "10:00", timeEnd: "18:00", mode: "on-site" }],
     dateStart: "2027-01-09", dateEnd: "2027-01-09",
@@ -67,7 +67,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-decode-exec-2027-01-16",
-    programme: "for-executives",
+    programme: "decode/for-executives",
     event: "Decode for Executives",
     slots: [
       { dateStart: "2027-01-16", dateEnd: "2027-01-16", timeStart: "10:00", timeEnd: "12:00", mode: "virtual" },
@@ -86,7 +86,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-tasso-m1-2027-01-22",
-    programme: "module-1",
+    programme: "tasso/module-1",
     event: "Module 1: Foundations of Transpersonal Regression",
     slots: [{ dateStart: "2027-01-22", dateEnd: "2027-01-26", timeStart: "10:00", timeEnd: "18:00", mode: "on-site" }],
     dateStart: "2027-01-22", dateEnd: "2027-01-26",
@@ -101,7 +101,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-wksh-fc-2027-01-30",
-    programme: "family-constellation",
+    programme: "workshops/family-constellation",
     event: "Family Constellation",
     slots: [{ dateStart: "2027-01-30", dateEnd: "2027-01-31", timeStart: "10:00", timeEnd: "18:00", mode: "on-site" }],
     dateStart: "2027-01-30", dateEnd: "2027-01-31",
@@ -116,7 +116,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-decode-l2-2027-02-06",
-    programme: "decode-level-2",
+    programme: "decode/level-2",
     event: "Level 2: Decode Your Behaviour",
     slots: [{ dateStart: "2027-02-06", dateEnd: "2027-02-07", timeStart: "10:00", timeEnd: "18:00", mode: "on-site" }],
     dateStart: "2027-02-06", dateEnd: "2027-02-07",
@@ -131,7 +131,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-hypno-l2-2027-02-17",
-    programme: "level-2",
+    programme: "hypnotherapy/level-2",
     event: "Level 2: Behavioral Resolutions",
     slots: [{ dateStart: "2027-02-17", dateEnd: "2027-02-21", timeStart: "10:00", timeEnd: "18:00", mode: "on-site" }],
     dateStart: "2027-02-17", dateEnd: "2027-02-21",
@@ -146,7 +146,7 @@ export const sampleSessions: Session[] = [
   },
   {
     id: "sample-decode-masterclass-2027-02-27",
-    programme: "masterclass",
+    programme: "decode/masterclass",
     event: "DECODE Masterclass",
     slots: [{ dateStart: "2027-02-27", dateEnd: "2027-02-27", timeStart: "10:00", timeEnd: "12:00", mode: "virtual" }],
     dateStart: "2027-02-27", dateEnd: "2027-02-27",

@@ -92,7 +92,7 @@ export function ScheduleTable({ programme, sessions, limit = 5 }: Props) {
             <tr key={s.id} className={styles.phoneRow}>
               <td className={styles.phoneCell}>
                 <Link href={enquireHref(s)} className={styles.phoneLink}>
-                  <span className={styles.phoneDate}>{formatHKDate(s.dateStart)}</span>
+                  <span className={styles.phoneDate}>{formatHKDateRange(s.dateStart, s.dateEnd)}</span>
                   <span className={styles.phoneWhen}>{s.timeStart}–{s.timeEnd} HKT</span>
                 </Link>
               </td>
@@ -108,7 +108,7 @@ export function ScheduleTable({ programme, sessions, limit = 5 }: Props) {
                 </Link>
               </td>
               <td className={styles.phoneCell}>
-                <Link href={enquireHref(s)} className={`${styles.phoneLink} ${styles.phoneArrow}`} aria-label={`Enquire about ${formatHKDate(s.dateStart)}`}>
+                <Link href={enquireHref(s)} className={`${styles.phoneLink} ${styles.phoneArrow}`} aria-label={`Enquire about ${formatHKDateRange(s.dateStart, s.dateEnd)}`}>
                   <span aria-hidden="true">→</span>
                 </Link>
               </td>
