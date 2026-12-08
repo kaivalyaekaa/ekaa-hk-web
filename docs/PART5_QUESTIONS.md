@@ -3,18 +3,12 @@
 Where the brief left a decision open, I logged it here, picked the most
 conservative option, and carried on.
 
-## §1.3 — "Where would you like to start?" grid: four or five?
+## §1.3 — "Where would you like to start?" grid: four or five? — RESOLVED
 
-Kaivalya said "divided into four parts" during the live review, but
-`content/homeIntents.ts` holds five intents (DECODE, Hypnotherapy, TASSO,
-Family Constellation, Workshops) and all five are legitimate landing
-targets today.
-
-**Picked:** five, laid out as 2-up on tablet and 5-up in a single row on
-laptop (≥ 1100px). Reads well in both. If Kaivalya confirms "four", the
-quickest cut is to drop Family Constellation (its page lives under
-`/workshops/family-constellation` so a visitor still finds it via
-Workshops).
+Kaivalya's call 2026-12-08: keep all five paths, laid out 3+2 centred
+on laptop. Five across a 1240px container had each circle at ~180px
+which read thin; 3+2 gives ~240px discs with proper presence. Phone
+one column, tablet two columns, laptop 3+2 centred.
 
 ## §2.4 — background behind the Hypnotherapy level list on laptop?
 
