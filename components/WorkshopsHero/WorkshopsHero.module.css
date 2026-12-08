@@ -114,7 +114,9 @@
   position: relative;
   margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(42px, 8vw, 72px);
+  /* Hero-title sizes cut 30% (Kaivalya review 2026-12-08). Previously
+     clamp(42px, 8vw, 72px). */
+  font-size: clamp(29px, 5.6vw, 50px);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -.02em;
