@@ -141,29 +141,31 @@ export function ContactForm({
 
       <div className={styles.row}>
         <label className={styles.field}>
-          <span className="sr-only">Your name</span>
-          <input name="name" type="text" required autoComplete="name" placeholder="Your name" className={styles.input} />
+          <span className={styles.label}>Your name</span>
+          <input name="name" type="text" required autoComplete="name" placeholder="Name" className="fld-p3" />
         </label>
         <label className={styles.field}>
-          <span className="sr-only">Phone or WhatsApp number</span>
-          <input name="phone" type="tel" required autoComplete="tel" placeholder="Phone / WhatsApp (+852)" className={styles.input} />
+          <span className={styles.label}>Phone or WhatsApp</span>
+          <input name="phone" type="tel" required autoComplete="tel" placeholder="+852" className="fld-p3" />
         </label>
         <label className={styles.field}>
-          <span className="sr-only">Email</span>
-          <input name="email" type="email" required autoComplete="email" inputMode="email" placeholder="Email" className={styles.input} />
+          <span className={styles.label}>Email</span>
+          <input name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" className="fld-p3" />
         </label>
       </div>
 
       {showProgrammeSelect && (
         <label className={styles.field}>
-          <span className={styles.selectLabel}>Which programme are you interested in? (optional)</span>
+          <span className={styles.label}>
+            Which programme are you interested in? <em className={styles.labelOptional}>(optional)</em>
+          </span>
           <select
             name="programme"
             className={styles.select}
             value={selectedProgramme}
             onChange={(e) => setSelectedProgramme(e.target.value)}
           >
-            <option value="">— choose one (optional) —</option>
+            <option value="">Choose one…</option>
             {options.map((o) => (<option key={o.value} value={o.value}>{o.label}</option>))}
           </select>
         </label>
@@ -171,12 +173,14 @@ export function ContactForm({
 
       {showMessage && (
         <label className={styles.field}>
-          <span className={styles.selectLabel}>Anything else we should know? (optional)</span>
+          <span className={styles.label}>
+            Anything else we should know? <em className={styles.labelOptional}>(optional)</em>
+          </span>
           <textarea
             name="message"
             rows={3}
             placeholder="A short note helps us reply faster."
-            className={styles.textarea}
+            className="fld-p3-area"
           />
         </label>
       )}
@@ -196,7 +200,7 @@ export function ContactForm({
       <input type="hidden" name="sessionDateStart" value={sessionDate} />
 
       <div className={styles.actions}>
-        <button type="submit" className={styles.submit} disabled={status === "submitting"}>
+        <button type="submit" className="btn--p3" disabled={status === "submitting"}>
           {status === "submitting" ? "Sending…" : "Send"}
         </button>
         <p className={styles.fineprint}>

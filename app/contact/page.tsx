@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
@@ -29,19 +30,54 @@ const OTHER_EKAA_SITES = [
 ];
 
 export default function ContactPage() {
+  const socials = [
+    { label: "Facebook", href: siteSettings.socials.fb },
+    { label: "Instagram", href: siteSettings.socials.ig },
+    { label: "LinkedIn", href: siteSettings.socials.in },
+  ].filter((s) => Boolean(s.href));
+
+  // "Other ways to reach us" renders as hairline rows (like About
+  // affiliations). Each row has a kicker label, a value column and an
+  // optional external arrow. Entries hide entirely when there's no
+  // value to show (Part 4 §4 empty-slot rule).
+  const otherWays: Array<{ label: string; value: React.ReactNode; href?: string; external?: boolean }> = [];
+  if (whatsappEnabled()) {
+    otherWays.push({ label: "WhatsApp", value: whatsappLabel(), href: whatsappHref(), external: true });
+  }
+  otherWays.push({ label: "Email", value: siteSettings.email, href: `mailto:${siteSettings.email}` });
+  if (siteSettings.phone)   otherWays.push({ label: "Phone",       value: siteSettings.phone });
+  if (siteSettings.address) otherWays.push({ label: "Address",     value: siteSettings.address });
+  if (siteSettings.hours)   otherWays.push({ label: "Hours (HKT)", value: siteSettings.hours });
+
   return (
     <>
       <Header />
       <main id="main">
+        {/* Harbour header band — matches the Home / Programmes-roadmap
+           pattern (Kaivalya review 2026-12-08). Phone stacks: banner
+           strip up top, text column below the paper fade. */}
         <section className={styles.hero} aria-labelledby="contact-h1">
-          <p className="eyebrow-p3">Contact Us</p>
-          <h1 id="contact-h1" className={styles.title}>
-            Let&rsquo;s <span className={styles.titleItalic}>talk</span>
-          </h1>
-          <p className={styles.lead}>
-            Tell us where you are, and we&rsquo;ll point you at the next step.
-            WhatsApp, email, or a note through the form — whatever is easiest.
-          </p>
+          <Image
+            src="/assets/media/hk-banner-2000.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className={styles.heroBanner}
+          />
+          <div className={styles.heroOverlay} aria-hidden="true" />
+          <div className={styles.heroBottomFade} aria-hidden="true" />
+          <div className={styles.heroInner}>
+            <p className="eyebrow-p3">Contact Us</p>
+            <h1 id="contact-h1" className={styles.title}>
+              Let&rsquo;s <span className={styles.titleItalic}>talk</span>
+            </h1>
+            <p className={styles.lead}>
+              Tell us where you are, and we&rsquo;ll point you at the next
+              step. WhatsApp, email, or a note through the form — whatever
+              is easiest.
+            </p>
+          </div>
         </section>
 
         <div className={styles.cols}>
@@ -55,64 +91,58 @@ export default function ContactPage() {
             />
           </div>
 
-          <aside className={styles.panel} aria-label="Other ways to reach us">
-            <h2 className={styles.panelTitle}>Other ways to reach us</h2>
+          {/* "Other ways to reach us" — same hairline-row treatment as
+             the About affiliations (Kaivalya review). No cream aside. */}
+          <aside className={styles.panel} aria-labelledby="other-h">
+            <h2 id="other-h" className={styles.panelTitle}>Other ways to reach us</h2>
 
-            {whatsappEnabled() && (
-              <a href={whatsappHref()} {...whatsappAttrs()} className="btn--p3-wa">
-                {whatsappLabel()}
-              </a>
+            <ul className={styles.otherList}>
+              {otherWays.map((r) => (
+                <li key={r.label} className={styles.otherItem}>
+                  <span className={styles.otherLabel}>{r.label}</span>
+                  <span className={styles.otherValue}>
+                    {r.href ? (
+                      <a
+                        href={r.href}
+                        className={styles.otherLink}
+                        {...(r.external
+                          ? { target: "_blank", rel: "noopener noreferrer" as const }
+                          : {})}
+                      >
+                        {r.value}{r.external ? " ↗" : ""}
+                      </a>
+                    ) : (
+                      r.value
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {socials.length > 0 && (
+              <div className={styles.row}>
+                <span className={styles.rowLabel}>Social</span>
+                <div className={styles.rowValue}>
+                  {socials.map((s, i) => (
+                    <span key={s.label}>
+                      {i > 0 && <span aria-hidden="true" className={styles.sep}>·</span>}
+                      <a href={s.href as string} target="_blank" rel="noopener noreferrer" className={styles.otherLink}>{s.label}</a>
+                    </span>
+                  ))}
+                </div>
+              </div>
             )}
 
-            <dl className={styles.contactList}>
-              <div className={styles.contactLine}>
-                <dt className={styles.contactLabel}>Email</dt>
-                <dd className={styles.contactValue}>
-                  <a href={`mailto:${siteSettings.email}`} className={styles.link}>
-                    {siteSettings.email}
-                  </a>
-                </dd>
-              </div>
-
-              {siteSettings.phone && (
-                <div className={styles.contactLine}>
-                  <dt className={styles.contactLabel}>Phone</dt>
-                  <dd className={styles.contactValue}>{siteSettings.phone}</dd>
-                </div>
-              )}
-
-              {siteSettings.address && (
-                <div className={styles.contactLine}>
-                  <dt className={styles.contactLabel}>Address</dt>
-                  <dd className={styles.contactValue}>{siteSettings.address}</dd>
-                </div>
-              )}
-
-              {siteSettings.hours && (
-                <div className={styles.contactLine}>
-                  <dt className={styles.contactLabel}>Hours (HKT)</dt>
-                  <dd className={styles.contactValue}>{siteSettings.hours}</dd>
-                </div>
-              )}
-            </dl>
-
-            <div className={styles.socials}>
-              {siteSettings.socials.fb && <a href={siteSettings.socials.fb} className={styles.socialLink} target="_blank" rel="noopener noreferrer">Facebook</a>}
-              {siteSettings.socials.ig && <a href={siteSettings.socials.ig} className={styles.socialLink} target="_blank" rel="noopener noreferrer">Instagram</a>}
-              {siteSettings.socials.in && <a href={siteSettings.socials.in} className={styles.socialLink} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
-            </div>
-
-            <div className={styles.other}>
-              <p className={styles.otherLabel}>Other EKAA websites</p>
-              <ul className={styles.otherList}>
-                {OTHER_EKAA_SITES.map((s) => (
-                  <li key={s.href}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={styles.otherLink}>
-                      {s.label} ↗
-                    </a>
-                  </li>
+            <div className={styles.row}>
+              <span className={styles.rowLabel}>Other EKAA websites</span>
+              <div className={styles.rowValue}>
+                {OTHER_EKAA_SITES.map((s, i) => (
+                  <span key={s.href}>
+                    {i > 0 && <span aria-hidden="true" className={styles.sep}>·</span>}
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={styles.otherLink}>{s.label} ↗</a>
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           </aside>
         </div>

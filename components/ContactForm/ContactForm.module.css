@@ -1,18 +1,19 @@
+/* Review 2026-12-08: this was the only boxy form left on the site. The
+   white card is gone; inputs now use the underline-style `.fld-p3` from
+   globals.css (same as InterestForm); groupings use hairline rules
+   between blocks instead of a container. */
+
 .card {
   width: 100%;
-  padding: 20px 18px 22px;
-  border-radius: 18px;
-  background: #fff;
-  border: 1px solid var(--hairline);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 500;
   color: var(--hull);
   line-height: 1.22;
@@ -24,43 +25,57 @@
 .row {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px 24px;
 }
 
-.field { display: block; }
+.field { display: flex; flex-direction: column; gap: 6px; }
 
-.selectLabel {
-  display: block;
-  font-size: 13px;
+.label {
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.labelOptional {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--secondary);
-  margin-bottom: 4px;
 }
 
-.input, .select, .textarea {
+/* Underline-field variants: a select needs its own chevron since the
+   shared .fld-p3 is tuned for text inputs. */
+.select {
   width: 100%;
-  height: 46px;
-  padding: 0 14px;
-  border-radius: var(--radius-input);
-  border: 1px solid var(--input-border);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: inherit;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 32px 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--input-under);
+  background-color: transparent;
+  background-image: linear-gradient(45deg, transparent 50%, var(--plum) 50%), linear-gradient(135deg, var(--plum) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 60%, calc(100% - 14px) 60%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  appearance: none;
+  font: inherit;
   font-size: 16px;
-  line-height: 1.4;
+  color: var(--ink);
 }
-
-.select { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg, transparent 50%, var(--plum) 50%), linear-gradient(135deg, var(--plum) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
-
-.textarea { min-height: 96px; height: auto; padding: 12px 14px; resize: vertical; }
-
-.input:focus, .select:focus, .textarea:focus { border-color: var(--plum); outline-color: var(--plum); }
+.select:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--plum);
+  border-bottom-width: 1.5px;
+}
 
 .consent {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline-ink);
 }
 .consentBox {
   margin-top: 3px;
@@ -70,52 +85,35 @@
 }
 .consentText {
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--ink);
 }
 
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  padding-top: 8px;
 }
 
-.submit {
-  height: 48px;
-  padding: 0 32px;
-  border-radius: var(--radius-pill);
-  background: var(--plum);
-  color: #fff;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  border: 0;
-  cursor: pointer;
-}
-.submit:hover { background: var(--plum-deep); }
-.submit:disabled { opacity: .7; cursor: default; }
-
-.fineprint { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--secondary); }
+.fineprint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--secondary); }
 .privacy { color: var(--plum); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .privacy:hover { color: var(--plum-deep); }
 .waLink { color: var(--whatsapp-link); font-weight: 600; text-decoration: none; }
 .waLink:hover { color: #0C6933; }
 
-.success { margin: 0; font-size: 15px; line-height: 1.55; color: var(--secondary); }
+.success { margin: 0; font-size: 15px; line-height: 1.55; color: var(--secondary-strong); }
 
 .error {
   margin: 0;
-  padding: 10px 12px;
-  background: var(--tint-rose);
-  border: 1px solid rgba(168, 75, 69, .35);
-  border-radius: 10px;
-  font-size: 14px;
+  padding: 10px 0;
   color: var(--sail-deep);
+  font-size: 14px;
+  border-top: 1px solid rgba(168, 75, 69, .35);
 }
 
 @media (min-width: 1024px) {
-  .card { padding: 26px 28px 28px; border-radius: 20px; }
-  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .actions { flex-direction: row; align-items: center; gap: 18px; }
-  .submit { width: auto; flex: 0 0 auto; }
+  .title { font-size: 28px; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .actions { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding-top: 0; }
 }
