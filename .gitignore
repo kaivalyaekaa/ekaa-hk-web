@@ -13,7 +13,13 @@ dist/
 
 # full-page acceptance captures and Lighthouse JSON — regenerate with
 # `node tools/screenshots.mjs --all --clean` and `npx lighthouse ...`
-screenshots/
+# Everything inside screenshots/ is ignored EXCEPT screenshots/slots/,
+# which holds the persistent slot-reference captures for the designer.
+# (A naked `screenshots/` entry would stop git descending into the dir,
+# so a later `!screenshots/slots/` exception would never match. Match
+# files instead: `screenshots/*` keeps the exception path open.)
+screenshots/*
+!screenshots/slots/
 lighthouse/
 
 # visitor PII (names, phones, emails from the enquiry form)
