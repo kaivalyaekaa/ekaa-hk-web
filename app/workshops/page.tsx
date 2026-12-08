@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { WorkshopsHero } from "@/components/WorkshopsHero/WorkshopsHero";
-import { WorkshopsGrid } from "@/components/WorkshopsGrid/WorkshopsGrid";
+import { WorkshopsShelf } from "@/components/WorkshopsShelf/WorkshopsShelf";
 import { TestimonialStrip } from "@/components/TestimonialStrip/TestimonialStrip";
 import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
 import { InterestForm } from "@/components/InterestForm/InterestForm";
@@ -62,7 +62,7 @@ export default function WorkshopsPage() {
       <Header />
       <main id="main">
         <WorkshopsHero />
-        <WorkshopsGrid workshops={published} />
+        <WorkshopsShelf workshops={published} />
 
         <TestimonialStrip testimonials={testimonials} />
 

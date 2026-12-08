@@ -23,6 +23,12 @@ export type Workshop = {
   durationLabel?: string;     // "3 days", "4-week course", …
   format?: string;            // "Retreat", "Workshop", …
   prerequisiteChip?: string;  // e.g. "For EKAA graduates"
+  // Line-art mandala shown on the shelf tile at low opacity behind the
+  // text. Part 5 §7 Direction A — DESIGN_ASSETS.md specs these as
+  // `mandala-{slug}.png`, 600x600, transparent. The disc is designed
+  // to look finished without the mandala, so this stays unset until
+  // each PNG lands.
+  mark?: string;              // absolute path under /public
   sections: WorkshopSection[];
   published: boolean;
   order: number;

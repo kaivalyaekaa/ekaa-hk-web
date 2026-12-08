@@ -1,0 +1,208 @@
+/* Part 5 §7 Direction A — Shelf of mandalas.
+
+   A horizontal snap-rail of round palette discs. Each tile is a
+   complete design in its own right (gradient + gold ring + grain +
+   ornament + name) so the nine artwork-less workshops look deliberate
+   today. A delivered `mandala-{slug}.png` sits behind the text at
+   low opacity and improves the tile without rescuing it.
+
+   Phone gesture: `touch-action: pan-x` lets vertical page scrolls
+   bubble through; `scroll-snap-type: x proximity` makes the rail feel
+   like a carousel without hijacking momentum. The rail section has a
+   finite height so vertical scroll past it keeps working.
+*/
+
+.wrap {
+  position: relative;
+  padding: 44px 0 0;
+}
+
+.railFrame {
+  position: relative;
+}
+
+/* The rail itself — horizontal snap scroller. */
+.rail {
+  list-style: none;
+  padding: 10px 22px 24px;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 22px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* The browser handles the gesture: horizontal pans move the rail,
+     vertical pans bubble up to the page. */
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+.tile {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+}
+
+/* The disc — a circle, 280px phone / 340px laptop. Radial gradient from
+   the palette's light edge to its deep centre so the disc has depth. */
+.disc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 280px;
+  height: 280px;
+  border-radius: 140px;
+  overflow: hidden;
+  padding: 36px 28px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: var(--paper);
+  box-shadow: 0 32px 54px -32px rgba(74, 22, 82, .55);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.disc:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 42px 60px -32px rgba(74, 22, 82, .65);
+}
+.disc:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
+
+/* Palette variants — gradient from a lighter tint at top-left to the
+   deeper tone at bottom-right. Each colour is a stop on the EKAA
+   palette so the shelf still reads EKAA, not generic-tile-carousel. */
+.p_plum  { background: radial-gradient(130% 110% at 25% 15%, #8B4A96 0%, #6E2D79 48%, #4A164A 100%); }
+.p_rose  { background: radial-gradient(130% 110% at 25% 15%, #D36C67 0%, #A84B45 55%, #6A1D04 100%); }
+.p_gold  { background: radial-gradient(130% 110% at 25% 15%, #E3C99A 0%, #B8925A 55%, #6A1D04 100%); color: #3B1A08; }
+.p_hull  { background: radial-gradient(130% 110% at 25% 15%, #8E3416 0%, #6A1D04 55%, #4A0F00 100%); }
+
+/* Gold inset ring — inner stroke that sits off the edge of the disc. */
+.ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 999px;
+  border: 1px dashed rgba(201, 168, 120, .72);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Mandala slot — only present when `mark` is set on the workshop.
+   Behind the text, generous low opacity, filling the disc. */
+.mandala {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: .34;
+  mix-blend-mode: screen;
+  z-index: 1;
+  pointer-events: none;
+}
+.p_gold .mandala { mix-blend-mode: multiply; opacity: .28; }
+
+/* Gold ornament just above the eyebrow. Sits on z above grain + ring. */
+.ornament {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 10px;
+  color: rgba(201, 168, 120, .9);
+}
+.p_gold .ornament { color: rgba(74, 22, 82, .55); }
+
+.eyebrow {
+  position: relative;
+  z-index: 3;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  color: rgba(255, 255, 255, .85);
+}
+.p_gold .eyebrow { color: rgba(74, 22, 82, .78); }
+
+.name {
+  position: relative;
+  z-index: 3;
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.12;
+  font-weight: 500;
+  color: inherit;
+  max-width: 11ch;
+}
+
+.know {
+  position: relative;
+  z-index: 3;
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  opacity: .85;
+}
+
+/* Laptop nav arrows — hidden on phone (swipe), shown on wide screens. */
+.nav {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--plum);
+  border: 1px solid var(--hairline-ink);
+  box-shadow: 0 10px 20px -12px rgba(74, 22, 82, .4);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.nav:hover { color: var(--plum-deep); }
+.nav:disabled { opacity: .35; cursor: default; }
+.navLeft { left: 6px; }
+.navRight { right: 6px; }
+
+.hint {
+  margin: 10px 22px 0;
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  text-align: center;
+  color: var(--secondary);
+}
+
+@media (min-width: 1024px) {
+  .wrap { padding: 72px 0 0; }
+
+  .rail {
+    padding: 14px 64px 36px;
+    gap: 28px;
+    scroll-padding-inline: 64px;
+  }
+
+  .disc {
+    width: 340px;
+    height: 340px;
+    border-radius: 170px;
+    padding: 44px 36px;
+  }
+
+  .ring { inset: 18px; }
+
+  .name {
+    margin-top: 12px;
+    font-size: 28px;
+  }
+
+  .eyebrow { font-size: 11px; letter-spacing: .26em; }
+
+  .nav { display: inline-flex; }
+
+  .hint { margin: 14px 0 0; font-size: 13px; }
+}
