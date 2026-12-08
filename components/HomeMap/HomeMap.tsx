@@ -119,10 +119,11 @@ export function HomeMap({ stats }: Props) {
   // `pts.hk` is stored as `[[x, y]]` (array of one point); unwrap.
   const hkPt = worldMap.pts.hk as unknown as [number, number][] | [number, number];
   const [hkX, hkY] = (Array.isArray(hkPt[0]) ? hkPt[0] : hkPt) as [number, number];
-  // Part 5 §1.4: India is the origin. Position traced by eye against the
-  // `hi["356"]` India outline in world-map.json — roughly central India.
-  const inX = 701.4;
-  const inY = 193;
+  // Part 5 §1.4: India is the origin. Position = centre of the
+  // `hi["356"]` India outline's bounding box in world-map.json
+  // (bbox x 687-764, y 139-229 → centre 725.5, 184).
+  const inX = 725.5;
+  const inY = 184;
   // Destinations the lines fan out to — all main centres plus Hong Kong.
   // If a centre happens to share the India coordinate the line is
   // zero-length and invisible, which is the right behaviour.
@@ -245,15 +246,23 @@ export function HomeMap({ stats }: Props) {
             );
           })}
 
-          {/* India — the origin marker, labelled; ramps in first. */}
+          {/* India — the origin marker, labelled; ramps in first.
+             The label sits below-left of the marker with a paper halo
+             behind the text so it doesn't collide with the lines
+             fanning out from India to every centre. */}
           <g>
             <circle cx={inX} cy={inY} r={6 * inSlice} fill="rgba(110,45,121,.18)" />
             <circle cx={inX} cy={inY} r={3 * inSlice} fill="var(--plum)" />
             <text
-              x={inX - 4}
-              y={inY + 14}
+              x={inX - 18}
+              y={inY + 18}
               fontSize="10"
               fontFamily="Lora, Georgia, serif"
+              textAnchor="end"
+              paintOrder="stroke"
+              stroke="var(--paper)"
+              strokeWidth="3"
+              strokeLinejoin="round"
               fill="var(--hull)"
               opacity={inSlice}
             >
@@ -270,6 +279,10 @@ export function HomeMap({ stats }: Props) {
               y={hkY + 4}
               fontSize="10"
               fontFamily="Lora, Georgia, serif"
+              paintOrder="stroke"
+              stroke="var(--paper)"
+              strokeWidth="3"
+              strokeLinejoin="round"
               fill="var(--hull)"
               opacity={hkSlice}
             >

@@ -7,6 +7,11 @@ import type { HomeIntent } from "@/lib/types";
 // EKAA can approve / revise during their review; the HomeStarts row drops
 // an intent whose `line` is empty rather than showing a labelled row with
 // no sentence.
+//
+// `mark` is intentionally unset on every intent until the graphic
+// designer delivers the `start-{slug}.png` files specced in
+// `docs/DESIGN_ASSETS.md`. When one lands, set `mark` to the file path
+// and the ring picks it up — no component change needed.
 export const homeIntents: HomeIntent[] = [
   {
     slug: "decode",

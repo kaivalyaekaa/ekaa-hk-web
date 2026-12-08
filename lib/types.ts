@@ -197,6 +197,11 @@ export type HomeIntent = {
   line?: string;              // "I want to..." — omitted = tile falls back to label only
   href: string;               // internal route or #id
   tint: HomeIntentTint;       // chooses the radial gradient background
+  // Line-art mark shown inside the circle (DESIGN_ASSETS.md:
+  // `start-{slug}.png`, 600x600, transparent). Leave unset until the
+  // asset ships — HomeStarts renders an empty gold ring instead, no
+  // broken-image icon.
+  mark?: string;              // absolute path under /public, e.g. "/assets/media/start-decode.png"
   order: number;
 };
 
