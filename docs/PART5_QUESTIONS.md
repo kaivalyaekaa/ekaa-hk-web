@@ -16,6 +16,15 @@ quickest cut is to drop Family Constellation (its page lives under
 `/workshops/family-constellation` so a visitor still finds it via
 Workshops).
 
+## §2.4 — background behind the Hypnotherapy level list on laptop?
+
+The brief says Kaivalya is undecided whether the laptop view needs a
+background panel behind the level list. **Picked:** no background — same
+as today. The hairline-only treatment matches every other sectioned list
+on the site and avoids adding a one-off beige panel. If he wants a panel
+back, the cheapest option is a `background: var(--card)` rule on the
+`.laptop` container in `HypnotherapyJourney.module.css`.
+
 ## §8 — new name for `/roadmap`
 
 The brief suggested "Certification path" or "Becoming a therapist". I used

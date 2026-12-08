@@ -18,14 +18,7 @@ export function DecodeHero() {
         <span className={styles.archInner} />
       </span>
 
-      <p className={styles.breadcrumb}>
-        <Link href="/" className={styles.crumbLink}>Home</Link>
-        <span aria-hidden="true"> · </span>
-        <Link href="/programmes" className={styles.crumbLink}>Programmes</Link>
-        <span aria-hidden="true"> · </span>
-        <span>DECODE</span>
-      </p>
-
+      {/* Breadcrumb removed per Part 5 §2.1. */}
       <div className={styles.heroMedWrap}>
         <MandalaBackdrop variant="rose" className={styles.heroMandala} />
         <span aria-hidden="true" className={styles.rip} />

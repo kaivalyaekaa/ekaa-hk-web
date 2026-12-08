@@ -9,9 +9,11 @@ type Props = {
   /**
    * Full breadcrumb trail, deepest last (e.g. Home · Hypnotherapy · Level 1).
    * Phone shows the second-to-last label as a "‹ Back" link (or "‹ Home" when
-   * there are only two entries).
+   * there are only two entries). Pass `[]` or omit to hide the breadcrumb —
+   * Part 5 §2.1 removes the breadcrumb on programme-family landings where
+   * the nav already places the visitor.
    */
-  breadcrumb: Crumb[];
+  breadcrumb?: Crumb[];
   title: string;
   description: string;
   factChips: string[];
@@ -27,7 +29,8 @@ function WhatsAppIcon() {
 }
 
 export function DetailBanner({ breadcrumb, title, description, factChips }: Props) {
-  const back = breadcrumb.length >= 2 ? breadcrumb[breadcrumb.length - 2] : breadcrumb[0];
+  const crumbs = breadcrumb ?? [];
+  const back = crumbs.length >= 2 ? crumbs[crumbs.length - 2] : crumbs[0];
   return (
     <section className={styles.band} aria-labelledby="detail-h1">
       <div className={styles.imageWrap}>
@@ -43,25 +46,27 @@ export function DetailBanner({ breadcrumb, title, description, factChips }: Prop
       </div>
 
       <div className={styles.inner}>
-        <nav className={`eyebrow ${styles.breadcrumb}`} aria-label="Breadcrumb">
-          <span className={styles.breadcrumbDesktop}>
-            {breadcrumb.map((c, i) => (
-              <span key={`${c.label}-${i}`}>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                {c.href ? (
-                  <Link href={c.href} className={styles.breadcrumbLink}>{c.label}</Link>
-                ) : (
-                  <span>{c.label}</span>
-                )}
-              </span>
-            ))}
-          </span>
-          {back?.href && (
-            <Link href={back.href} className={`${styles.breadcrumbLink} ${styles.breadcrumbMobile}`}>
-              ‹ {back.label}
-            </Link>
-          )}
-        </nav>
+        {crumbs.length > 0 && (
+          <nav className={`eyebrow ${styles.breadcrumb}`} aria-label="Breadcrumb">
+            <span className={styles.breadcrumbDesktop}>
+              {crumbs.map((c, i) => (
+                <span key={`${c.label}-${i}`}>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  {c.href ? (
+                    <Link href={c.href} className={styles.breadcrumbLink}>{c.label}</Link>
+                  ) : (
+                    <span>{c.label}</span>
+                  )}
+                </span>
+              ))}
+            </span>
+            {back?.href && (
+              <Link href={back.href} className={`${styles.breadcrumbLink} ${styles.breadcrumbMobile}`}>
+                ‹ {back.label}
+              </Link>
+            )}
+          </nav>
+        )}
 
         <h1 id="detail-h1" className={styles.title}>{title}</h1>
         <p className={styles.lead}>{description}</p>

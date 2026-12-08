@@ -1,8 +1,16 @@
+/* Part 5 §2.2: body text and the interest form butted together.
+   The form is now its own section with clear air above it on every
+   page where it follows body text. */
 .wrap {
   position: relative;
   max-width: 720px;
   margin: 0 auto;
-  padding: 24px 0 0;
+  padding: 56px 22px 0;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .wrap { padding: 72px 0 0; }
 }
 
 .title {

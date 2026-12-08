@@ -1,4 +1,6 @@
 import Link from "next/link";
+// Breadcrumb removed per Part 5 §2.1 — Home · Programmes · Hypnotherapy
+// was noise. The nav + the hero title already place the visitor.
 import { Medallion } from "@/components/Medallion/Medallion";
 import { MandalaBackdrop } from "@/components/ui/Mandala/Mandala";
 import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
@@ -15,14 +17,6 @@ export function HypnotherapyHero() {
       <span aria-hidden="true" className={styles.arch}>
         <span className={styles.archInner} />
       </span>
-
-      <p className={styles.breadcrumb}>
-        <Link href="/" className={styles.crumbLink}>Home</Link>
-        <span aria-hidden="true"> · </span>
-        <Link href="/programmes" className={styles.crumbLink}>Programmes</Link>
-        <span aria-hidden="true"> · </span>
-        <span>Hypnotherapy</span>
-      </p>
 
       {/* Hero medallion + mandala + ripples. The .heroMed wrapper's
          percentage-based layout keeps everything centred. */}
