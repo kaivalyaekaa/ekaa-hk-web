@@ -120,64 +120,41 @@ No per-page image slots beyond the shared `hk-banner-2000.jpg` header.
 
 ---
 
-## Recommendation — level-card thumbnails (§4)
+## Level-card thumbnails (§4) — RESOLVED
 
-**Recommendation: drop them.**
+Dropped. The decisive fact was that 7 of the 13 `thumbnail`/
+`thumbnailAlt` values pointed at files that didn't exist — anything
+that had re-imported the orphaned `FamilyLevels` component would have
+rendered 7 broken-image icons, the exact bug we closed on Home this
+morning.
 
-- `programme.thumbnail` and `programme.thumbnailAlt` are declared on 13
-  programmes in `content/programmes.ts`. Six of them have real values
-  (`level-1`, `l1-ttp`, `born-again`); the other seven are set but
-  point at files that don't exist (`level-2`, `level-3`, `level-4`,
-  `level-5`, and the four DECODE level thumbnails).
-- The only consumer was `components/FamilyLevels/`, retired in the
-  Part 3 rewrite and currently orphaned (no imports anywhere — grep
-  verified).
-- The new journey components (`HypnotherapyJourney`, `DecodeJourney`,
-  `TassoJourney`) are medallion-based. Adding a photo thumbnail to a
-  medallion-based journey would compete with the medallion visually
-  and require a new design decision — it's not a drop-in slot.
-- The detail pages (`ProgrammeDetailBody`) use the shared
-  `hk-banner-2000.jpg` header; they have no thumbnail slot either.
+What landed in the sweep:
 
-### What I'd do
+1. `components/FamilyLevels/` deleted.
+2. `Programme.thumbnail` and `Programme.thumbnailAlt` removed from
+   the type in `lib/types.ts`.
+3. All `thumbnail:` / `thumbnailAlt:` entries removed from
+   `content/programmes.ts` (11 lines across 11 programmes — hypno
+   L1-L5, l1-ttp, born-again, DECODE L1-L4).
+4. Twenty asset files deleted from `public/assets/media/`:
+   - `level-1-{400,600}.jpg + .webp`
+   - `l1-ttp-{400,600}.jpg + .webp`
+   - `born-again-{400,600}.jpg + .webp`
+   - `family-constellation-{400,600}.jpg + .webp` (old workshops-grid)
+   - `hidden-colors-{400,600}.jpg + .webp` (old workshops-grid)
+5. Six other orphaned components deleted in the same pass
+   (EnquiryForm, FamilyBanner, HomeIntents, HomeUpperFront,
+   NumbersBand, ScheduleTable) — grep confirmed none had any
+   external imports.
 
-If approved:
+Programme pages now carry no photography beyond the shared harbour
+header — this is deliberate, not an oversight. The journeys are
+medallion-based and the detail pages use the shared
+`hk-banner-2000.jpg` with text overlay.
 
-1. Delete `components/FamilyLevels/` entirely.
-2. Remove `thumbnail?` and `thumbnailAlt?` from the `Programme` type
-   in `lib/types.ts`.
-3. Remove all `thumbnail:` / `thumbnailAlt:` entries from the 13
-   programme definitions in `content/programmes.ts`.
-4. Delete the six orphaned JPG pairs from disk:
-   `level-1-{400,600}.jpg` + `.webp`, `l1-ttp-{400,600}.jpg` + `.webp`,
-   `born-again-{400,600}.jpg` + `.webp` (and their WebP siblings).
-5. Update `docs/DESIGN_ASSETS.md` to drop the "Programme level cards"
-   row.
-
-### The alternative
-
-If Kaivalya wants photo cards per level in the end, the medallion-based
-journeys are the wrong home for them — they'd need a separate "Levels
-in detail" strip below the journey (grid of 5 Hypnotherapy level cards
-for example). That's a new design decision, not a drop-in slot. Happy
-to propose a design if that's the call.
-
-Not building either until you say which. **Stopping here per the brief.**
-
----
-
-## Dead weight on disk
-
-Independent of the §4 decision:
-
-- `family-constellation-{600,400}.jpg + .webp` and
-  `hidden-colors-{600,400}.jpg + .webp` were the old workshops-grid
-  thumbnails. `WorkshopsGrid` was deleted in Part 5 §7 when the shelf
-  landed; nothing references these files anymore. Safe to delete from
-  disk once the shelf mandalas ship.
-
-Not deleted in this pass — tagged here so the designer's list and the
-disk match after Kaivalya's call.
+If photo-per-level is ever wanted, the medallion-based journeys are
+the wrong home — it would need a separate "Levels in detail" strip
+below the journey. New design decision, not a drop-in slot.
 
 ---
 

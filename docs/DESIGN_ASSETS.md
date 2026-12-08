@@ -30,7 +30,6 @@ showing an empty frame, so nothing looks broken while we wait.
 | Home — Glimpses of EKAA | `glimpse-01.jpg … glimpse-08.jpg` | 1200 x 800 | JPG, 3:2 | 6 to 8 real photographs from Hong Kong workshops and events. Faces must be people who have agreed to appear. | **NEEDED** |
 | Home — What people say | `(no image)` | — | — | Needs approved quotes with names, not artwork. | **NEEDED** |
 | Workshops shelf — mandalas, 10 total | `mandala-family-constellation.png, mandala-hidden-colors.png, mandala-the-quest.png, mandala-tamas.png, mandala-insomnia.png, mandala-fractals.png, mandala-koshas.png, mandala-the-labyrinth.png, mandala-circle-of-life.png, mandala-core-realignment.png` | 600 x 600 each | PNG, transparent | /workshops now renders as a horizontal shelf of coloured discs (one per workshop). Each disc already looks finished without a mandala. The mandala sits behind the text at ~0.34 opacity and gives the tile a line-art soul. Single-colour line drawing on transparent background — gold (`#C9A878`) reads well on every palette variant. Keep lines thick enough to show through at 0.34 opacity. Elemental Currents is unpublished, so its mandala can wait. The existing `family-constellation-{600,400}.jpg` and `hidden-colors-{600,400}.jpg` thumbnails are no longer used on /workshops — they can stay for the detail pages, but the shelf needs the transparent mandala PNG format above. | **NEEDED** |
-| Programme level cards | `level-2-600.jpg … level-5-600.jpg, decode-level-*, tasso-module-*` | 600 x 481 and 400 x 321 | JPG, 5:4 | Only level-1, l1-ttp and born-again exist. Hypnotherapy L2-L5, DECODE L1-L4 and the four awareness sessions, TASSO modules 1-6. | **NEEDED** |
 | Directors | `abhishek-kapadia-{400,600,900,1200}.jpg, priya-kp-{...}.jpg` | up to 1200 x 800 | JPG, 3:2 | Abhishek Kapadia and Priya KP, shot to match Yuvraj's existing portrait. All three stay text-only until all three exist. | **NEEDED** |
 | Affiliation logos | `affiliation-1.png … affiliation-7.png` | varies | PNG, transparent | HAVE, but 4-7 are 1100x1425 and up to 2.2MB each. Need trimming to ~400px on the long edge and under 60KB. | **FIX** |
 | Therapist directory | `therapist-{name}.jpg` | 800 x 800 | JPG, 1:1 | Headshots, once EKAA has Hong Kong therapists to list. | **LATER** |
@@ -50,4 +49,7 @@ showing an empty frame, so nothing looks broken while we wait.
 3. HEAL and INSIGHT illustrations.
 4. Glimpses photographs.
 5. Director portraits for Abhishek and Priya.
-6. Programme level cards.
+
+(Programme level cards were dropped in Part 6 — the programme pages
+are deliberately typography + medallions + the shared harbour header,
+with no per-level photography.)

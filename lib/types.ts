@@ -50,8 +50,6 @@ export type Programme = {
   benefits: BenefitGroup[];  // detail page "Course benefits" card
   curriculum: string[];      // detail page numbered modules
   notes?: string;            // Hypnotherapy-only "mandatory therapy session" block (§A1)
-  thumbnail?: string;        // base stem in /public/assets/media (sans extension)
-  thumbnailAlt?: string;
   videoUrl?: string;         // vimeo or youtube URL
   order: number;
   published: boolean;
