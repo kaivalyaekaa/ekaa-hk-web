@@ -1,5 +1,12 @@
+/* Part 5 §0: the sessions block was `margin: 56px 0` with no max-width or
+   horizontal padding — on a 1440px viewport its left edge sat at 0 and
+   its right edge at 1425, while every other block above it (HealingNote,
+   InterestForm, the hero) centered at 1320. Same container now. */
 .wrap {
-  margin: 56px 0;
+  max-width: 1320px;
+  margin: 56px auto;
+  padding: 0 22px;
+  box-sizing: border-box;
 }
 
 .heading {
@@ -186,7 +193,7 @@
 /* --------- Laptop table (≥ 1024px): hide phone list, show light table */
 
 @media (min-width: 1024px) {
-  .wrap { margin: 72px 0; }
+  .wrap { margin: 72px auto; padding: 0 40px; }
 
   .heading { font-size: 30px; }
 
@@ -194,35 +201,52 @@
 
   .deskTableWrap { display: block; }
 
+  /* Tightened layout (Part 5 §0). `table-layout: fixed` + explicit column
+     widths keep "Program", "Date", "Location", "Trainer", "Participants",
+     "Fees" and "Action" narrow so Event — the longest content — gets the
+     slack. Numbers add to 100%: 11 + 22 + 12 + 10 + 6 + 6 + 7 = 74 for the
+     fixed cols; Event gets the remaining 26. */
   .deskTable {
     width: 100%;
     margin-top: 22px;
     border-collapse: collapse;
     text-align: left;
+    table-layout: fixed;
   }
+
+  .deskTable colgroup col.prog    { width: 11%; }
+  .deskTable colgroup col.event   { width: 26%; }
+  .deskTable colgroup col.date    { width: 22%; }
+  .deskTable colgroup col.loc     { width: 12%; }
+  .deskTable colgroup col.trainer { width: 10%; }
+  .deskTable colgroup col.seats   { width:  6%; }
+  .deskTable colgroup col.fee     { width:  6%; }
+  .deskTable colgroup col.action  { width:  7%; }
 
   .deskTable thead tr { border-bottom: 1px solid var(--gold); }
   .deskTable th {
-    padding: 0 14px 12px 0;
+    padding: 0 10px 12px 0;
     text-align: left;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--secondary);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .deskTable tbody tr { border-bottom: 1px solid var(--hairline); }
-  .deskTable td { padding: 14px 14px 14px 0; vertical-align: top; }
+  .deskTable td { padding: 14px 10px 14px 0; vertical-align: top; }
 
   .deskRight { text-align: right; padding-right: 0; }
 
-  .deskProgCell { font-size: 15px; color: var(--secondary); white-space: nowrap; }
-  .deskEventCell { font-family: var(--font-display); font-size: 18px; line-height: 1.25; color: var(--ink); }
-  .deskDateCell { padding-top: 12px; padding-bottom: 12px; }
-  .deskLocCell { font-size: 15.5px; color: var(--ink); white-space: nowrap; }
-  .deskTrainerCell { font-size: 15.5px; color: var(--ink); white-space: nowrap; }
+  .deskProgCell { font-size: 13px; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .deskEventCell { font-family: var(--font-display); font-size: 16.5px; line-height: 1.25; color: var(--ink); }
+  .deskDateCell { padding-top: 12px; padding-bottom: 12px; font-size: 14px; }
+  .deskLocCell { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+  .deskTrainerCell { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
   .deskPartCell { white-space: nowrap; }
   .deskFeeCell { white-space: nowrap; }
 

@@ -109,15 +109,25 @@ export function SessionsBlock({
           page-level Schedule table in Stage 3). */}
       <div className={styles.deskTableWrap} role="region" aria-label={h2}>
         <table className={styles.deskTable}>
+          <colgroup>
+            <col className="prog" />
+            <col className="event" />
+            <col className="date" />
+            <col className="loc" />
+            <col className="trainer" />
+            <col className="seats" />
+            <col className="fee" />
+            <col className="action" />
+          </colgroup>
           <thead>
             <tr>
               <th scope="col">Program</th>
               <th scope="col">Event</th>
               <th scope="col">Date</th>
               <th scope="col">Location</th>
-              <th scope="col">Trainer / Instructor</th>
-              <th scope="col">Participants</th>
-              <th scope="col">Program fees</th>
+              <th scope="col">Trainer</th>
+              <th scope="col">Seats</th>
+              <th scope="col">Fees</th>
               <th scope="col" className={styles.deskRight}>Action</th>
             </tr>
           </thead>
