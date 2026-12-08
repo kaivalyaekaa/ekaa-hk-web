@@ -40,17 +40,22 @@ export default function DecodePage() {
 
   const levels = getProgrammesForFamilyGrid(FAMILY_SLUG, "level");
   const awareness = getProgrammesForFamilyGrid(FAMILY_SLUG, "awareness");
-  const masterclass = getProgrammesForFamilyGrid(FAMILY_SLUG, "masterclass")[0];
   const testimonials = getTestimonialsForFamily(FAMILY_SLUG);
 
-  // All sessions across DECODE's published programmes (levels + awareness
-  // + masterclass), keyed by composite id so Hypnotherapy's Level 1 does
-  // not leak in (Part 4 §A1).
-  const allProgrammes = [...levels, ...awareness, ...(masterclass ? [masterclass] : [])];
+  // Part 5 §5.3: the old `kind='masterclass'` "Overview of all four levels
+  // in one morning" is no longer surfaced on this page. The four
+  // awareness sessions have been reframed as free masterclasses (see
+  // DecodeOthers) — the one-morning overview was a different offering
+  // Kaivalya has dropped.
+  //
+  // Sessions across DECODE's published levels + awareness, keyed by
+  // composite id so Hypnotherapy's Level 1 does not leak in
+  // (Part 4 §A1).
+  const allProgrammes = [...levels, ...awareness];
   const sessions = getUpcomingSessionsByProgrammeSlugs(allProgrammes.map(programmeId));
 
   const dropdownOptions = [
-    ...allProgrammes.map((p) => ({ value: programmeId(p), label: p.fullName })),
+    ...levels.map((p) => ({ value: programmeId(p), label: p.fullName })),
     { value: "", label: "Not sure yet" },
   ];
 
@@ -70,11 +75,7 @@ export default function DecodePage() {
       <main id="main">
         <DecodeHero />
         <DecodeJourney programmes={levels} detailBase="/decode" />
-        <DecodeOthers
-          awareness={awareness}
-          masterclass={masterclass}
-          detailBase="/decode"
-        />
+        <DecodeOthers awareness={awareness} detailBase="/decode" />
 
         {/* "What people say" renders null when empty (production) */}
         <TestimonialStrip testimonials={testimonials} />
@@ -83,7 +84,7 @@ export default function DecodePage() {
           <InterestForm
             programmeTitle="DECODE"
             sourcePage="/decode"
-            dropdown={{ label: "Which level or session are you interested in?", options: dropdownOptions }}
+            dropdown={{ label: "Which level are you interested in?", options: dropdownOptions }}
           />
         </section>
 
