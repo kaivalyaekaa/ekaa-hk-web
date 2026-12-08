@@ -11,7 +11,9 @@ import styles from "./Header.module.css";
 // families don't live here (they're inside the Programmes panel); Schedule
 // and Workshops are their own top-level items. Privacy and Terms stay in the
 // footer. Published flags are respected by the renderer.
-const MORE_ORDER = ["contact", "roadmap", "trainers", "therapists", "franchisees", "blog", "books"] as const;
+// Part 5 §8: "Roadmap" (points at /programmes — the Two-paths page) sits
+// first, "Certification path" (the renamed /roadmap page) second.
+const MORE_ORDER = ["roadmap", "certificationPath", "contact", "trainers", "therapists", "franchisees", "blog", "books"] as const;
 
 // Programmes panel: two columns of per-programme entries, each with a short
 // subtitle. The entries point at existing routes; a subtitle that references

@@ -41,7 +41,14 @@ export const siteSettings: SiteSettings = {
     programmes:    { href: "/programmes",   label: "Programmes",   group: "programme", published: true  },
 
     about:         { href: "/about",        label: "About EKAA",   group: "ekaa",      published: true  },
-    roadmap:       { href: "/roadmap",      label: "Roadmap",      group: "ekaa",      published: true  },
+    // Part 5 §8: "Roadmap" (the menu item) now points at /programmes,
+    // because for Kaivalya the Two-paths page *is* the roadmap. The
+    // existing /roadmap page keeps its URL but is relabelled —
+    // "Certification path" describes what it actually is (internship
+    // rules + certification requirements). Both pages, both URLs stay.
+    // Naming logged in docs/PART5_QUESTIONS.md.
+    roadmap:          { href: "/programmes", label: "Roadmap",            group: "programme", published: true  },
+    certificationPath:{ href: "/roadmap",    label: "Certification path", group: "ekaa",      published: true  },
     schedule:      { href: "/schedule",     label: "Schedule",     group: "ekaa",      published: true  },
     contact:       { href: "/contact",      label: "Contact",      group: "ekaa",      published: true  },
 
