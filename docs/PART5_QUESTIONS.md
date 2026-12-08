@@ -3,12 +3,15 @@
 Where the brief left a decision open, I logged it here, picked the most
 conservative option, and carried on.
 
-## §1.3 — "Where would you like to start?" grid: four or five? — RESOLVED
+## §1.3 — "Where would you like to start?" grid — RESOLVED
 
-Kaivalya's call 2026-12-08: keep all five paths, laid out 3+2 centred
-on laptop. Five across a 1240px container had each circle at ~180px
-which read thin; 3+2 gives ~240px discs with proper presence. Phone
-one column, tablet two columns, laptop 3+2 centred.
+Kaivalya's final call 2026-12-08: keep all five paths, **single row of
+five on laptop** (180px rings). Phone one column, tablet two columns.
+
+The 3+2 split tried earlier took ~780px of vertical height — nearly a
+full laptop screen for one question — and the centred second row read
+as an afterthought. One row of five reads as one question with five
+answers.
 
 ## §2.4 — background behind the Hypnotherapy level list on laptop?
 
