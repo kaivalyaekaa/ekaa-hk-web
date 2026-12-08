@@ -10,10 +10,14 @@ type Props = { stats: Stats };
 // P3 §4.1 section 4 "EKAA around the world".
 // - Inline SVG, Natural Earth projection, viewBox 0 0 1000 436.
 // - Land, borders and highlighted-country paths from content/world-map.json.
+// - Part 5 §1.4: lines originate at India, not Hong Kong. The story is
+//   "EKAA began in India and spread outward — to the USA, UAE, Hong Kong,
+//   China, Singapore, Nigeria and beyond." Hong Kong is still the largest,
+//   labelled marker.
 // - Staged reveal (once, when in view):
 //     0.00–0.40   branch countries fade in; "Countries" counts up
 //     0.00–1.00   "Trainers", "Therapists", "Users" tick in parallel
-//     0.15–0.70   main centres + lines from Hong Kong stage in order;
+//     0.15–0.70   main centres + lines from India stage in order;
 //                 "Centres" counts up
 //     0.35–1.00   gold therapist-city dots pop in one by one;
 //                 "Cities" counts up
@@ -112,7 +116,17 @@ export function HomeMap({ stats }: Props) {
   const hi = worldMap.hi as Record<string, string>;
   const centres = worldMap.pts.centres as unknown as [number, number][];
   const dots = worldMap.pts.dots as unknown as [number, number][];
-  const [hkX, hkY] = worldMap.pts.hk as unknown as [number, number];
+  // `pts.hk` is stored as `[[x, y]]` (array of one point); unwrap.
+  const hkPt = worldMap.pts.hk as unknown as [number, number][] | [number, number];
+  const [hkX, hkY] = (Array.isArray(hkPt[0]) ? hkPt[0] : hkPt) as [number, number];
+  // Part 5 §1.4: India is the origin. Position traced by eye against the
+  // `hi["356"]` India outline in world-map.json — roughly central India.
+  const inX = 701.4;
+  const inY = 193;
+  // Destinations the lines fan out to — all main centres plus Hong Kong.
+  // If a centre happens to share the India coordinate the line is
+  // zero-length and invisible, which is the right behaviour.
+  const destinations: [number, number][] = [...centres, [hkX, hkY]];
 
   const highlightOpacity = Math.min(1, progress / 0.4);
 
@@ -121,6 +135,14 @@ export function HomeMap({ stats }: Props) {
     const start = 0.15 + (span * i) / Math.max(1, centres.length);
     return Math.min(1, Math.max(0, (progress - start) / 0.12));
   };
+
+  const destinationSlice = (i: number) => {
+    const span = 0.55; // 0.15 → 0.70
+    const start = 0.15 + (span * i) / Math.max(1, destinations.length);
+    return Math.min(1, Math.max(0, (progress - start) / 0.12));
+  };
+
+  const inSlice = Math.min(1, Math.max(0, progress / 0.15));
 
   const dotSlice = (i: number) => {
     const span = 0.65; // 0.35 → 1.00
@@ -174,18 +196,19 @@ export function HomeMap({ stats }: Props) {
             />
           ))}
 
-          {/* Lines from Hong Kong to each main centre — drawn as the centre
-             pops in. Using the same slice so the pair feels like a single
-             gesture. */}
-          {centres.map(([x, y], i) => {
-            const s = centreSlice(i);
-            const cx = hkX + (x - hkX) * s;
-            const cy = hkY + (y - hkY) * s;
+          {/* Part 5 §1.4: lines originate at India, not Hong Kong.
+             India → USA, UAE, Hong Kong, China, Singapore and the rest.
+             Each line grows from India towards its destination as that
+             destination pops in. */}
+          {destinations.map(([x, y], i) => {
+            const s = destinationSlice(i);
+            const cx = inX + (x - inX) * s;
+            const cy = inY + (y - inY) * s;
             return (
               <line
                 key={`line-${i}`}
-                x1={hkX}
-                y1={hkY}
+                x1={inX}
+                y1={inY}
                 x2={cx}
                 y2={cy}
                 stroke="rgba(110,45,121,.45)"
@@ -221,6 +244,22 @@ export function HomeMap({ stats }: Props) {
               </g>
             );
           })}
+
+          {/* India — the origin marker, labelled; ramps in first. */}
+          <g>
+            <circle cx={inX} cy={inY} r={6 * inSlice} fill="rgba(110,45,121,.18)" />
+            <circle cx={inX} cy={inY} r={3 * inSlice} fill="var(--plum)" />
+            <text
+              x={inX - 4}
+              y={inY + 14}
+              fontSize="10"
+              fontFamily="Lora, Georgia, serif"
+              fill="var(--hull)"
+              opacity={inSlice}
+            >
+              India
+            </text>
+          </g>
 
           {/* Hong Kong — the largest marker, labelled; ramps in early. */}
           <g>
