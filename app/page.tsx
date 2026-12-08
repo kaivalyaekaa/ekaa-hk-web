@@ -49,7 +49,10 @@ export default function Home() {
         <HomeStarts intents={homeIntents} />
         <HomeMap stats={siteSettings.stats} />
         <WelcomeFounder videoUrl={siteSettings.founderVideoUrl} />
-        <HomeHealInsight />
+        <HomeHealInsight
+          insightIssue={siteSettings.insightIssue}
+          images={siteSettings.homeImages}
+        />
         <GlimpsesStrip glimpses={glimpses} />
         <TestimonialStrip testimonials={testimonials} />
       </main>

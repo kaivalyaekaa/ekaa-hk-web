@@ -231,6 +231,25 @@ export type PageEntry = {
   published: boolean;
 };
 
+// Current INSIGHT issue on the Home magazine block. Part 6 §1: `coverImage`
+// optional slot added (insight-cover.jpg, 1000x1294, 3:4). The card hides
+// when no issue is set; the cover sits beside the actions on laptop.
+export type InsightIssue = {
+  title: string;
+  url?: string;
+  pastUrl?: string;
+  coverImage?: string;         // absolute path under /public
+};
+
+// Home-page image slots. Each is an optional absolute path under /public.
+// Part 6 §1-§3: when a path is set and the file exists, the slot renders;
+// when unset, the layout closes up — HomeHealInsight does NOT render an
+// <Image> for a missing file.
+export type HomeImages = {
+  heal?: string;               // line-art illustration, ~240px on the page
+  insight?: string;            // line-art illustration, ~240px on the page
+};
+
 export type SiteSettings = {
   whatsappNumber: string;      // digits only
   email: string;
@@ -242,6 +261,8 @@ export type SiteSettings = {
   socials: Socials;
   stats: Stats;
   pages: Record<string, PageEntry>;
+  homeImages?: HomeImages;     // optional block; absent fields hide their slot
+  insightIssue?: InsightIssue; // optional; block hides entirely when absent
 };
 
 export type Enquiry = {

@@ -62,4 +62,26 @@ export const siteSettings: SiteSettings = {
     privacy:       { href: "/privacy",      label: "Privacy",      group: "legal",     published: true  },
     terms:         { href: "/terms",        label: "Terms",        group: "legal",     published: true  },
   },
+
+  // Part 6 §1: optional line-art marks for the HEAL and INSIGHT blocks
+  // on Home. Leave each field unset until the designer delivers the PNG
+  // specced in docs/PART6_SLOTS.md — HomeHealInsight renders the <Image>
+  // only when the path is present, so an absent file never produces a
+  // broken-image icon.
+  //
+  // homeImages: {
+  //   heal: "/assets/media/heal.png",
+  //   insight: "/assets/media/insight.png",
+  // },
+
+  // Part 6 §3: when a monthly issue ships, set this block. `coverImage`
+  // (optional) renders the current issue's cover alongside the Read link;
+  // omit it to show the title + Read button only.
+  //
+  // insightIssue: {
+  //   title: "February 2027 — Theme title",
+  //   url: "https://ekaa.global/insight/2027-02",
+  //   pastUrl: "/insight",
+  //   coverImage: "/assets/media/insight-cover.jpg",
+  // },
 };
