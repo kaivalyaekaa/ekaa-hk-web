@@ -66,10 +66,10 @@ export default function BornAgainPage() {
           sourcePage="/born-again"
           sessions={sessions}
           programmeNavLabel="Born Again"
-          breadcrumb={[
-            { label: "Home", href: "/" },
-            { label: "Born Again" },
-          ]}
+          /* Part 5 §3.1: breadcrumb removed on the Born Again landing.
+             BreadcrumbList JSON-LD below stays — Google still needs
+             the structured trail even when the visible crumb is gone. */
+          breadcrumb={[]}
         />
       </main>
       <Footer />

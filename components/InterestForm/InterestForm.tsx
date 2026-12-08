@@ -162,8 +162,11 @@ export function InterestForm({
           <input name="name" type="text" required autoComplete="name" placeholder="Name" className="fld-p3" />
         </label>
         <label className={styles.field}>
-          <span className={styles.label}>Phone or WhatsApp</span>
-          <input name="phone" type="tel" required autoComplete="tel" placeholder="+852" className="fld-p3" />
+          {/* Part 5 §3.5: no "+852" pre-fill. Students outside Hong
+             Kong were confused — ask for the number with its country
+             code and leave the field empty. */}
+          <span className={styles.label}>Phone or WhatsApp (with country code)</span>
+          <input name="phone" type="tel" required autoComplete="tel" placeholder="e.g. +852 5555 5555" className="fld-p3" />
         </label>
         <label className={`${styles.field} ${styles.fieldFull}`}>
           <span className={styles.label}>Email</span>

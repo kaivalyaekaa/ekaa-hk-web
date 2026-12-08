@@ -389,7 +389,10 @@ export const programmes: Programme[] = [
     durationDays: 7,
     description:
       "Seven days of inner-child healing work — identifying inner-child types, breaking repetitive patterns and bringing clients to wholeness through advanced therapeutic techniques.",
-    factChips: ["7 days", "Level 6", "Advanced certificate"],
+    // Part 5 §3.2: dropped "Level 6". Born Again is not the 6th
+    // Hypnotherapy level — it's a standalone advanced certification;
+    // Kaivalya read the "Level 6" chip as "six levels".
+    factChips: ["7 days", "Advanced certificate"],
     cardIntro:
       "Advanced Certificate Course for Inner Child Healing — a seven-day deep dive into the types of inner children and the techniques to heal each one.",
     cardPoints: [

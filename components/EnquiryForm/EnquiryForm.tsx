@@ -118,8 +118,11 @@ export function EnquiryForm({ programmeTitle, programmeSlug, sourcePage }: Props
           <input name="name" type="text" required autoComplete="name" placeholder="Your name" className={styles.input} />
         </label>
         <label className={styles.field}>
-          <span className="sr-only">Phone or WhatsApp number</span>
-          <input name="phone" type="tel" required autoComplete="tel" placeholder="Phone / WhatsApp (+852)" className={styles.input} />
+          <span className="sr-only">Phone or WhatsApp number (with country code)</span>
+          {/* Part 5 §3.5 — no "+852" pre-fill; ask for the number with
+             its country code so students outside Hong Kong aren't
+             confused. */}
+          <input name="phone" type="tel" required autoComplete="tel" placeholder="Phone / WhatsApp (with country code)" className={styles.input} />
         </label>
         <label className={styles.field}>
           <span className="sr-only">Email</span>
