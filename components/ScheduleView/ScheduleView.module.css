@@ -331,28 +331,21 @@
 
 .phoneRow {
   position: relative;
-  padding: 16px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--hairline-ink);
 }
 .phoneRowSelected {
   margin: 0 -12px;
-  padding: 16px 12px;
+  padding: 14px 12px;
   background: #F3E7F7;
   box-shadow: inset 3px 0 0 var(--plum);
   border-radius: 0 10px 10px 0;
 }
 
-.phoneEvent {
-  margin: 3px 0 0;
-  font-family: var(--font-display);
-  font-size: 19px;
-  line-height: 1.25;
-  font-weight: 500;
-  color: var(--ink);
-}
-
+/* Review 2026-12-08: date leads, the programme eyebrow sits below, event
+   name is a Lora line underneath, then a single facts row with Enquire
+   inline at the right. */
 .phoneDateFee {
-  margin-top: 8px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -361,23 +354,47 @@
 .phoneDateBlock { min-width: 0; }
 .phoneDateBlock .slotTime + .slotTime { margin-top: 0; }
 
+.phoneRow .progEyebrow { display: block; margin-top: 8px; }
+
+.phoneEvent {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.22;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 .phoneFoot {
-  margin-top: 12px;
+  margin-top: 10px;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .phoneFacts {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14.5px;
-  line-height: 1.35;
-  color: var(--ink);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--secondary-strong);
+  min-width: 0;
 }
-.phoneFacts li { color: var(--secondary-strong); }
+.factSep { color: var(--secondary); padding: 0 2px; }
+
+.enquireInline {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--plum);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.enquireInline:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
 
 .showAll {
   display: block;

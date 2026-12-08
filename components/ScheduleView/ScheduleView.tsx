@@ -508,21 +508,25 @@ export function ScheduleView({ sessions, programmes, programmeFamilies }: Props)
         </table>
       </section>
 
-      {/* Phone/tablet stacked list */}
+      {/* Phone/tablet stacked list — tightened (Kaivalya review 2026-12-08).
+          Date leads, programme sits as a small kicker, "Seats: Not Limited"
+          is dropped when there's no real limit, Enquire appears inline on
+          the same row as the facts rather than on its own line. */}
       <section className={styles.phoneList} aria-label="Scheduled dates">
         {phoneRows.map((s) => {
           const meta = getMeta(s.programme);
           const selected = selectedSessionId === s.id;
           const slots = getSlots(s);
           const closed = Boolean(s.registrationClosed);
+          const seats = sessionParticipants(s);
+          const hasRealSeatLimit = seats !== "Not Limited";
           return (
             <article
               key={s.id}
               className={`${styles.phoneRow} ${selected ? styles.phoneRowSelected : ""}`}
               ref={(el) => { scrollTargets.current.set(s.id, el); }}
             >
-              <span className={styles.progEyebrow}>{meta.navLabel}</span>
-              <h3 className={styles.phoneEvent}>{sessionEvent(s, meta.fullName)}</h3>
+              {/* Date leads. Fee pill sits on the right. */}
               <div className={styles.phoneDateFee}>
                 <span className={styles.phoneDateBlock}>
                   <span className={styles.slotDate}>{formatHKDateShortRange(slots[0].dateStart, slots[0].dateEnd)}</span>
@@ -534,16 +538,31 @@ export function ScheduleView({ sessions, programmes, programmeFamilies }: Props)
                 </span>
                 <FeePill session={s} />
               </div>
+
+              {/* Small kicker + event. */}
+              <span className={styles.progEyebrow}>{meta.navLabel}</span>
+              <h3 className={styles.phoneEvent}>{sessionEvent(s, meta.fullName)}</h3>
+
+              {/* Facts row — location · trainer [ · seats ] — with Enquire
+                  inline at the right rather than on its own line. */}
               <div className={styles.phoneFoot}>
-                <ul className={styles.phoneFacts}>
-                  <li>{sessionLocation(s)}</li>
-                  {s.trainer && <li>{s.trainer}</li>}
-                  <li>Seats: {sessionParticipants(s)}</li>
-                </ul>
+                <span className={styles.phoneFacts}>
+                  <span>{sessionLocation(s)}</span>
+                  {s.trainer && <>
+                    <span aria-hidden="true" className={styles.factSep}>·</span>
+                    <span>{s.trainer}</span>
+                  </>}
+                  {hasRealSeatLimit && <>
+                    <span aria-hidden="true" className={styles.factSep}>·</span>
+                    <span>{seats}</span>
+                  </>}
+                </span>
                 {closed ? (
                   <span className={styles.closed}>Registration closed</span>
                 ) : (
-                  <Link href={enquireHref(s)} className={styles.enquire}>Enquire</Link>
+                  <Link href={enquireHref(s)} className={styles.enquireInline}>
+                    Enquire →
+                  </Link>
                 )}
               </div>
             </article>
