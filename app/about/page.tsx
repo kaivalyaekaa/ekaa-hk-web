@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
@@ -100,7 +101,19 @@ export default function AboutPage() {
           <ul className={styles.affList}>
             {about.affiliations.map((a) => (
               <li key={a.name} className={styles.affItem}>
-                <div>
+                {a.logo && (
+                  <div className={styles.affLogoWrap}>
+                    <Image
+                      src={`/assets/media/${a.logo}.png`}
+                      alt={a.name}
+                      width={160}
+                      height={160}
+                      sizes="(min-width: 700px) 120px, 100px"
+                      className={styles.affLogo}
+                    />
+                  </div>
+                )}
+                <div className={styles.affBody}>
                   <h3 className={styles.affName}>{a.name}</h3>
                   <p className={styles.affLine}>{a.firstSentence}</p>
                 </div>

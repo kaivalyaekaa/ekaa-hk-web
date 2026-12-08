@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Medallion } from "@/components/Medallion/Medallion";
 import { MandalaBackdrop } from "@/components/ui/Mandala/Mandala";
@@ -49,14 +50,23 @@ const IconWorkshops = () => (
 type Tab = "therapist" | "heal";
 
 // -- IntersectionObserver hook -----------------------------------------------
-// Adds `.inView` to a section when ~40% visible, once. Build-sequence animations
-// are gated on that class (brief §2: "Play the 'build' part once, when the
-// section is about 40% in view").
+// Adds `.inView` to a section when ~40% visible, once. The build sequence
+// is gated on that class (brief §2). Part 4 §B also wants the finished
+// state shown immediately if the section is already in view on first
+// paint — we detect that via getBoundingClientRect on mount and add
+// `.inViewImmediate` instead, which keeps the elements visible but
+// bypasses the keyframe entirely.
 function useBuildReveal() {
   const ref = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const alreadyInView = rect.top < window.innerHeight * 0.6 && rect.bottom > 0;
+    if (alreadyInView) {
+      el.classList.add(styles.inView, styles.inViewImmediate);
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -81,18 +91,36 @@ export function RoadmapPaths() {
 
   return (
     <>
+      {/* Harbour banner on the right, write-up on the left (Part 4 §B). On
+          phone it stacks — banner strip up top, text column below — mirroring
+          the HomeHero pattern. */}
       <section className={styles.hero} aria-labelledby="roadmap-h">
-        <p className={styles.heroEyebrow}><span aria-hidden="true" className={styles.eyebrowLine} />Your roadmap</p>
-        <h1 id="roadmap-h" className={styles.heroTitle}>
-          Two paths.<br />
-          <span className={styles.heroTitleItalic}>Choose yours.</span>
-        </h1>
-        <p className={styles.heroLead}>
-          Train to become a certified therapist, or begin your own healing. Both start with understanding the subconscious mind.
-        </p>
-        <div className={styles.heroActions}>
-          <a href="#therapist" className={styles.heroPillTherapist}>Become a therapist <span aria-hidden="true">↓</span></a>
-          <a href="#heal" className={styles.heroPillHeal}>Heal yourself <span aria-hidden="true">↓</span></a>
+        <Image
+          src="/assets/media/hk-banner-2000.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroBanner}
+        />
+        <div className={styles.heroOverlay} aria-hidden="true" />
+        <div className={styles.heroBottomFade} aria-hidden="true" />
+        <div className={styles.heroInner}>
+          <p className={styles.heroEyebrow}><span aria-hidden="true" className={styles.eyebrowLine} />Your roadmap</p>
+          <h1 id="roadmap-h" className={styles.heroTitle}>
+            Two paths.<br />
+            <span className={styles.heroTitleItalic}>Choose yours.</span>
+          </h1>
+          <p className={styles.heroLead}>
+            Train to become a certified therapist, or begin your own healing.
+            Both start with understanding the subconscious mind.
+          </p>
+          {/* Laptop-only jump-pills — the phone/tablet tab row below does the
+              same job and keeping both stacked them awkwardly (§B item 3). */}
+          <div className={styles.heroActions}>
+            <a href="#therapist" className={styles.heroPillTherapist}>Become a therapist <span aria-hidden="true">↓</span></a>
+            <a href="#heal" className={styles.heroPillHeal}>Heal yourself <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </section>
 

@@ -3,18 +3,19 @@
 Per Part 4 §2: when a judgment call is genuinely Kaivalya's and has no honest
 default, I log it here, pick the most conservative option, and carry on.
 
-## Q1 — Affiliation logos not in `docs/design-reference/`
+## Q1 — Affiliation logos (resolved 2026-12-08)
 
-Part 4 §E says "the logos exist in `docs/design-reference/`; use them." I
-checked `docs/design-reference/` and there are no `.png`, `.svg` or
-`affiliation*` files — only the reference HTML/JPG pairs for the page
-mockups and `data/world-map.json`.
+Original note said "the logos exist in `docs/design-reference/`" per Part 4
+§E; they didn't. Kaivalya clarified the source URLs were in P3 §7:
+`https://ekaaindia.com/affiliation-1.png` through `affiliation-7.png`, in
+the order listed in `about.md`.
 
-**Conservative pick for now:** render the affiliation row with name +
-one-line description + "Visit website ↗" (same as Part 2 §A3) and leave the
-logo slot out entirely — per Part 4 §4's empty-slot rule, no missing image
-box. When the logo files land in `public/assets/media/` or the content
-collection, swap them in.
+**Resolved:** the seven PNGs are downloaded into `public/assets/media/`
+(file stems `affiliation-1` … `affiliation-7`). `Affiliation.logo`
+carries the stem; the About page's affiliation row renders the logo at
+`object-fit: contain` inside a 100px (phone) / 120px (laptop) square so
+mixed portrait / landscape sources read cleanly without a cream frame
+around them.
 
 ## Q2 — Director portraits
 
@@ -22,7 +23,8 @@ Part 4 §E: "If photos for the other two [Abhishek, Priya] are not in
 `docs/design-reference/`, then no director gets a portrait frame — equal
 treatment with no photos is correct; unequal treatment is not."
 
-**Pick:** no director gets a portrait frame until all three photos ship.
-Yuvraj's existing `yuvraj-kapadia-*` asset isn't rendered on the About
-page right now. All three are text-only, same heading level, same layout.
-Flip them on together when EKAA supplies Abhishek and Priya.
+**Resolved per Kaivalya's call (2026-12-08):** EKAA will supply all
+three director portraits rather than scraping real-person photos from
+the public web. Yuvraj's existing `yuvraj-kapadia-*.jpg` stays off the
+About page until EKAA sends matched portraits for Abhishek and Priya.
+All three directors render text-only, identically, in the meantime.

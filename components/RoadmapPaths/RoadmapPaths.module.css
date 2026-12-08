@@ -1,10 +1,44 @@
-/* ------------- Hero -------------------------------------------------- */
+/* ------------- Hero (Part 4 §B §2) -----------------------------------
+   Harbour artwork on the right, write-up on the left, same pattern as
+   HomeHero. Phone stacks: banner strip up top, text column below the
+   paper fade. */
 
 .hero {
   position: relative;
+  min-height: clamp(380px, 56vw, 480px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.heroBanner { object-fit: cover; object-position: right center; }
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    rgba(251, 247, 238, .82) 28%,
+    rgba(251, 247, 238, 0) 52%
+  );
+}
+
+/* Phone: band top, paper bottom. Text sits over the paper. */
+.heroBottomFade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 0%, var(--paper) 100%);
+}
+
+.heroInner {
+  position: relative;
+  width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 40px 22px 30px;
+  padding: 48px 22px;
+  box-sizing: border-box;
 }
 
 .heroEyebrow {
@@ -23,7 +57,7 @@
 .heroTitle {
   margin: 14px 0 0;
   font-family: var(--font-display);
-  font-size: 44px;
+  font-size: clamp(36px, 7vw, 64px);
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -.015em;
@@ -34,45 +68,47 @@
 .heroLead {
   margin: 16px 0 0;
   max-width: 44ch;
-  font-size: 16.5px;
+  font-size: clamp(16px, 2.2vw, 18.5px);
   line-height: 1.6;
-  color: var(--secondary);
+  color: var(--secondary-strong);
 }
 
-.heroActions {
-  margin-top: 22px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.heroPillTherapist, .heroPillHeal {
-  height: 50px;
-  padding: 0 24px;
-  border-radius: var(--radius-pill);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15.5px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.heroPillTherapist {
-  background: var(--tint-lilac);
-  color: var(--plum);
-  box-shadow: inset 0 0 0 1px rgba(110, 45, 121, .18);
-}
-.heroPillHeal {
-  background: var(--rose-tint);
-  color: var(--sail-deep);
-  box-shadow: inset 0 0 0 1px rgba(168, 75, 69, .18);
-}
+/* Phone/tablet: hide the hero jump-pills; the sticky tab row below does
+   the same job (Part 4 §B §3 — "two duplicate button rows"). Laptop
+   shows the pills; tabs are hidden there anyway. */
+.heroActions { display: none; }
 
 @media (min-width: 1100px) {
-  .hero { padding: 72px 40px 60px; }
-  .heroTitle { font-size: 68px; }
-  .heroLead { font-size: 19px; }
-  .heroActions { margin-top: 28px; gap: 14px; }
-  .heroPillTherapist, .heroPillHeal { height: 54px; padding: 0 28px; font-size: 16px; }
+  .hero { min-height: 480px; }
+  .heroInner { padding: 72px 40px; }
+  .heroBottomFade { display: none; }
+  .heroActions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .heroPillTherapist, .heroPillHeal {
+    height: 54px;
+    padding: 0 28px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .heroPillTherapist {
+    background: var(--tint-lilac);
+    color: var(--plum);
+    box-shadow: inset 0 0 0 1px rgba(110, 45, 121, .18);
+  }
+  .heroPillHeal {
+    background: var(--rose-tint);
+    color: var(--sail-deep);
+    box-shadow: inset 0 0 0 1px rgba(168, 75, 69, .18);
+  }
 }
 
 /* ------------- Phone tabs (< 1100px shows only active path) ---------- */
@@ -216,9 +252,12 @@
 /* phone canvases: 346 wide ratios */
 .canvasP1Phone { aspect-ratio: 346 / 474; max-width: 346px; }
 .canvasP2Phone { aspect-ratio: 346 / 424; max-width: 346px; }
-/* laptop canvases: 1160 wide ratios */
-.canvasP1Lap   { display: none; aspect-ratio: 1160 / 520; max-width: 1160px; margin-top: 56px; }
-.canvasP2Lap   { display: none; aspect-ratio: 1160 / 430; max-width: 1160px; margin-top: 56px; }
+/* laptop canvases: Part 4 §B §1 — shrink max-width 1160 → 900 and cut
+   margin-top 56 → 30. Aspect-ratio keeps the viewBox denominators intact
+   (viewBox stays 0 0 1160 520 etc) so the whole composition scales
+   together without touching any abs() call in the TSX. */
+.canvasP1Lap   { display: none; aspect-ratio: 1160 / 520; max-width: 900px; margin-top: 30px; }
+.canvasP2Lap   { display: none; aspect-ratio: 1160 / 430; max-width: 900px; margin-top: 30px; }
 
 @media (min-width: 1100px) {
   .canvasP1Phone, .canvasP2Phone { display: none; }
@@ -323,6 +362,26 @@
   text-align: center;
 }
 
+/* Part 4 §B §1 — on laptop the canvas shrank from 1160 to 900 but the
+   label type is pixel-based, so cut it ~20% at laptop only. The
+   .canvasP1Phone / .canvasP2Phone overrides below are left alone. */
+.canvasP1Lap .labelKicker,
+.canvasP2Lap .labelKicker { font-size: 14px; }
+.canvasP1Lap .labelTitle,
+.canvasP2Lap .labelTitle { font-size: 21px; }
+.canvasP1Lap .labelTitleSmall,
+.canvasP2Lap .labelTitleSmall { font-size: 18px; }
+.canvasP1Lap .labelTitleBig,
+.canvasP2Lap .labelTitleBig { font-size: 24px; }
+.canvasP1Lap .labelSub,
+.canvasP2Lap .labelSub { font-size: 13.5px; }
+.canvasP1Lap .labelLink,
+.canvasP2Lap .labelLink { font-size: 13.5px; }
+.canvasP1Lap .kindPill,
+.canvasP2Lap .kindPill { font-size: 11px; }
+.canvasP1Lap .orSep,
+.canvasP2Lap .orSep { font-size: 19px; }
+
 /* Scale label font sizes down on phone — the phone canvas is only 346px wide,
    same font as laptop would overflow. */
 .canvasP1Phone .labelTitle,
@@ -403,7 +462,7 @@
 .dr5, .dr12, .dr20 {
   stroke-dasharray: 1;
   opacity: 0;
-  animation-duration: 14s;
+  animation-duration: 1.2s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
@@ -432,7 +491,7 @@
 /* Medallion reveal — scales up from .8 and fades in at the slot time. */
 .pp1, .pp5, .pp16, .pp23, .pp31 {
   opacity: 0;
-  animation-duration: 14s;
+  animation-duration: 1.2s;
   animation-timing-function: cubic-bezier(.2, .7, .2, 1);
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
@@ -453,7 +512,7 @@
 /* Text fade-in — gated. */
 .fd2, .fd6, .fd9, .fd17, .fd24, .fd27, .fd32 {
   opacity: 0;
-  animation-duration: 14s;
+  animation-duration: 1.2s;
   animation-timing-function: ease-out;
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
@@ -474,6 +533,25 @@
 @keyframes fd24 { 0%, 24% { opacity: 0; transform: translateY(8px); } 28%, 100% { opacity: 1; transform: none; } }
 @keyframes fd27 { 0%, 27% { opacity: 0; transform: translateY(8px); } 31%, 100% { opacity: 1; transform: none; } }
 @keyframes fd32 { 0%, 32% { opacity: 0; transform: translateY(8px); } 36%, 100% { opacity: 1; transform: none; } }
+
+/* Part 4 §B §4: if the section is already in view on first paint the
+   build sequence is replaced by the finished state. Hook controlled by
+   `.inViewImmediate` added alongside `.inView` from useBuildReveal. */
+.inView.inViewImmediate .dr5,
+.inView.inViewImmediate .dr12,
+.inView.inViewImmediate .dr20 { animation: none; stroke-dashoffset: 0; opacity: 1; }
+.inView.inViewImmediate .pp1,
+.inView.inViewImmediate .pp5,
+.inView.inViewImmediate .pp16,
+.inView.inViewImmediate .pp23,
+.inView.inViewImmediate .pp31,
+.inView.inViewImmediate .fd2,
+.inView.inViewImmediate .fd6,
+.inView.inViewImmediate .fd9,
+.inView.inViewImmediate .fd17,
+.inView.inViewImmediate .fd24,
+.inView.inViewImmediate .fd27,
+.inView.inViewImmediate .fd32 { animation: none; opacity: 1; transform: none; }
 
 /* ------------- Reduced motion: show the finished state, no animation */
 

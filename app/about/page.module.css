@@ -121,10 +121,31 @@
 .affItem {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   padding: 22px 2px;
   border-bottom: 1px solid var(--hairline-ink);
 }
+
+/* Logo column — phone size (100px) scales to laptop (120px) via the
+   affLogo width:auto / height:auto trick. Object-contain keeps
+   aspect intact across the 7 downloaded files (some portrait, some
+   landscape) without a gold frame or cream card around them. */
+.affLogoWrap {
+  flex: none;
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+}
+.affLogo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.affBody { flex: 1; min-width: 0; }
 .affName {
   margin: 0;
   font-family: var(--font-display);
@@ -174,8 +195,9 @@
   .vmGrid { grid-template-columns: 1fr 1fr; gap: 48px; }
   .vmBlock { padding: 28px 0 0; }
   .director { max-width: none; }
-  .affItem { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
-  .affVisit { white-space: nowrap; }
+  .affItem { flex-direction: row; align-items: center; gap: 24px; }
+  .affLogoWrap { width: 120px; height: 120px; }
+  .affVisit { white-space: nowrap; flex: none; }
   .cta { flex-direction: row; justify-content: center; gap: 18px; }
 }
 

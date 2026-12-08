@@ -15,6 +15,10 @@ export type Affiliation = {
   name: string;
   firstSentence: string;
   url: string;
+  /** Logo stem under /public/assets/media/ (e.g. "affiliation-1" →
+     /assets/media/affiliation-1.png). Omit to render the row without a
+     logo (Part 4 §4 empty-slot rule). */
+  logo?: string;
 };
 
 export const about = {
@@ -68,42 +72,49 @@ export const about = {
       firstSentence:
         "The International Medical and Dental Hypnotherapy Association connects individuals with certified hypnotherapists trained to support healing and wellness.",
       url: "https://hypnosisalliance.com/",
+      logo: "affiliation-1",
     },
     {
       name: "Tasso International",
       firstSentence:
         "Tasso International offers a 1 to 1.5-year training in Transpersonal Regression Therapy, combining online and in-person modules.",
       url: "https://www.tassointernational.com/",
+      logo: "affiliation-2",
     },
     {
       name: "Earth Association",
       firstSentence:
         "The Earth Association for Regression Therapy (EARTh) is a global organization promoting high standards in regression therapy.",
       url: "https://earthassociation.org/",
+      logo: "affiliation-3",
     },
     {
       name: "American Hypnosis Association",
       firstSentence:
         "The American Hypnosis Association (AHA) is a national association of hypnotherapists, other professionals and, private persons interested in hypnosis and related fields.",
       url: "https://hypnosis.edu/aha/",
+      logo: "affiliation-4",
     },
     {
       name: "International Association For Counselling",
       firstSentence:
         "The International Association for Counselling (IAC) is the world body for the counselling profession.",
       url: "https://www.iac-irtac.org/",
+      logo: "affiliation-5",
     },
     {
       name: "International Practitioners Of Holistic Medicine",
       firstSentence:
         "International Practitioners of Holistic Medicine (IPHM) is one of the world's leading independent accreditation boards for holistic therapists, healers, and training providers.",
       url: "https://www.iphm.co.uk/",
+      logo: "affiliation-6",
     },
     {
       name: "International Hypnosis Association",
       firstSentence:
         "The International Hypnosis Association (IHA) provides credentialing and certification for Hypnotherapists, NLP Practitioners, and NLP Master Practitioners around the world, with members in over 60 countries.",
       url: "https://hypnosiscredentials.com/",
+      logo: "affiliation-7",
     },
   ] as Affiliation[],
 
