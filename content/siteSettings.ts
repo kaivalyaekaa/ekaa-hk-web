@@ -53,9 +53,14 @@ export const siteSettings: SiteSettings = {
     schedule:      { href: "/schedule",     label: "Schedule",     group: "ekaa",      published: true  },
     contact:       { href: "/contact",      label: "Contact",      group: "ekaa",      published: true  },
 
-    // Published only when real HK entries exist in the matching content file.
-    // Trainers published once Yuvraj M Kapadia landed in content/trainers.ts.
-    trainers:      { href: "/trainers",     label: "Trainers",     group: "ekaa",      published: true  },
+    // Published only when real HK entries exist in the matching content
+    // file. Trainers were briefly published with Yuvraj M Kapadia as the
+    // entry; unpublished again on 2026-12-09 because EKAA is extending to
+    // Hong Kong but is not operating there yet — no trainer is based in
+    // HK today. See content/trainers.ts for the preserved entry; flip
+    // back to true when EKAA lands a trainer on the ground (or confirms
+    // the India-based team should be listed with an India role line).
+    trainers:      { href: "/trainers",     label: "Trainers",     group: "ekaa",      published: false },
     therapists:    { href: "/therapists",   label: "Therapists",   group: "ekaa",      published: false },
     franchisees:   { href: "/franchisees",  label: "Franchisees",  group: "ekaa",      published: false },
     blog:          { href: "/blog",         label: "Blog",         group: "ekaa",      published: false },

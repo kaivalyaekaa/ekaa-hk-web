@@ -28,9 +28,14 @@ import styles from "./page.module.css";
 
 const TOOLBAR_THRESHOLD = 6;
 
+// `robots: noindex` matches the other unapproved / empty-directory
+// pages (/therapists, /franchisees, /blog, /books). Without it a search
+// engine can still index the page; "unpublished" would only mean the
+// internal nav drops the link.
 export const metadata: Metadata = {
   title: "Trainers — EKAA Hong Kong",
   description: "EKAA-certified trainers teaching in Hong Kong.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/trainers" },
 };
 
