@@ -53,7 +53,8 @@ export const siteSettings: SiteSettings = {
     contact:       { href: "/contact",      label: "Contact",      group: "ekaa",      published: true  },
 
     // Published only when real HK entries exist in the matching content file.
-    trainers:      { href: "/trainers",     label: "Trainers",     group: "ekaa",      published: false },
+    // Trainers published once Yuvraj M Kapadia landed in content/trainers.ts.
+    trainers:      { href: "/trainers",     label: "Trainers",     group: "ekaa",      published: true  },
     therapists:    { href: "/therapists",   label: "Therapists",   group: "ekaa",      published: false },
     franchisees:   { href: "/franchisees",  label: "Franchisees",  group: "ekaa",      published: false },
     blog:          { href: "/blog",         label: "Blog",         group: "ekaa",      published: false },

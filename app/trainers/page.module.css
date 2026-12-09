@@ -1,0 +1,157 @@
+/* Trainers page layouts.
+   Three branches: 0 trainers -> LongTextBanner + EmptyPageNotice (page.tsx).
+                    1 trainer  -> `.feature` (portrait + name + levels + links).
+                   2+ trainers -> `.grid` (1/2/3 cards, defensive — kicks in
+                                           when a second trainer is added). */
+
+/* ---------- single-trainer feature ----------------------------------- */
+
+.feature {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 44px 22px 72px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 20px 36px -24px rgba(106, 29, 4, .4);
+}
+.portraitImg { object-fit: cover; object-position: center 20%; }
+
+.body { display: flex; flex-direction: column; gap: 14px; }
+
+.kicker {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.08;
+  font-weight: 500;
+  color: var(--hull);
+}
+.nameItalic { font-style: italic; color: var(--plum); }
+
+.role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.3;
+  color: var(--plum);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.chip {
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-lilac);
+  box-shadow: inset 0 0 0 1px rgba(110, 45, 121, .18);
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+.bioLink {
+  margin: 6px 0 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--secondary-strong);
+}
+.bioLink a { color: var(--plum); font-weight: 600; text-decoration: none; }
+.bioLink a:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .feature {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: 72px 40px 96px;
+  }
+  .portrait { aspect-ratio: 4 / 5; }
+}
+
+@media (min-width: 1100px) {
+  .feature { max-width: 1120px; gap: 56px; }
+  .portrait { aspect-ratio: 3 / 4; }
+}
+
+/* ---------- 2+ trainers directory grid ------------------------------- */
+
+.grid {
+  list-style: none;
+  padding: 44px 22px 72px;
+  margin: 0 auto;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.cardPortrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.cardName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.18;
+  color: var(--hull);
+}
+
+.cardLevels {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--secondary);
+}
+
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 40px; padding: 56px 32px 80px; }
+}
+
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, 1fr); padding: 72px 40px 96px; max-width: 1240px; }
+}
