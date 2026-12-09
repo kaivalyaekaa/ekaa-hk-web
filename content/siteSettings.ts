@@ -8,11 +8,12 @@ import type { SiteSettings } from "@/lib/types";
 // `pages` drives header, drawer, footer and sitemap visibility (Part 2 §B).
 // Flipping `published` on a page is a one-line change — no component edits.
 export const siteSettings: SiteSettings = {
-  // EKAA has not supplied a Hong Kong WhatsApp number yet (Part 4 §A6).
-  // Keep this empty — every WhatsApp CTA falls back to /contact and reads
-  // "Enquire" instead of "WhatsApp us" via lib/whatsapp.ts. When the real
-  // HK number arrives it is a one-line change here. Never ship India's.
-  whatsappNumber: "",
+  // India-based WhatsApp (Kaivalya confirmed 2026-12-09). EKAA is extending
+  // to Hong Kong but is not operating there yet, so enquiries go to the
+  // India office. Every WhatsApp CTA on the site shows the formatted +91
+  // number adjacent to the label (see lib/whatsapp.ts `whatsappDisplay`)
+  // so a Hong Kong visitor sees the country before they tap.
+  whatsappNumber: "919833402655",
   email: "support@ekaa.global",
   studentPortalUrl: "https://www.ekaa.global/studentportal/login",
 

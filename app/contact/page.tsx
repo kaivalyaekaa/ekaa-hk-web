@@ -6,7 +6,7 @@ import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { ContactForm } from "@/components/ContactForm/ContactForm";
 import { siteSettings } from "@/content/siteSettings";
-import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
+import { whatsappAttrs, whatsappDisplay, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -42,7 +42,10 @@ export default function ContactPage() {
   // value to show (Part 4 §4 empty-slot rule).
   const otherWays: Array<{ label: string; value: React.ReactNode; href?: string; external?: boolean }> = [];
   if (whatsappEnabled()) {
-    otherWays.push({ label: "WhatsApp", value: whatsappLabel(), href: whatsappHref(), external: true });
+    // Row shows the formatted number itself ("+91 98334 02655"), not the
+    // word "WhatsApp" — the label column already says what channel this
+    // is, and the number is the thing a visitor needs to see.
+    otherWays.push({ label: "WhatsApp", value: whatsappDisplay(), href: whatsappHref(), external: true });
   }
   otherWays.push({ label: "Email", value: siteSettings.email, href: `mailto:${siteSettings.email}` });
   if (siteSettings.phone)   otherWays.push({ label: "Phone",       value: siteSettings.phone });

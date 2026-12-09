@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
+import { whatsappAttrs, whatsappDisplay, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./DetailBanner.module.css";
 
 export type Crumb = { label: string; href?: string };
@@ -84,7 +84,7 @@ export function DetailBanner({ breadcrumb, title, description, factChips }: Prop
             {...whatsappAttrs()}
             className={`btn btn--outline ${styles.waBtn}`}
           >
-            {whatsappEnabled() && <WhatsAppIcon />} {whatsappEnabled() ? "Ask on WhatsApp" : whatsappLabel()}
+            {whatsappEnabled() && <WhatsAppIcon />} {whatsappEnabled() ? `Ask on WhatsApp · ${whatsappDisplay()}` : whatsappLabel()}
           </a>
         </div>
       </div>

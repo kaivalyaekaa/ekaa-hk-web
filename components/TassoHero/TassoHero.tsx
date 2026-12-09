@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Medallion } from "@/components/Medallion/Medallion";
 import { MandalaBackdrop } from "@/components/ui/Mandala/Mandala";
-import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
+import { whatsappAttrs, whatsappDisplay, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./TassoHero.module.css";
 
 // TASSO landing hero — gold variant (TASSO is a certification path, same
@@ -67,7 +67,7 @@ export function TassoHero() {
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z" />
             </svg>
           )}
-          {whatsappEnabled() ? "Ask on WhatsApp" : whatsappLabel()}
+          {whatsappEnabled() ? `Ask on WhatsApp · ${whatsappDisplay()}` : whatsappLabel()}
         </a>
       </div>
 
