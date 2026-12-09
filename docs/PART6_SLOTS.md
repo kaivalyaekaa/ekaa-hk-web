@@ -76,15 +76,17 @@ headshots. Hides entirely when no testimonials have `showOnHome: true`.
 | `yuvraj-kapadia-{...}.jpg`, `abhishek-kapadia-{...}.jpg`, `priya-kp-{...}.jpg` | up to 1200×800, 3:2 | JPG | `AboutDirectors` (text-only until all three exist) | All three directors render text-only until every portrait exists — avoids one-director-with-photo-two-without. |
 | `affiliation-1.png` … `affiliation-7.png` | ~400px long edge, under 60KB | PNG transparent | `AffiliationStrip` | Each row renders only existing files. 1-3 ship at correct size; 4-7 were resized in Part 5 §6.5. |
 
-## Workshops — shelf of mandalas
+## Workshops — grid of mandalas
 
 | File | Size | Format | Rendered by | Absent state |
 |---|---|---|---|---|
-| `mandala-family-constellation.png`, `mandala-hidden-colors.png`, `mandala-the-quest.png`, `mandala-tamas.png`, `mandala-insomnia.png`, `mandala-fractals.png`, `mandala-koshas.png`, `mandala-the-labyrinth.png`, `mandala-circle-of-life.png`, `mandala-core-realignment.png` | 600×600 | PNG transparent | `WorkshopsShelf`, rendered only when the workshop's `mark` field is set | **Coloured disc with ornament, format eyebrow and name** — a finished design in its own right. The mandala is additive; the disc does not depend on it. |
+| `mandala-family-constellation.png`, `mandala-hidden-colors.png`, `mandala-the-quest.png`, `mandala-tamas.png`, `mandala-insomnia.png`, `mandala-fractals.png`, `mandala-koshas.png`, `mandala-the-labyrinth.png`, `mandala-circle-of-life.png`, `mandala-core-realignment.png` | 600×600 | PNG transparent | `WorkshopsGrid`, rendered only when the workshop's `mark` field is set | **Small coloured disc with dashed gold ring**, next to the workshop name and description — finished without a mandala. The mandala is additive; the disc does not depend on it.
 
-Each disc wears a palette from `PALETTE` in `WorkshopsShelf.tsx` — plum,
-rose, gold or hull. The mandala renders behind the text at ~0.34 opacity
-(screen blend on dark palettes, multiply on gold) when present.
+Each disc wears a palette from `PALETTE` in `WorkshopsGrid.tsx` — plum,
+rose, gold or hull. The mandala renders behind the ring at ~0.42 opacity
+on dark palettes (~0.34 on gold) when present. Rendered size was 280-340px
+on the earlier shelf; the Part 7 grid renders the disc at 88-104px, same
+PNG spec — only the final size changes.
 
 **What happens to the old `family-constellation-{600,400}.jpg` and
 `hidden-colors-{600,400}.jpg`?** They were the old `thumbnail` field's

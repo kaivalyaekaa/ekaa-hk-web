@@ -1,0 +1,161 @@
+/* Part 7 §2 — Workshops grid.
+   Hairline separators, no boxes. 1-col phone / 2-col tablet / 3-col laptop.
+   All ten published workshops visible on a normal vertical scroll — the
+   shelf's horizontal-swipe-to-see-the-rest failure mode is gone. */
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 22px 0;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Phone: horizontal hairline between every pair of cards. */
+.card {
+  padding: 32px 0;
+  border-top: 1px solid var(--hairline-ink);
+}
+.card:first-child { border-top: 0; }
+.card:last-child { border-bottom: 1px solid var(--hairline-ink); }
+
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.cardLink:hover .name { color: var(--plum); }
+.cardLink:hover .know { color: var(--plum-deep); }
+
+/* -------- Disc (small circular mark, finished without a mandala) ---- */
+
+.disc {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 26px -18px rgba(74, 22, 82, .5);
+  color: var(--paper);
+  flex: none;
+}
+
+.discRing {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 168, 120, .72);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.p_plum { background: radial-gradient(130% 110% at 25% 15%, #8B4A96 0%, #6E2D79 48%, #4A164A 100%); }
+.p_rose { background: radial-gradient(130% 110% at 25% 15%, #D36C67 0%, #A84B45 55%, #6A1D04 100%); }
+.p_gold { background: radial-gradient(130% 110% at 25% 15%, #E3C99A 0%, #B8925A 55%, #6A1D04 100%); color: #3B1A08; }
+.p_hull { background: radial-gradient(130% 110% at 25% 15%, #8E3416 0%, #6A1D04 55%, #4A0F00 100%); }
+
+/* Mandala slot — renders only when the workshop entry carries `mark`.
+   Low-opacity line-art behind the ring; the disc design is complete
+   without it. */
+.mandala {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: .42;
+  mix-blend-mode: screen;
+  z-index: 1;
+  pointer-events: none;
+}
+.p_gold .mandala { mix-blend-mode: multiply; opacity: .34; }
+
+/* -------- Text --------------------------------------------------- */
+
+.name {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  line-height: 1.18;
+  font-weight: 500;
+  color: var(--hull);
+  transition: color 160ms ease;
+}
+
+.intro {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--secondary-strong);
+}
+
+.meta {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.dot { color: var(--gold-deep); }
+
+.know {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--plum);
+  transition: color 160ms ease;
+}
+
+/* -------- Tablet: 2 columns, hairlines between + within rows ------ */
+
+@media (min-width: 768px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card {
+    padding: 32px 28px;
+    border-top: 1px solid var(--hairline-ink);
+  }
+  .card:first-child,
+  .card:nth-child(2) { border-top: 0; }
+  .card:nth-child(even) { border-left: 1px solid var(--hairline-ink); }
+  /* Last-child border-bottom is a phone-only touch; drop it on tablet so
+     an odd final row doesn't carry a lonely bottom line. */
+  .card:last-child { border-bottom: 0; }
+}
+
+/* -------- Laptop: 3 columns, hairlines on row + column boundaries - */
+
+@media (min-width: 1100px) {
+  .wrap { padding: 72px 40px 0; }
+  .grid { grid-template-columns: 1fr 1fr 1fr; }
+  .card {
+    padding: 40px 28px;
+    border-top: 1px solid var(--hairline-ink);
+    border-left: 0;
+  }
+  .card:first-child,
+  .card:nth-child(2),
+  .card:nth-child(3) { border-top: 0; }
+  /* Vertical hairline on every card that is NOT in column 1. */
+  .card:not(:nth-child(3n+1)) { border-left: 1px solid var(--hairline-ink); }
+
+  .disc { width: 104px; height: 104px; }
+  .name { font-size: 25px; }
+}
