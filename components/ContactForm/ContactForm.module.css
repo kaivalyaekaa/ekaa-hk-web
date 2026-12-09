@@ -112,8 +112,15 @@
   border-top: 1px solid rgba(168, 75, 69, .35);
 }
 
+/* Three top fields share a row from tablet-portrait upward so Name /
+   Phone / Email align on one baseline. Previously this kicked in at
+   1024; at 834 the inputs stacked and Kaivalya's review flagged the
+   vertical rhythm as noisy. */
+@media (min-width: 768px) {
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+}
+
 @media (min-width: 1024px) {
   .title { font-size: 28px; }
-  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .actions { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding-top: 0; }
 }

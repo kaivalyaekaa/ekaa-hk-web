@@ -135,12 +135,18 @@ export default function ContactPage() {
 
             <div className={styles.row}>
               <span className={styles.rowLabel}>Other EKAA websites</span>
-              <div className={styles.rowValue}>
-                {OTHER_EKAA_SITES.map((s, i) => (
-                  <span key={s.href}>
-                    {i > 0 && <span aria-hidden="true" className={styles.sep}>·</span>}
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={styles.otherLink}>{s.label} ↗</a>
-                  </span>
+              {/* Four short URLs wrapped onto four lines, with "·"
+                 separators that landed at the start of each new line.
+                 Stack as a column with no separators. */}
+              <div className={`${styles.rowValue} ${styles.rowValueStacked}`}>
+                {OTHER_EKAA_SITES.map((s) => (
+                  <a
+                    key={s.href}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.otherLink}
+                  >{s.label} ↗</a>
                 ))}
               </div>
             </div>

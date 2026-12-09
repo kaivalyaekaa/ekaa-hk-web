@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { programmes } from "@/content/programmes";
 import { workshops } from "@/content/workshops";
 import { programmeId } from "@/lib/programmes";
-import { whatsappAttrs, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
+import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -122,8 +122,13 @@ export function ContactForm({
       <div className={styles.card} role="status" aria-live="polite">
         <h2 className={styles.title}>Thank you — we&rsquo;ll be in touch.</h2>
         <p className={styles.success}>
-          Our team will follow up with dates and details. For a faster reply, you can also{" "}
-          <a href={whatsappHref()} {...whatsappAttrs()} className={styles.waLink}>{whatsappLabel()}</a>.
+          Our team will follow up with dates and details.
+          {whatsappEnabled() && (
+            <>
+              {" "}For a faster reply, you can also{" "}
+              <a href={whatsappHref()} {...whatsappAttrs()} className={styles.waLink}>{whatsappLabel()}</a>.
+            </>
+          )}
         </p>
       </div>
     );
@@ -141,12 +146,14 @@ export function ContactForm({
 
       <div className={styles.row}>
         <label className={styles.field}>
-          <span className={styles.label}>Your name</span>
-          <input name="name" type="text" required autoComplete="name" placeholder="Name" className="fld-p3" />
+          <span className={styles.label}>Name</span>
+          <input name="name" type="text" required autoComplete="name" className="fld-p3" />
         </label>
         <label className={styles.field}>
-          {/* Part 5 §3.5 — see InterestForm for the same change. */}
-          <span className={styles.label}>Phone or WhatsApp (with country code)</span>
+          {/* Shortened from "Phone or WhatsApp (with country code)" — the
+             placeholder already shows the country-code format, and the
+             two-line label was wrecking row baseline alignment. */}
+          <span className={styles.label}>Phone or WhatsApp</span>
           <input name="phone" type="tel" required autoComplete="tel" placeholder="e.g. +852 5555 5555" className="fld-p3" />
         </label>
         <label className={styles.field}>
@@ -158,7 +165,7 @@ export function ContactForm({
       {showProgrammeSelect && (
         <label className={styles.field}>
           <span className={styles.label}>
-            Which programme are you interested in? <em className={styles.labelOptional}>(optional)</em>
+            Programme <em className={styles.labelOptional}>(optional)</em>
           </span>
           <select
             name="programme"
@@ -175,12 +182,11 @@ export function ContactForm({
       {showMessage && (
         <label className={styles.field}>
           <span className={styles.label}>
-            Anything else we should know? <em className={styles.labelOptional}>(optional)</em>
+            Message <em className={styles.labelOptional}>(optional)</em>
           </span>
           <textarea
             name="message"
             rows={3}
-            placeholder="A short note helps us reply faster."
             className="fld-p3-area"
           />
         </label>
@@ -204,16 +210,28 @@ export function ContactForm({
         <button type="submit" className="btn--p3" disabled={status === "submitting"}>
           {status === "submitting" ? "Sending…" : "Send"}
         </button>
-        <p className={styles.fineprint}>
-          By sending you agree to be contacted about this enquiry.{" "}
-          <a href="/privacy" className={styles.privacy}>Privacy</a>
-          {" · Or "}
-          <a
-            href={whatsappHref()}
-            {...whatsappAttrs()}
-            className={styles.waLink}
-          >{whatsappLabel()}</a>
-        </p>
+        {/* Fineprint renders only when there is no consent checkbox — on
+           /contact the checkbox is the consent, and showing both read as
+           duplicate text. The " · Or <waLink>" fragment also hides when
+           WhatsApp is disabled (empty number), because the fallback link
+           points back at /contact and is meaningless on the page it
+           sits on. */}
+        {!requireConsent && (
+          <p className={styles.fineprint}>
+            By sending you agree to be contacted about this enquiry.{" "}
+            <a href="/privacy" className={styles.privacy}>Privacy</a>
+            {whatsappEnabled() && (
+              <>
+                {" · Or "}
+                <a
+                  href={whatsappHref()}
+                  {...whatsappAttrs()}
+                  className={styles.waLink}
+                >{whatsappLabel()}</a>
+              </>
+            )}
+          </p>
+        )}
       </div>
 
       {status === "error" && message && (

@@ -145,6 +145,15 @@
   gap: 4px 6px;
   font-size: 14.5px;
 }
+/* Stacked variant — one link per line, no "·" separators. Used for
+   "Other EKAA websites" because the four URLs wrap onto four lines
+   anyway; separators landed as dangling dots at the start of each
+   new line. */
+.rowValueStacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
 .sep { color: var(--secondary); padding: 0 4px; }
 
 @media (min-width: 1024px) {
@@ -170,4 +179,7 @@
   .row { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
   .otherLabel,
   .rowLabel { flex: none; }
+  /* When the value stack is more than two lines tall, let the kicker sit
+     at the top of the column rather than mid-vertical-centre. */
+  .row:has(.rowValueStacked) { align-items: flex-start; }
 }
