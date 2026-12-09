@@ -120,7 +120,7 @@
 .dq4, .dq16, .dq28 {
   stroke-dasharray: 1;
   opacity: 0;
-  animation-duration: 14s;
+  animation-duration: 3.1s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
@@ -136,7 +136,7 @@
 
 .pq1, .pq14, .pq26, .pq38 {
   opacity: 0;
-  animation-duration: 14s;
+  animation-duration: 3.1s;
   animation-timing-function: cubic-bezier(.2, .7, .2, 1);
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
@@ -154,7 +154,7 @@
 
 .fq2, .fq15, .fq27, .fq39 {
   opacity: 0;
-  animation-duration: 14s;
+  animation-duration: 3.1s;
   animation-timing-function: ease-out;
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
