@@ -1,157 +1,232 @@
-/* Trainers page layouts.
-   Three branches: 0 trainers -> LongTextBanner + EmptyPageNotice (page.tsx).
-                    1 trainer  -> `.feature` (portrait + name + levels + links).
-                   2+ trainers -> `.grid` (1/2/3 cards, defensive — kicks in
-                                           when a second trainer is added). */
+/* /trainers — ekaaindia card pattern translated into HK tokens.
+   Section header with a gold vertical accent, circular-portrait card
+   with a gold verified tick (not green) and a plum "Verified trainer"
+   pill (not green), a Level row with a tinted-circle icon, a bio link
+   to /about and an "Enquire about training" action button. */
 
-/* ---------- single-trainer feature ----------------------------------- */
+/* ---------- Section head --------------------------------------------- */
 
-.feature {
-  max-width: 1040px;
+.section {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 44px 22px 72px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
+  padding: 36px 22px 72px;
 }
 
-.portrait {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--card);
-  box-shadow: 0 20px 36px -24px rgba(106, 29, 4, .4);
+.sectionHead {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 24px;
 }
-.portraitImg { object-fit: cover; object-position: center 20%; }
-
-.body { display: flex; flex-direction: column; gap: 14px; }
-
-.kicker {
-  margin: 0;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--sail-deep);
+.sectionBar {
+  width: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex: none;
 }
-
-.name {
+.sectionHeadText { display: flex; flex-direction: column; justify-content: center; }
+.sectionTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(30px, 5vw, 42px);
-  line-height: 1.08;
+  font-size: clamp(24px, 4vw, 32px);
   font-weight: 500;
+  line-height: 1.1;
   color: var(--hull);
 }
-.nameItalic { font-style: italic; color: var(--plum); }
-
-.role {
-  margin: 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(18px, 2.4vw, 22px);
-  line-height: 1.3;
-  color: var(--plum);
-}
-
-.chips {
-  list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-}
-.chip {
-  padding: 5px 13px;
-  border-radius: var(--radius-pill);
-  background: var(--tint-lilac);
-  box-shadow: inset 0 0 0 1px rgba(110, 45, 121, .18);
-  color: var(--plum);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .03em;
-}
-
-.bioLink {
+.sectionTitleItalic { font-style: italic; color: var(--plum); }
+.sectionSub {
   margin: 6px 0 0;
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: var(--secondary-strong);
-}
-.bioLink a { color: var(--plum); font-weight: 600; text-decoration: none; }
-.bioLink a:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
-
-.actions {
-  margin-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--secondary);
 }
 
-@media (min-width: 768px) {
-  .feature {
-    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-    gap: 40px;
-    align-items: center;
-    padding: 72px 40px 96px;
-  }
-  .portrait { aspect-ratio: 4 / 5; }
+/* ---------- Toolbar slot (6+ only) ----------------------------------- */
+
+.toolbar {
+  margin-bottom: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 
-@media (min-width: 1100px) {
-  .feature { max-width: 1120px; gap: 56px; }
-  .portrait { aspect-ratio: 3 / 4; }
-}
-
-/* ---------- 2+ trainers directory grid ------------------------------- */
+/* ---------- Grid vs centred-single ----------------------------------- */
 
 .grid {
   list-style: none;
-  padding: 44px 22px 72px;
-  margin: 0 auto;
-  max-width: 1240px;
+  padding: 0;
+  margin: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: 28px;
 }
+
+.single {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1100px) {
+  .section { padding: 56px 40px 96px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+/* ---------- Card ----------------------------------------------------- */
 
 .card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card-lg);
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--ink);
+  gap: 18px;
 }
 
-.cardPortrait {
+.cardTop {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+/* Circular portrait. Source assets are 3:2 landscape; object-position
+   is tuned so the subject's face sits in the circle centre at every
+   width. See `page.tsx` comment on crop verification. */
+.portrait {
   position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 16px;
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
   overflow: hidden;
-  background: var(--card);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--gold);
+  background: var(--paper);
+}
+/* The source assets are 3:2 landscape, so object-position's vertical
+   value has no effect when cropping into a 1:1 circle (zero vertical
+   excess). A mild upscale with `transform: scale` pushes the face —
+   which sits in the upper third of the source frame — closer to the
+   circle's vertical centre. Horizontal stays centred. */
+.portraitImg {
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.25) translateY(6%);
+  transform-origin: center center;
+}
+
+/* Verified tick badge — gold disc with a paper stroke, overlapping
+   the portrait's lower-right. */
+.verifiedBadge {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold-deep);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .cardName {
   margin: 0;
   font-family: var(--font-display);
   font-size: 22px;
-  line-height: 1.18;
+  line-height: 1.15;
+  font-weight: 500;
   color: var(--hull);
 }
 
-.cardLevels {
+.cardSubtitle {
   margin: 0;
-  font-size: 13.5px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--plum);
+}
+
+/* "Verified trainer" pill — plum on tint-plum, not green. */
+.verifiedPill {
+  margin-top: 6px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-plum);
+  color: var(--plum);
+  box-shadow: inset 0 0 0 1px rgba(110, 45, 121, .22);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Labelled detail rows ------------------------------------- */
+
+.details {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.detailRow { display: flex; gap: 12px; align-items: flex-start; }
+
+.detailIcon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tint-plum);
+  color: var(--plum);
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.detailLabel {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.detailValue {
+  margin: 3px 0 0;
+  font-size: 15px;
   line-height: 1.45;
-  color: var(--secondary);
+  color: var(--ink);
 }
 
-@media (min-width: 768px) {
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 40px; padding: 56px 32px 80px; }
-}
+/* ---------- Bio link + action --------------------------------------- */
 
-@media (min-width: 1100px) {
-  .grid { grid-template-columns: repeat(3, 1fr); padding: 72px 40px 96px; max-width: 1240px; }
+.bioLine {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--secondary-strong);
+}
+.bioLink { color: var(--plum); font-weight: 600; text-decoration: none; }
+.bioLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+.action {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
 }

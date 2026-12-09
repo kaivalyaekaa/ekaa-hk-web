@@ -11,15 +11,22 @@ import { trainers } from "@/content/trainers";
 import type { Trainer } from "@/lib/types";
 import styles from "./page.module.css";
 
-// Three branches:
-//   0        -> LongTextBanner + EmptyPageNotice (page hides from nav when
-//               siteSettings.pages.trainers.published is false).
-//   1        -> feature layout — portrait + name + role + levels chips +
-//               link to /about for the biography + CTA to /contact.
-//               A single card in a grid reads as a broken list; the
-//               feature layout is deliberate.
-//   2+       -> directory grid, defensive. Kicks in when a second trainer
-//               is added without any further code change.
+// Pattern copied from ekaaindia.com/ekaa-trainer — gold-accent section
+// header, circular portrait card with a verified tick badge, LEVEL
+// row, full-width action pill — translated into the HK design tokens.
+//
+// Omitted from the source pattern:
+//   - Phone row: Yuvraj's listed number is +91; Indian numbers do not
+//     carry to the HK site (Part 4 §1). No HK number exists yet. The
+//     row is dropped entirely rather than rendered empty.
+//   - Search / Sort By / Reset Filters toolbar: that exists because
+//     ekaaindia has six pages of trainers; the HK site has one. The
+//     toolbar renders only at 6+ entries (threshold at the top of
+//     the file) — same empty-slot rule applied everywhere else.
+//   - Green tick + green "VERIFIED TRAINER" pill: off-palette. The
+//     tick uses --gold-deep; the pill uses plum text on --tint-plum.
+
+const TOOLBAR_THRESHOLD = 6;
 
 export const metadata: Metadata = {
   title: "Trainers — EKAA Hong Kong",
@@ -40,38 +47,50 @@ export default function TrainersPage() {
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Trainers" }]}
         />
 
-        {hk.length === 0 && (
+        {hk.length === 0 ? (
           <EmptyPageNotice
             message="Our Hong Kong trainers directory is being prepared. Reach out and we'll connect you with a trainer who matches your level and goals."
           />
-        )}
+        ) : (
+          <section className={styles.section} aria-labelledby="trainer-list-h">
+            <header className={styles.sectionHead}>
+              <span aria-hidden="true" className={styles.sectionBar} />
+              <div className={styles.sectionHeadText}>
+                <h2 id="trainer-list-h" className={styles.sectionTitle}>
+                  Our <span className={styles.sectionTitleItalic}>trainer members</span>
+                </h2>
+                <p className={styles.sectionSub}>
+                  {hk.length === 1
+                    ? "1 Master Trainer certified for Hong Kong."
+                    : `${hk.length} trainers teaching in Hong Kong.`}
+                </p>
+              </div>
+            </header>
 
-        {hk.length === 1 && <TrainerFeature trainer={hk[0]} />}
+            {/* Toolbar reserved for 6+ trainers. Omitted today — a single
+                card does not need search, sort or filters. */}
+            {hk.length >= TOOLBAR_THRESHOLD && (
+              <div className={styles.toolbar} role="search">
+                {/* Intentionally empty — this is the slot. Build the
+                    real search / sort UI the first time the trainers
+                    list crosses TOOLBAR_THRESHOLD. */}
+              </div>
+            )}
 
-        {hk.length >= 2 && (
-          <ul className={styles.grid} aria-label="Trainers">
-            {hk.map((t) => (
-              <li key={t.id}>
-                <div className={styles.card}>
-                  {t.photo && (
-                    <div className={styles.cardPortrait}>
-                      <Image
-                        src={`/assets/media/${t.photo}-900.jpg`}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1100px) 360px, (min-width: 768px) 46vw, 100vw"
-                        className={styles.portraitImg}
-                      />
-                    </div>
-                  )}
-                  <h3 className={styles.cardName}>{t.name}</h3>
-                  {t.levels.length > 0 && (
-                    <p className={styles.cardLevels}>{t.levels.join(" · ")}</p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
+            {hk.length === 1 ? (
+              <div className={styles.single}>
+                <TrainerCard trainer={hk[0]} />
+              </div>
+            ) : (
+              <ul className={styles.grid} aria-label="Trainers">
+                {hk.map((t) => (
+                  <li key={t.id}>
+                    <TrainerCard trainer={t} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         )}
       </main>
       <Footer />
@@ -81,46 +100,71 @@ export default function TrainersPage() {
   );
 }
 
-function TrainerFeature({ trainer }: { trainer: Trainer }) {
+function TrainerCard({ trainer }: { trainer: Trainer }) {
   return (
-    <section
-      className={styles.feature}
-      aria-labelledby="trainer-feature-h"
-    >
-      {trainer.photo && (
-        <div className={styles.portrait}>
-          <Image
-            src={`/assets/media/${trainer.photo}-900.jpg`}
-            alt=""
-            fill
-            sizes="(min-width: 1100px) 420px, (min-width: 768px) 380px, 100vw"
-            priority
-            className={styles.portraitImg}
-          />
-        </div>
-      )}
-      <div className={styles.body}>
-        <p className={styles.kicker}>Master Trainer</p>
-        <h2 id="trainer-feature-h" className={styles.name}>
-          {trainer.name}
-        </h2>
-        <p className={styles.role}>Master Trainer &amp; Therapist, Hong Kong</p>
-        {trainer.levels.length > 0 && (
-          <ul className={styles.chips} aria-label="Credentials">
-            {trainer.levels.map((lvl) => (
-              <li key={lvl} className={styles.chip}>{lvl}</li>
-            ))}
-          </ul>
+    <article className={styles.card}>
+      <div className={styles.cardTop}>
+        {trainer.photo && (
+          <div className={styles.portrait}>
+            <Image
+              src={`/assets/media/${trainer.photo}-900.jpg`}
+              alt=""
+              fill
+              sizes="160px"
+              className={styles.portraitImg}
+            />
+            {/* Verified tick badge — overlaps lower-right of the circle.
+                Gold, not green (off-palette). */}
+            <span aria-hidden="true" className={styles.verifiedBadge}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m5 12 5 5L20 7" />
+              </svg>
+            </span>
+          </div>
         )}
-        <p className={styles.bioLink}>
-          Read his full biography on{" "}
-          <Link href="/about">About EKAA →</Link>
-        </p>
-        <div className={styles.actions}>
-          <Link href="/contact" className="btn--p3">Enquire</Link>
-          <Link href="/programmes" className="btn--p3-out">See programmes</Link>
+        <div className={styles.cardHead}>
+          <h3 className={styles.cardName}>{trainer.name}</h3>
+          {trainer.subtitle && (
+            <p className={styles.cardSubtitle}>{trainer.subtitle}</p>
+          )}
+          <span className={styles.verifiedPill}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m5 12 5 5L20 7" />
+            </svg>
+            Verified trainer
+          </span>
         </div>
       </div>
-    </section>
+
+      <dl className={styles.details}>
+        {trainer.levels.length > 0 && (
+          <div className={styles.detailRow}>
+            <span aria-hidden="true" className={styles.detailIcon}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m22 10-10 5L2 10l10-5 10 5z" />
+                <path d="M6 12v5c3 2 9 2 12 0v-5" />
+              </svg>
+            </span>
+            <div>
+              <dt className={styles.detailLabel}>Level</dt>
+              <dd className={styles.detailValue}>
+                {trainer.levels.join(" · ")}
+              </dd>
+            </div>
+          </div>
+        )}
+
+        {/* Phone row intentionally omitted — see file-head note. */}
+      </dl>
+
+      <p className={styles.bioLine}>
+        Read the full biography on{" "}
+        <Link href="/about" className={styles.bioLink}>About EKAA →</Link>
+      </p>
+
+      <Link href="/contact" className={`btn--p3 ${styles.action}`}>
+        Enquire about training
+      </Link>
+    </article>
   );
 }

@@ -107,7 +107,8 @@ export type Session = {
 export type Trainer = {
   id: string;
   name: string;
-  photo?: string;
+  subtitle?: string;          // role line beneath the name, e.g. "Master Trainer & Therapist, Hong Kong"
+  photo?: string;             // base stem under /assets/media/ (sans extension / size)
   levels: string[];           // e.g. ["Level 1", "Level 2"]
   phone?: string;
   bio?: string;

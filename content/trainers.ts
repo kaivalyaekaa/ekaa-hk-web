@@ -24,6 +24,7 @@ export const trainers: Trainer[] = [
   {
     id: "yuvraj-m-kapadia",
     name: "Yuvraj M Kapadia",
+    subtitle: "Master Trainer & Therapist, Hong Kong",
     photo: "yuvraj-kapadia",
     levels: [
       "Hypnotherapy Levels 1-5",
