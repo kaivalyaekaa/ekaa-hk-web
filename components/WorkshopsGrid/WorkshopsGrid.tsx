@@ -55,6 +55,14 @@ export function WorkshopsGrid({ workshops }: Props) {
         {sorted.map((w) => {
           const palette = paletteFor(w.slug);
           const format = w.format ? w.format : "Workshop";
+          // Guard against duplicate values: if durationLabel is empty or
+          // the same word as format (case-insensitive), treat it as unset.
+          // This was a real content bug — six workshops had durationLabel
+          // = format, producing "RETREAT · RETREAT" meta lines.
+          const duration = w.durationLabel?.trim();
+          const showDuration =
+            Boolean(duration) &&
+            duration!.toLowerCase() !== format.toLowerCase();
           return (
             <li key={w.slug} className={styles.card}>
               <Link href={`/workshops/${w.slug}`} className={styles.cardLink}>
@@ -77,10 +85,10 @@ export function WorkshopsGrid({ workshops }: Props) {
                 <p className={styles.intro}>{w.intro}</p>
                 <p className={styles.meta}>
                   <span>{format}</span>
-                  {w.durationLabel && (
+                  {showDuration && (
                     <>
                       <span aria-hidden="true" className={styles.dot}>·</span>
-                      <span>{w.durationLabel}</span>
+                      <span>{duration}</span>
                     </>
                   )}
                 </p>

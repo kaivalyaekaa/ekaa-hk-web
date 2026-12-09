@@ -125,7 +125,8 @@ export const workshops: Workshop[] = [
     subtitle: "A retreat into the subconscious",
     intro: "A retreat that illuminates the invisible forces running your life and frees you to live beyond them.",
     thumbnail: "hidden-colors",
-    durationLabel: "Retreat",
+    // Part 7: `durationLabel` was "Retreat" — a duplicate of `format`,
+    // not a duration. Unset until EKAA supplies the real length.
     format: "Retreat",
     sections: [
       {
@@ -182,7 +183,6 @@ export const workshops: Workshop[] = [
     subtitle: "A sensory, immersive healing retreat",
     intro:
       "An immersive sensory retreat to find your missing piece and experience being wholesome in life.",
-    durationLabel: "Retreat",
     format: "Retreat",
     sections: [
       {
@@ -220,7 +220,6 @@ export const workshops: Workshop[] = [
     subtitle: "Embracing your Dark Side",
     intro:
       "A journey to trace the origin of your soul and uncover the repressed aspects that slow your spiritual growth.",
-    durationLabel: "Retreat",
     format: "Retreat",
     sections: [
       {
@@ -289,7 +288,6 @@ export const workshops: Workshop[] = [
     subtitle: "The Hidden Design of The Core Child",
     intro:
       "For EKAA graduates and therapists: a workshop that surfaces the invisible pattern still shaping your own healing work.",
-    durationLabel: "Workshop",
     format: "Workshop",
     prerequisiteChip: "For EKAA graduates & therapists",
     sections: [
@@ -353,7 +351,6 @@ export const workshops: Workshop[] = [
     subtitle: "An immersive retreat",
     intro:
       "An immersive retreat for those at crossroads, ready to release old identities and reconnect with their inner purpose.",
-    durationLabel: "Retreat",
     format: "Retreat",
     sections: [
       {
@@ -422,7 +419,6 @@ export const workshops: Workshop[] = [
     name: "Core Realignment",
     intro:
       "A process of awakening beyond the limitations of identity — stepping into alignment with your highest potential.",
-    durationLabel: "Workshop",
     format: "Workshop",
     sections: [
       {

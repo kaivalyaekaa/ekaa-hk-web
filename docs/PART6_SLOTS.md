@@ -85,8 +85,9 @@ headshots. Hides entirely when no testimonials have `showOnHome: true`.
 Each disc wears a palette from `PALETTE` in `WorkshopsGrid.tsx` — plum,
 rose, gold or hull. The mandala renders behind the ring at ~0.42 opacity
 on dark palettes (~0.34 on gold) when present. Rendered size was 280-340px
-on the earlier shelf; the Part 7 grid renders the disc at 88-104px, same
-PNG spec — only the final size changes.
+on the earlier shelf; the Part 7 grid renders the disc at **~160px**
+(phone, tablet and laptop all the same), same PNG spec — only the final
+size changes. Lines need to stay readable at 160px.
 
 **What happens to the old `family-constellation-{600,400}.jpg` and
 `hidden-colors-{600,400}.jpg`?** They were the old `thumbnail` field's
