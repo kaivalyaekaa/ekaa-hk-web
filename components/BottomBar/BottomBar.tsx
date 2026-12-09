@@ -47,26 +47,42 @@ function ChatIcon() {
     </svg>
   );
 }
+function MailIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
 
+// Keyed by Item.key. The "chat" slot's icon is chosen at render time
+// instead of looked up here, because it flips between ChatIcon (when
+// WhatsApp is live) and MailIcon (when the tab falls back to /contact).
 const ICONS = {
   home: HomeIcon,
   programmes: GridIcon,
   schedule: CalIcon,
-  chat: ChatIcon,
 } as const;
 
 export function BottomBar() {
   const pathname = usePathname() ?? "/";
-  // When no HK WhatsApp number is set (Part 4 §A6) the Chat tab points at
-  // /contact and keeps its green tone so the row still has four discoverable
-  // destinations. When the real number arrives it becomes an external wa.me
-  // link automatically.
+  // Fourth tab honesty rule: when no HK WhatsApp number is set
+  // (Part 4 §A6), the slot still points at /contact but is labelled
+  // "Contact" with an envelope icon and the normal item palette —
+  // not "Chat" with a green WhatsApp glyph, which promises WhatsApp
+  // and delivers a form. When the real number arrives whatsappEnabled()
+  // flips to true and the tab flips back to green WhatsApp "Chat"
+  // automatically. Matches WhatsAppFloat's own number-missing policy.
   const chatEnabled = whatsappEnabled();
+  const fourth: Item = chatEnabled
+    ? { key: "chat", label: "Chat", href: whatsappHref(), external: true, tone: "chat" }
+    : { key: "chat", label: "Contact", href: "/contact", external: false };
   const items: Item[] = [
     { key: "home", label: "Home", href: "/" },
     { key: "programmes", label: "Programmes", href: "/programmes" },
     { key: "schedule", label: "Schedule", href: "/schedule" },
-    { key: "chat", label: "Chat", href: whatsappHref(), external: chatEnabled, tone: "chat" },
+    fourth,
   ];
 
   const isActive = (item: Item) => {
@@ -79,7 +95,11 @@ export function BottomBar() {
     <nav aria-label="Primary mobile" className={styles.bar}>
       {items.map((item) => {
         const active = isActive(item);
-        const Icon = ICONS[item.key];
+        // The fourth slot's icon depends on whether WhatsApp is live —
+        // ChatIcon when it is, MailIcon when it falls back to /contact.
+        const Icon = item.key === "chat"
+          ? (chatEnabled ? ChatIcon : MailIcon)
+          : ICONS[item.key];
         const className = [
           styles.item,
           active ? styles.itemActive : "",
