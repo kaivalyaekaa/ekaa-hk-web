@@ -120,7 +120,7 @@
 .dh3, .dh12, .dh21, .dh30, .dh39 {
   stroke-dasharray: 1;
   opacity: 0;
-  animation-duration: 2.5s;
+  animation-duration: 9s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
@@ -140,7 +140,7 @@
 
 .ph1, .ph11, .ph20, .ph29, .ph38, .ph47 {
   opacity: 0;
-  animation-duration: 2.5s;
+  animation-duration: 9s;
   animation-timing-function: cubic-bezier(.2, .7, .2, 1);
   animation-iteration-count: 1;
   animation-fill-mode: forwards;
@@ -162,7 +162,7 @@
 
 .fh1, .fh11, .fh20, .fh29, .fh38, .fh47 {
   opacity: 0;
-  animation-duration: 2.5s;
+  animation-duration: 9s;
   animation-timing-function: ease-out;
   animation-iteration-count: 1;
   animation-fill-mode: forwards;

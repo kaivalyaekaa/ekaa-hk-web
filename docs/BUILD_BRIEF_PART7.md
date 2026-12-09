@@ -5,44 +5,24 @@ and §2 working method still apply. Commit each item separately.
 
 ---
 
-## 1. Journey animation speed — normalise all four to ~1.2s
+## 1. Journey animation speed — SUPERSEDED
 
-Only `/programmes` got the earlier timing fix. The three landing journeys
-are still on the reference's 14-second loop timing, used as a one-shot
-reveal:
+> **Superseded by Kaivalya's follow-up on 2026-12-09.** The ~1.2s target
+> below was too fast; the current durations are set so the last element
+> lands at ~4.6s on every page. Target range is now 4.5–4.7s.
 
-| Component | Duration now | Last element appears |
-|---|---|---|
-| `RoadmapPaths` | 1.2s | **0.38s** — too fast, reads as a pop |
-| `HypnotherapyJourney` | 14s | 6.72s |
-| `DecodeJourney` | 14s | 5.46s |
-| `TassoJourney` | 14s | 6.72s |
+| Component | Last keyframe | Current duration | Lands at |
+|---|---|---|---|
+| `RoadmapPaths` (`.dr*`, `.pp*`, `.fd*`) | 35% | **13s** | 4.55s |
+| `HypnotherapyJourney` (`.dh*`, `.ph*`, `.fh*`) | 51% | **9s** | 4.59s |
+| `DecodeJourney` (`.dq*`, `.pq*`, `.fq*`) | 42% | **11s** | 4.62s |
+| `TassoJourney` (its `d*`/`p*`/`f*` groups) | 51% | **9s** | 4.59s |
 
-Target: the last element lands at about **1.2 seconds** on every page, with
-the stagger still visible. Keep every keyframe percentage exactly as it is —
-they encode the order. Change only `animation-duration` on the reveal
-groups.
-
-The last reveal keyframe differs per component, so each needs its own
-duration to land at the same place:
-
-| Component | Last keyframe | Set duration to |
-|---|---|---|
-| `RoadmapPaths` (`.dr*`, `.pp*`, `.fd*`) | 32% | **3.6s** |
-| `HypnotherapyJourney` (`.dh*`, `.ph*`, `.fh*`) | 48% | **2.5s** |
-| `DecodeJourney` (`.dq*`, `.pq*`, `.fq*`) | 39% | **3.1s** |
-| `TassoJourney` (its `d*`/`p*`/`f*` groups) | 48% | **2.5s** |
-
-Do **not** touch the ambient animations — anything marked `infinite`: the
-travelling lights (`.g*`, `.gl*`, `.gq`), the ripples (`.rip`), the mandala
-(180s) and the orbit rings (70s). Changing those makes them strobe.
-
-Keep the existing `.inViewImmediate` behaviour that shows the finished state
-when a section is already in view on first paint.
-
-Verify by measuring, not by eye: for each component, confirm
-`last keyframe % × duration` is between 1.1s and 1.3s, and report the four
-numbers.
+Everything else in the original §1 still holds: keyframe percentages are
+untouched, ambient animations (`14s linear infinite` travelling lights,
+`4.6s ease-out infinite` ripples, 180s mandala, 70s orbit rings) are
+untouched, `.inViewImmediate` still shows the finished state when a
+section is already in view on first paint.
 
 ---
 
