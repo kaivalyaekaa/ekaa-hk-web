@@ -22,6 +22,25 @@ export type Affiliation = {
 };
 
 export const about = {
+  // "Who we are" — verbatim from ekaaindia.com/about and
+  // ekaaindia.com/ekaa-trainer. No founding year is stated on either
+  // page, so none is asserted here.
+  whoWeAre: [
+    "EKAA is an institute of Integrated Clinical Hypnotherapy. We train therapists — from a first course in how the subconscious works through to full clinical certification — and we run experiential programmes for people who aren't training professionally but want to understand themselves better.",
+    "The institute was previously known as CHII. Its present form was shaped by three directors: Yuvraj Kapadia, who founded it; Priya KP, Director since 2011, who led the change from CHII to EKAA; and Abhishek Kapadia, who joined in 2015 and has driven its growth beyond India.",
+    "Certification here is not a formality. Every EKAA graduate's final interview is conducted personally by Priya KP, the institute's certifying authority — a step that has never been delegated, however far the institute has grown.",
+    "Our founder is one of only five trainers worldwide recognised by TASSO International, and has represented EKAA at successive World Congresses on Regression Therapy. EKAA's work has been brought into organisations including Fidelity Investments, HSBC and the TAJ Group of Hotels.",
+  ],
+
+  presence:
+    "EKAA has taught in Hong Kong before — our founder has been a keynote trainer here, as in Dubai, Singapore and Bangkok.",
+  // PENDING EKAA: a closing positioning sentence belongs here, saying what
+  // EKAA Hong Kong actually is — a permanent entity, a recurring
+  // programme, or something looser. Draft for EKAA to approve or replace:
+  // "EKAA Hong Kong gives that work a permanent home."
+  // Do NOT render this until EKAA confirms it. It is the site's whole
+  // positioning claim and nobody has signed it off.
+
   vision:
     "A world where every person lives with emotional clarity, inner peace, and holistic well-being.",
   mission:

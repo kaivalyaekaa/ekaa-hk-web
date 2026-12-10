@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import worldMap from "@/content/world-map.json";
+import { StatsStrip } from "@/components/StatsStrip/StatsStrip";
 import type { Stats } from "@/lib/types";
 import styles from "./HomeMap.module.css";
 
@@ -44,23 +45,6 @@ function useReduceMotion(): boolean {
 }
 
 export function HomeMap({ stats }: Props) {
-  const rows = useMemo(
-    () =>
-      [
-        { key: "country", label: "Countries", value: stats.country },
-        { key: "city", label: "Cities", value: stats.city },
-        { key: "center", label: "Centres", value: stats.center },
-        { key: "trainers", label: "Trainers", value: stats.trainers },
-        { key: "therapists", label: "Therapists", value: stats.therapists },
-        { key: "users", label: "Users", value: stats.users },
-      ].filter((r) => typeof r.value === "number") as Array<{
-        key: string;
-        label: string;
-        value: number;
-      }>,
-    [stats]
-  );
-
   const reduceMotion = useReduceMotion();
 
   // `progress` runs from 0 to 1. Initial 1 = fully rendered (SSR + no-JS get
@@ -154,7 +138,9 @@ export function HomeMap({ stats }: Props) {
   const hkSlice = Math.min(1, Math.max(0, (progress - 0.05) / 0.15));
 
   // Count-ups: Countries ticks in 0.0-0.4, Centres 0.15-0.7, Cities
-  // 0.35-1.0, Trainers/Therapists/Users across the full span.
+  // 0.35-1.0, Trainers/Therapists/Users across the full span. Pre-compute
+  // the per-key current value from `progress` and hand the map to
+  // StatsStrip, which renders the digits.
   const countFor = (key: string, target: number): number => {
     let t = progress;
     if (key === "country") t = Math.min(1, progress / 0.4);
@@ -163,7 +149,10 @@ export function HomeMap({ stats }: Props) {
     return Math.floor(target * easeOut(t));
   };
 
-  if (rows.length === 0) return null;
+  const statsValues: Record<string, number> = {};
+  for (const [key, target] of Object.entries(stats)) {
+    if (typeof target === "number") statsValues[key] = countFor(key, target);
+  }
 
   return (
     <section
@@ -298,16 +287,7 @@ export function HomeMap({ stats }: Props) {
         </ul>
       </div>
 
-      <ul className={styles.stats}>
-        {rows.map((r) => (
-          <li key={r.label} className={styles.statRow}>
-            <span className={styles.statNum}>
-              {countFor(r.key, r.value).toLocaleString("en-HK")}
-            </span>
-            <span className={styles.statLabel}>{r.label}</span>
-          </li>
-        ))}
-      </ul>
+      <StatsStrip stats={stats} values={statsValues} animate />
     </section>
   );
 }

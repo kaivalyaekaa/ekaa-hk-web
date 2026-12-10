@@ -1,0 +1,43 @@
+/* Six-number community strip. Extracted verbatim from HomeMap in the
+   About restructure — markup, class names, type sizes, breakpoints and
+   gaps all unchanged so Home renders identically. */
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 32px auto 0;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  border-top: 1px solid var(--gold);
+  padding-top: 24px;
+}
+.statRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.statNum {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1;
+  color: var(--hull);
+  letter-spacing: -.01em;
+}
+.statLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+@media (min-width: 700px) {
+  .stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .stats { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+}

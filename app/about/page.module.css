@@ -21,12 +21,43 @@
 }
 .titleItalic { font-style: italic; color: var(--plum); }
 
-.lead {
-  margin: 16px auto 0;
-  max-width: 54ch;
-  font-size: clamp(16px, 2.2vw, 19px);
-  line-height: 1.6;
-  color: var(--secondary-strong);
+/* "Who we are" — same section-head treatment as Directors / Affiliations.
+   Four paragraphs in a measure column; same reading type as vmText. */
+.wwaSection {
+  max-width: 1040px;
+  margin: 40px auto 0;
+  padding: 0 22px;
+}
+.wwaBody {
+  margin: 32px auto 0;
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 1px solid var(--gold);
+  padding-top: 28px;
+}
+.wwaPara {
+  margin: 0;
+  font-size: clamp(16.5px, 2.1vw, 18px);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* "Our presence" — section head, StatsStrip, single sentence beneath. */
+.presenceSection {
+  max-width: 1040px;
+  margin: 72px auto 0;
+  padding: 0 22px;
+}
+.presenceLine {
+  margin: 28px auto 0;
+  max-width: 62ch;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 /* Vision + Mission — two blocks, hairline rule between, not panels. */
@@ -205,5 +236,6 @@
 
 @media (min-width: 1100px) {
   .hero { padding: 72px 40px 32px; }
-  .vmSection, .directorsSection, .affSection, .cta, .franchiseeTeaser { padding-left: 40px; padding-right: 40px; }
+  .vmSection, .directorsSection, .affSection, .cta, .franchiseeTeaser,
+  .wwaSection, .presenceSection { padding-left: 40px; padding-right: 40px; }
 }

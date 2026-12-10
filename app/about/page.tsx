@@ -5,6 +5,7 @@ import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
+import { StatsStrip } from "@/components/StatsStrip/StatsStrip";
 import { about } from "@/content/about";
 import { isPagePublished, siteSettings } from "@/lib/content";
 import styles from "./page.module.css";
@@ -46,11 +47,24 @@ export default function AboutPage() {
         <section className={styles.hero} aria-labelledby="about-h1">
           <p className="eyebrow-p3">About EKAA</p>
           <h1 id="about-h1" className={styles.title}>About <span className={styles.titleItalic}>EKAA</span></h1>
-          <p className={styles.lead}>
-            A world where every person lives with emotional clarity, inner
-            peace, and holistic well-being.
-          </p>
+          {/* Hero lead removed — it was the vision sentence verbatim, and
+             the Vision block below printed the same sentence a second
+             time. "Who we are" opens the page instead. */}
         </section>
+
+        {about.whoWeAre.length > 0 && (
+          <section id="who-we-are" className={styles.wwaSection} aria-labelledby="wwa-h">
+            <div className={styles.sectionHead}>
+              <p className="eyebrow-p3">About the institute</p>
+              <h2 id="wwa-h" className={styles.sectionTitle}>Who we <span className={styles.titleItalic}>are</span></h2>
+            </div>
+            <div className={styles.wwaBody}>
+              {about.whoWeAre.map((p, i) => (
+                <p key={i} className={styles.wwaPara}>{p}</p>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section id="vision-mission" className={styles.vmSection} aria-labelledby="vm-h">
           <h2 id="vm-h" className="sr-only">Vision and Mission</h2>
@@ -65,6 +79,17 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {about.presence && (
+          <section id="presence" className={styles.presenceSection} aria-labelledby="pres-h">
+            <div className={styles.sectionHead}>
+              <p className="eyebrow-p3">Reach</p>
+              <h2 id="pres-h" className={styles.sectionTitle}>Our <span className={styles.titleItalic}>presence</span></h2>
+            </div>
+            <StatsStrip stats={siteSettings.stats} animate={false} />
+            <p className={styles.presenceLine}>{about.presence}</p>
+          </section>
+        )}
 
         <section id="directors" className={styles.directorsSection} aria-labelledby="dir-h">
           <div className={styles.sectionHead}>
