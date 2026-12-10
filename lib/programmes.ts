@@ -1,5 +1,6 @@
-import type { Programme } from "@/lib/types";
+import type { Programme, ProgrammeFamily, ProgrammePath } from "@/lib/types";
 import { programmes } from "@/content/programmes";
+import { programmeFamilies } from "@/content/programmeFamilies";
 
 // Programme slugs are not unique across families (Hypnotherapy and DECODE
 // both have `level-1`..`level-4`). The canonical identity is composite:
@@ -37,4 +38,14 @@ export function programmeIdsInFamily(familySlug: string): string[] {
   return programmes
     .filter((p) => p.published && p.family === familySlug)
     .map(programmeId);
+}
+
+// Published families on a given path, sorted by their in-path `order`.
+// Every page that groups the two paths should read through this rather
+// than filtering programmeFamilies inline, so the grouping and sort rule
+// live in one place.
+export function familiesByPath(path: ProgrammePath): ProgrammeFamily[] {
+  return programmeFamilies
+    .filter((f) => f.published && f.path === path)
+    .sort((a, b) => a.order - b.order);
 }

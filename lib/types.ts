@@ -10,6 +10,16 @@ export type ProgrammeFamilySlug = "hypnotherapy" | "decode" | "tasso" | "born-ag
 // appear in any family grid.
 export type ProgrammeKind = "level" | "awareness" | "masterclass" | "extra";
 
+/**
+ * Which of the two paths this family sits on.
+ * "professional"  — a route that leads to certification (Hypnotherapy,
+ *                   TASSO, Born Again).
+ * "self-healing"  — personal work, no certification (DECODE, and Workshops
+ *                   on the /programmes grouping; workshops are not modelled
+ *                   as a family and live in content/workshops.ts).
+ */
+export type ProgrammePath = "professional" | "self-healing";
+
 export type ProgrammeFamily = {
   slug: ProgrammeFamilySlug;
   name: string;              // "Integrated Clinical Hypnotherapy"
@@ -19,6 +29,19 @@ export type ProgrammeFamily = {
   keywords: string[];        // sail-deep keyword line under the CTAs
   noteTitle: string;         // "The healing sessions between levels"
   noteBody: string;
+  /** Which path this family belongs to. */
+  path: ProgrammePath;
+  /**
+   * Whether completing this family leads to a professional certification.
+   * Explicit rather than derived from `path` because a self-healing family
+   * might in future ship an optional certification arm, and because pages
+   * should state the absence of certification plainly rather than imply
+   * it by category. DECODE is false for this reason — today the flat
+   * "4 families" structure makes it sit as peer to three certifying
+   * families, which does the implying.
+   */
+  certifies: boolean;
+  /** Sort order WITHIN the path, not across all families. */
   order: number;
   published: boolean;
 };
