@@ -32,9 +32,6 @@
 
 .itemActive { color: var(--plum); }
 
-.itemChat { color: var(--whatsapp-link); }
-.itemChat:hover { color: #0C6933; }
-
 @media (min-width: 1024px) {
   .bar { display: none; }
 }
