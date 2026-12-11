@@ -41,11 +41,20 @@ export function HomeHealInsight({ insightIssue, images }: Props) {
 
   if (!showHeal && !showMagazine) return null;
 
+  // §8: until /therapists is published, HEAL doesn't deliver on its
+  // headline — tapping takes you to /contact, not a directory. Reword
+  // the card ("Looking for a therapist?" + "Ask us →") so what the
+  // user tries to do matches what happens. When published returns
+  // true, the original "Find a therapist" + "Find a therapist" label
+  // flips back automatically.
+  const healLabel = therapistsPublished ? "Find a therapist" : "Looking for a therapist?";
+  const healCta   = therapistsPublished ? "Find a therapist" : "Ask us →";
+
   const heading =
     showHeal && showMagazine
-      ? "Find a therapist and read EKAA's News Magazine"
+      ? `${healLabel} and read EKAA's News Magazine`
       : showHeal
-      ? "Find a therapist"
+      ? healLabel
       : "Read EKAA's News Magazine";
 
   return (
@@ -65,7 +74,7 @@ export function HomeHealInsight({ insightIssue, images }: Props) {
               />
             </span>
           )}
-          <p className="eyebrow-p3">Find a therapist</p>
+          <p className="eyebrow-p3">{healLabel}</p>
           <h3 className={styles.cardTitle}>HEAL</h3>
           <p className={styles.cardLead}>
             Do you feel it would be good to take some help?
@@ -74,7 +83,7 @@ export function HomeHealInsight({ insightIssue, images }: Props) {
             href={therapistsPublished ? "/therapists" : "/contact"}
             className="btn--p3"
           >
-            Find a therapist
+            {healCta}
           </Link>
         </article>
       )}
