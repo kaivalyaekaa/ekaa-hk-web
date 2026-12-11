@@ -5,7 +5,7 @@ import type { HomeImages, InsightIssue } from "@/lib/types";
 import styles from "./HomeHealInsight.module.css";
 
 type Props = {
-  /** Current INSIGHT issue. Hidden entirely when no issue is configured. */
+  /** Current News Magazine issue. Hidden entirely when no issue is configured. */
   insightIssue?: InsightIssue;
   /** Optional line-art marks per block (Part 6 §1). Each <Image> renders
       only when the respective path is set; absent paths leave the card as
@@ -13,52 +13,73 @@ type Props = {
   images?: HomeImages;
 };
 
-// P3 §4.1 section 6: HEAL and INSIGHT, plus "Meet our trainers" line.
-// Part 4 §7 + Part 6 §1-§3:
-// - HEAL section is a real CTA. The optional heal.png mark sits at the
-//   top; when absent, the card renders text-led (do NOT hide the section).
-// - INSIGHT hides only when there is no current issue configured. Within
-//   the INSIGHT card, two independent image slots: an optional insight.png
-//   line-art mark (decorative) and an optional insight-cover.jpg (the
-//   current issue's cover). Either, both, or neither may be set.
-// - "Meet our trainers" line renders only if the /trainers page is
-//   published.
+// Home — HEAL + News Magazine section.
+//
+// The sr-only heading is derived from what actually renders:
+//   both         -> "Find a therapist and read EKAA's News Magazine"
+//   HEAL only    -> "Find a therapist"
+//   magazine only-> "Read EKAA's News Magazine"
+//   neither      -> no section at all (component returns null)
+// Previously the heading promised a magazine even when none was
+// configured and only HEAL was rendered — the most-visible-as-mistake
+// thing on the site.
+//
+// "INSIGHT" was renamed to "News Magazine" in user-facing text per
+// Kaivalya's call. The component name, CSS classes and the
+// `InsightIssue` type stay as-is (internal only).
+//
+// HEAL has no conditional today — the text-led CTA always shows. The
+// `showHeal` constant is kept so a future gate (e.g. "hide HEAL when
+// /therapists is unpublished AND there's no fallback") can flip one
+// boolean and the heading still reads correctly.
 export function HomeHealInsight({ insightIssue, images }: Props) {
   const trainersPublished = isPagePublished("trainers");
   const therapistsPublished = isPagePublished("therapists");
 
+  const showHeal = true;
+  const showMagazine = Boolean(insightIssue);
+
+  if (!showHeal && !showMagazine) return null;
+
+  const heading =
+    showHeal && showMagazine
+      ? "Find a therapist and read EKAA's News Magazine"
+      : showHeal
+      ? "Find a therapist"
+      : "Read EKAA's News Magazine";
+
   return (
     <section className={styles.section} aria-labelledby="hi-h">
-      <h2 id="hi-h" className="sr-only">Find a therapist and read EKAA&rsquo;s magazine</h2>
+      <h2 id="hi-h" className="sr-only">{heading}</h2>
 
-      {/* HEAL — text-led, no missing-drawing placeholder */}
-      <article className={styles.card}>
-        {images?.heal && (
-          <span aria-hidden="true" className={styles.mark}>
-            <Image
-              src={images.heal}
-              alt=""
-              width={480}
-              height={480}
-              className={styles.markImg}
-            />
-          </span>
-        )}
-        <p className="eyebrow-p3">Find a therapist</p>
-        <h3 className={styles.cardTitle}>HEAL</h3>
-        <p className={styles.cardLead}>
-          Do you feel it would be good to take some help?
-        </p>
-        <Link
-          href={therapistsPublished ? "/therapists" : "/contact"}
-          className="btn--p3"
-        >
-          Find a therapist
-        </Link>
-      </article>
+      {showHeal && (
+        <article className={styles.card}>
+          {images?.heal && (
+            <span aria-hidden="true" className={styles.mark}>
+              <Image
+                src={images.heal}
+                alt=""
+                width={480}
+                height={480}
+                className={styles.markImg}
+              />
+            </span>
+          )}
+          <p className="eyebrow-p3">Find a therapist</p>
+          <h3 className={styles.cardTitle}>HEAL</h3>
+          <p className={styles.cardLead}>
+            Do you feel it would be good to take some help?
+          </p>
+          <Link
+            href={therapistsPublished ? "/therapists" : "/contact"}
+            className="btn--p3"
+          >
+            Find a therapist
+          </Link>
+        </article>
+      )}
 
-      {/* INSIGHT — hidden when no current issue */}
-      {insightIssue && (
+      {showMagazine && insightIssue && (
         <article className={styles.card}>
           {images?.insight && (
             <span aria-hidden="true" className={styles.mark}>
@@ -71,8 +92,8 @@ export function HomeHealInsight({ insightIssue, images }: Props) {
               />
             </span>
           )}
-          <p className="eyebrow-p3">Monthly news magazine</p>
-          <h3 className={styles.cardTitle}>INSIGHT</h3>
+          <p className="eyebrow-p3">Monthly</p>
+          <h3 className={styles.cardTitle}>News Magazine</h3>
           <p className={styles.cardLead}>{insightIssue.title}</p>
           <div className={styles.cardActions}>
             {insightIssue.url && (
