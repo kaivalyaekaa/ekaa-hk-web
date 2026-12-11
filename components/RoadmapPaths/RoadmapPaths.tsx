@@ -88,13 +88,30 @@ function useBuildReveal() {
 
 export function RoadmapPaths() {
   const [tab, setTab] = useState<Tab>("therapist");
+  // §7: collapse the sticky tab strip once the hero scrolls out of
+  // view. ≥1100px the tab row is hidden entirely, so this is a phone
+  // / tablet concern only. We watch the hero section, not window
+  // scrollY, so it works regardless of what sits above /programmes
+  // in the layout.
+  const heroRef = useRef<HTMLElement | null>(null);
+  const [tabsCollapsed, setTabsCollapsed] = useState(false);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setTabsCollapsed(!entry.isIntersecting),
+      { threshold: 0, rootMargin: "-80px 0px 0px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   return (
     <>
       {/* Harbour banner on the right, write-up on the left (Part 4 §B). On
           phone it stacks — banner strip up top, text column below — mirroring
           the HomeHero pattern. */}
-      <section className={styles.hero} aria-labelledby="roadmap-h">
+      <section className={styles.hero} aria-labelledby="roadmap-h" ref={heroRef}>
         <Image
           src="/assets/media/hk-banner-2000.jpg"
           alt=""
@@ -125,7 +142,11 @@ export function RoadmapPaths() {
       </section>
 
       {/* Phone-only tabs */}
-      <div className={styles.tabsWrap} role="tablist" aria-label="Paths">
+      <div
+        className={`${styles.tabsWrap} ${tabsCollapsed ? styles.tabsCollapsed : ""}`}
+        role="tablist"
+        aria-label="Paths"
+      >
         <button
           type="button"
           role="tab"
