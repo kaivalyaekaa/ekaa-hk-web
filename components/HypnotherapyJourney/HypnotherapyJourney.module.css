@@ -69,7 +69,11 @@
   font-family: var(--font-display);
   font-style: italic;
   font-size: 15.5px;
-  color: var(--gold-deep);
+  /* §4: gold-deep #B8925A on cream #FBF7EE was 2.69:1 (below 4.5).
+     Switch to --hull #6A1D04 → 11.3:1. The italic kicker still reads
+     warm because the font is Lora; the hue change is subtle enough
+     the "Level 1" label still groups with its gold medallion. */
+  color: var(--hull);
 }
 .labelKickerCert {
   display: block;

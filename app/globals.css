@@ -171,10 +171,13 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
 
 .btn--wa {
   background: var(--whatsapp-link);
-  color: #fff;
+  /* §4: white on --whatsapp-link #0F7A3D stays a hair over 4.5:1 but
+     white on the brighter #25D366 used by btn--p3-wa fails hard; use
+     the same --ink everywhere so there is one WhatsApp text rule. */
+  color: var(--ink);
   border: 0;
 }
-.btn--wa:hover { background: #0C6933; color: #fff; }
+.btn--wa:hover { background: #0C6933; color: var(--ink); }
 
 .btn--small { height: 44px; padding: 0 20px; font-size: 15px; }
 .btn--table { height: 38px; padding: 0 16px; font-size: 14px; }
@@ -246,11 +249,13 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
   white-space: nowrap;
   text-decoration: none;
   background: var(--whatsapp);
-  color: #FFFFFF;
+  /* §4: white on #25D366 was 1.98:1. --ink #1C1917 on #25D366 is
+     8.78:1. */
+  color: var(--ink);
   box-shadow: 0 14px 28px -14px rgba(37, 211, 102, .55);
   transition: transform .18s ease-out;
 }
-.btn--p3-wa:hover { color: #fff; transform: translateY(-1px); }
+.btn--p3-wa:hover { color: var(--ink); transform: translateY(-1px); }
 .btn--p3-wa:active { transform: translateY(1px); }
 
 /* dash bullet lists — no discs */

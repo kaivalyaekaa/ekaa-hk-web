@@ -64,7 +64,10 @@
   font-family: var(--font-display);
   font-size: 48px;
   line-height: .9;
-  color: var(--gold);
+  /* §4: --gold #C9A878 on cream was 2.1:1 (below WCAG 3:1 for large
+     text). --hull gives 11.3:1 and visually ties the numeral to the
+     step title below it. */
+  color: var(--hull);
 }
 
 .stepTitle {
