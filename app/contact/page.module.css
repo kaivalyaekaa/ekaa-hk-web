@@ -118,10 +118,16 @@
   color: var(--ink);
 }
 
+/* §3: contact-page social + "Visit website" text links need ≥44px tap
+   area. Padding-block + negative margin keeps the "·" separator layout
+   unchanged. */
 .otherLink {
+  display: inline-block;
   color: var(--plum);
   font-weight: 600;
   text-decoration: none;
+  padding: 12px 2px;
+  margin: -12px -2px;
 }
 .otherLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
 

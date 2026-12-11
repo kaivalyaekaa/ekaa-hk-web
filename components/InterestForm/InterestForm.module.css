@@ -72,8 +72,9 @@
   font-size: 13.5px;
   color: var(--secondary);
 }
-.privacy { color: var(--plum); }
-.waLink { color: var(--whatsapp-link); font-weight: 600; }
+/* §3: inline fineprint links ≥44px tap. */
+.privacy { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--plum); }
+.waLink  { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--whatsapp-link); font-weight: 600; }
 
 .success {
   margin: 10px 0 0;

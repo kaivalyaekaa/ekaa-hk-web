@@ -130,8 +130,9 @@
 }
 
 .calBtn {
-  width: 34px;
-  height: 34px;
+  /* §3: calendar nav ≥44px tap. */
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(184, 146, 90, .7);
   background: none;
@@ -290,7 +291,8 @@
 .enquire {
   display: inline-flex;
   align-items: center;
-  height: 40px;
+  /* §3: "Enquire" pill ≥44px tap. */
+  height: 44px;
   padding: 0 20px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--plum);
@@ -388,6 +390,10 @@
 
 .enquireInline {
   flex: none;
+  display: inline-block;
+  /* §3: inline "Enquire →" ≥44px tap. */
+  padding-block: 12px;
+  margin-block: -12px;
   font-size: 14px;
   font-weight: 700;
   color: var(--plum);

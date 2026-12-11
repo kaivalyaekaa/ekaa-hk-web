@@ -25,7 +25,14 @@
 }
 
 .breadcrumb { margin: 0; font-size: 12px; }
-.breadcrumbLink { color: inherit; text-decoration: none; }
+/* §3: 12px breadcrumb crumbs need ≥44px tap area. */
+.breadcrumbLink {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  padding: 14px 4px;
+  margin: -14px -4px;
+}
 .breadcrumbLink:hover { color: var(--plum); }
 
 /* phone collapses the breadcrumb to a single "‹ Hypnotherapy" back link */

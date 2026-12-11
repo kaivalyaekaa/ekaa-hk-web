@@ -19,7 +19,15 @@
 }
 
 .breadcrumb { margin: 0 0 6px; font-size: 12px; }
-.breadcrumbLink { color: inherit; text-decoration: none; }
+/* §3: 12px breadcrumb crumbs need ≥44px tap area. Padding-block +
+   negative margin keeps the visible crumb rendering identical. */
+.breadcrumbLink {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  padding: 14px 4px;
+  margin: -14px -4px;
+}
 .breadcrumbLink:hover { color: var(--plum); }
 
 .eyebrow { margin: 0; font-size: 12px; }

@@ -58,7 +58,10 @@
 
 .rowTitle {
   display: inline-block;
-  margin-top: 4px;
+  /* §3: 22px × 1.22 ≈ 27px — bump hit area to 44 via padding-block
+     (negative margin keeps card layout identical). */
+  padding-block: 9px;
+  margin: -5px 0 -9px;
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.22;
@@ -77,6 +80,10 @@
 
 .rowLink {
   align-self: flex-start;
+  display: inline-block;
+  /* §3: 15px "Know more →" needs ≥44px tap area. */
+  padding-block: 12px;
+  margin-block: -10px -12px;
   font-size: 15px;
   font-weight: 600;
   color: var(--plum);

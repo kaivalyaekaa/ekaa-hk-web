@@ -95,7 +95,9 @@
 }
 .labelLink {
   display: inline-block;
-  margin-top: 8px;
+  /* §3: 14px × 1.4 ≈ 20px visible → +24 padding = 44px hit. */
+  padding-block: 12px;
+  margin: -4px 0 -12px;
   font-size: 14px;
   font-weight: 600;
   color: var(--plum);

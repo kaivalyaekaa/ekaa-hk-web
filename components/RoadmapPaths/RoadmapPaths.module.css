@@ -328,7 +328,11 @@
 
 .labelLink {
   display: inline-block;
-  margin-top: 10px;
+  /* §3: 15px font × 1.45 ≈ 22px visible; padding-block grows the
+     hit area to 22 + 24 = 46 (≥ WCAG 2.5.5 44px) and the negative
+     margins put the visible position back where it was. */
+  padding-block: 12px;
+  margin: -2px 0 -12px;
   font-size: 15px;
   font-weight: 600;
   color: var(--plum);
@@ -584,7 +588,8 @@
   color: var(--secondary);
   text-align: center;
 }
-.inlineLink { color: var(--plum); font-weight: 600; text-decoration: none; }
+/* §3: inline "TASSO Post Graduate Diploma" ≥44px tap. */
+.inlineLink { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--plum); font-weight: 600; text-decoration: none; }
 .inlineLink:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (min-width: 1100px) {

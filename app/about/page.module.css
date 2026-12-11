@@ -194,6 +194,10 @@
 }
 .affVisit {
   align-self: flex-start;
+  display: inline-block;
+  /* §3: "Visit website ↗" ≥44px tap. */
+  padding-block: 12px;
+  margin-block: -12px;
   font-size: 14.5px;
   font-weight: 600;
   color: var(--plum);

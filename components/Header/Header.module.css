@@ -37,7 +37,8 @@
 .actionDesk { display: none; }
 
 .scheduleMobile {
-  height: 36px;
+  /* §3: header "Schedule" pill ≥44px tap. */
+  height: 44px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--plum);

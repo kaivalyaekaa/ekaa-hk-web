@@ -27,6 +27,10 @@
 }
 
 .fullSchedule {
+  display: inline-block;
+  /* §3: "Full schedule →" ≥44px tap. */
+  padding-block: 12px;
+  margin-block: -12px;
   color: var(--plum);
   font-weight: 600;
   text-decoration: none;
@@ -67,7 +71,8 @@
 .enquire {
   display: inline-flex;
   align-items: center;
-  height: 38px;
+  /* §3: "Enquire" pill ≥44px tap. */
+  height: 44px;
   padding: 0 18px;
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--plum);
@@ -171,6 +176,9 @@
 }
 .phoneMoreNote { color: var(--secondary); }
 .phoneMoreBtn {
+  /* §3: "Show all dates ▾" ≥44px tap. */
+  min-height: 44px;
+  padding: 0 4px;
   color: var(--plum);
   font-weight: 600;
   background: none;

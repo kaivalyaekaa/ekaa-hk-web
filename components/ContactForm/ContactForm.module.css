@@ -78,10 +78,14 @@
   border-top: 1px solid var(--hairline-ink);
 }
 .consentBox {
+  /* §3: visual 18px box with 44px hit area via padding + negative
+     margin (the drawn check-box doesn't grow; the tap target does). */
   margin-top: 3px;
   accent-color: var(--plum);
   width: 18px;
   height: 18px;
+  padding: 13px;
+  margin: -10px -13px -13px 0;
 }
 .consentText {
   font-size: 14px;
@@ -97,9 +101,10 @@
 }
 
 .fineprint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--secondary); }
-.privacy { color: var(--plum); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+/* §3: fineprint "Privacy" + "WhatsApp" ≥44px tap. */
+.privacy { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--plum); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .privacy:hover { color: var(--plum-deep); }
-.waLink { color: var(--whatsapp-link); font-weight: 600; text-decoration: none; }
+.waLink { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--whatsapp-link); font-weight: 600; text-decoration: none; }
 .waLink:hover { color: #0C6933; }
 
 .success { margin: 0; font-size: 15px; line-height: 1.55; color: var(--secondary-strong); }

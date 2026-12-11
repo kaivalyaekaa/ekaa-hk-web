@@ -41,6 +41,8 @@
 .toggle {
   display: inline-flex;
   align-items: center;
+  /* §3: "View details" toggle ≥44px tap. */
+  min-height: 44px;
   gap: 6px;
   font-size: 14px;
   font-weight: 600;
