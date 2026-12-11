@@ -14,26 +14,38 @@
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: 1fr;
+  /* §6: phone was 1-col and ran the grid to 4262px for 10 cards. 2-col
+     + no description + no "Know more" line drops it to under 2200. */
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
 }
 
-/* Phone: horizontal hairline between every pair of cards. */
+/* Phone: horizontal hairline between every pair of rows. 2-col, so
+   card :nth-child(1-2) have no border-top; even cards get a vertical
+   hairline on the left. */
 .card {
-  padding: 32px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--hairline-ink);
 }
-.card:first-child { border-top: 0; }
-.card:last-child { border-bottom: 1px solid var(--hairline-ink); }
+.card:first-child,
+.card:nth-child(2) { border-top: 0; }
+.card:nth-child(even) { border-left: 1px solid var(--hairline-ink); }
 
 .cardLink {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
+  gap: 8px;
   text-decoration: none;
   color: var(--ink);
 }
+
+/* §6: on phone the card is the disc + title + one line of meta —
+   description and "Know more" live on the detail page so the grid
+   fits under 2200px for all 10 cards at 390. */
+.intro { display: none; }
+.know  { display: none; }
 .cardLink:hover .name { color: var(--plum); }
 .cardLink:hover .know { color: var(--plum-deep); }
 
@@ -138,12 +150,11 @@
     padding: 32px 28px;
     border-top: 1px solid var(--hairline-ink);
   }
-  .card:first-child,
-  .card:nth-child(2) { border-top: 0; }
-  .card:nth-child(even) { border-left: 1px solid var(--hairline-ink); }
-  /* Last-child border-bottom is a phone-only touch; drop it on tablet so
-     an odd final row doesn't carry a lonely bottom line. */
-  .card:last-child { border-bottom: 0; }
+  .cardLink { gap: 14px; }
+  /* Restore description + "Know more" from tablet up — the row has
+     enough width for the full card there. */
+  .intro { display: block; }
+  .know  { display: inline-block; }
 }
 
 /* -------- Laptop: 2 columns (ten workshops → five even rows), with
