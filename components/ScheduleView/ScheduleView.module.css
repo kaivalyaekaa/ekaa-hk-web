@@ -486,7 +486,12 @@
     display: block;
     max-width: 1400px;
     margin: 22px auto 0;
-    padding: 0 40px;
+    /* §5: the WhatsApp float (60px disc @ right:32) was sitting over
+       the Action column. Shift the table in by float-width 60 + its
+       32px viewport margin + a 16px gap = 108px of right padding.
+       Container is centred up to 1400px, so above that the natural
+       centred margin absorbs most of the clearance anyway. */
+    padding: 0 108px 0 40px;
   }
 
   .deskTable {
