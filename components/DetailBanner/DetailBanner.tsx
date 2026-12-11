@@ -15,6 +15,9 @@ type Props = {
    */
   breadcrumb?: Crumb[];
   title: string;
+  /** Optional italic line between h1 and lead — Born Again uses this
+      to carry the full course name while the h1 stays short. */
+  subtitle?: string;
   description: string;
   factChips: string[];
 };
@@ -28,7 +31,7 @@ function WhatsAppIcon() {
   );
 }
 
-export function DetailBanner({ breadcrumb, title, description, factChips }: Props) {
+export function DetailBanner({ breadcrumb, title, subtitle, description, factChips }: Props) {
   const crumbs = breadcrumb ?? [];
   const back = crumbs.length >= 2 ? crumbs[crumbs.length - 2] : crumbs[0];
   return (
@@ -69,6 +72,7 @@ export function DetailBanner({ breadcrumb, title, description, factChips }: Prop
         )}
 
         <h1 id="detail-h1" className={styles.title}>{title}</h1>
+        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
         <p className={styles.lead}>{description}</p>
 
         {factChips.length > 0 && (

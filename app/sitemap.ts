@@ -8,8 +8,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const now = new Date();
 
+  // §9: "programmes" and "roadmap" both point at /programmes
+  // (Part 5 §8 — the menu item relabelled; the URL is one page). Dedupe
+  // by href so the sitemap doesn't list the same URL twice.
+  const seenHrefs = new Set<string>();
   const topLevel: MetadataRoute.Sitemap = Object.values(siteSettings.pages)
     .filter((p) => p.published && p.group !== "hidden")
+    .filter((p) => {
+      if (seenHrefs.has(p.href)) return false;
+      seenHrefs.add(p.href);
+      return true;
+    })
     .map((p) => ({
       url: `${base}${p.href}`,
       lastModified: now,

@@ -15,6 +15,10 @@ type Props = {
   sessions: Session[];
   /** Nav label of the family ("Hypnotherapy", "DECODE", "TASSO", "Born Again"). */
   programmeNavLabel: string;
+  /** Override the h1 (default: programme.fullName). Born Again uses
+      "Born Again" for a cleaner h1 and passes fullName as subtitle. */
+  titleOverride?: string;
+  subtitle?: string;
 };
 
 // Shared body for every programme detail page (Hypnotherapy L1-5, DECODE
@@ -29,12 +33,15 @@ export function ProgrammeDetailBody({
   sourcePage,
   sessions,
   programmeNavLabel,
+  titleOverride,
+  subtitle,
 }: Props) {
   return (
     <>
       <DetailBanner
         breadcrumb={breadcrumb}
-        title={programme.fullName}
+        title={titleOverride ?? programme.fullName}
+        subtitle={subtitle}
         description={programme.description}
         factChips={programme.factChips}
       />

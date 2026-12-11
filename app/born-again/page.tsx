@@ -70,6 +70,11 @@ export default function BornAgainPage() {
              BreadcrumbList JSON-LD below stays — Google still needs
              the structured trail even when the visible crumb is gone. */
           breadcrumb={[]}
+          /* §9: h1 is just "Born Again"; the full course name lives
+             as an italic subtitle underneath so the longer phrase
+             still appears in the hero without dominating it. */
+          titleOverride="Born Again"
+          subtitle={p.fullName}
         />
       </main>
       <Footer />

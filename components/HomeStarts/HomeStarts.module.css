@@ -86,7 +86,8 @@
 }
 
 .label {
-  font-size: 10.5px;
+  /* §9: raised from 10.5 → 12 so the eyebrow stays legible at phone. */
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -140,7 +141,7 @@
 
   .ring { width: 160px; height: 160px; }
   .text { flex: initial; align-items: center; gap: 4px; }
-  .label { margin-top: 6px; font-size: 11.5px; }
+  .label { margin-top: 6px; font-size: 12px; }
   .line { font-size: 17px; max-width: 28ch; }
   .arrow { display: block; font-size: 12.5px; }
 }

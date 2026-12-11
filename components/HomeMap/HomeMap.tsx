@@ -250,7 +250,7 @@ export function HomeMap({ stats }: Props) {
             <text
               x={inX - 18}
               y={inY + 18}
-              fontSize="10"
+              fontSize="12"
               fontFamily="Lora, Georgia, serif"
               textAnchor="end"
               paintOrder="stroke"
@@ -271,7 +271,7 @@ export function HomeMap({ stats }: Props) {
             <text
               x={hkX + 9}
               y={hkY + 4}
-              fontSize="10"
+              fontSize="12"
               fontFamily="Lora, Georgia, serif"
               paintOrder="stroke"
               stroke="var(--paper)"
