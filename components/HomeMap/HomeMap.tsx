@@ -153,6 +153,11 @@ export function HomeMap({ stats }: Props) {
   for (const [key, target] of Object.entries(stats)) {
     if (typeof target === "number") statsValues[key] = countFor(key, target);
   }
+  // Empty-stats guard. Previously lived in HomeMap before the StatsStrip
+  // extraction; restored so an unconfigured stats block hides the whole
+  // "EKAA around the world" section rather than rendering a lone map
+  // without its numbers.
+  if (Object.keys(statsValues).length === 0) return null;
 
   return (
     <section
@@ -287,7 +292,7 @@ export function HomeMap({ stats }: Props) {
         </ul>
       </div>
 
-      <StatsStrip stats={stats} values={statsValues} animate />
+      <StatsStrip stats={stats} values={statsValues} />
     </section>
   );
 }

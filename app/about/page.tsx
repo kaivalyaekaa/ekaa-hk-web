@@ -86,7 +86,7 @@ export default function AboutPage() {
               <p className="eyebrow-p3">Reach</p>
               <h2 id="pres-h" className={styles.sectionTitle}>Our <span className={styles.titleItalic}>presence</span></h2>
             </div>
-            <StatsStrip stats={siteSettings.stats} animate={false} />
+            <StatsStrip stats={siteSettings.stats} />
             <p className={styles.presenceLine}>{about.presence}</p>
           </section>
         )}

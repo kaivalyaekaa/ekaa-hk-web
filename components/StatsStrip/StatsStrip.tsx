@@ -3,13 +3,6 @@ import styles from "./StatsStrip.module.css";
 
 type Props = {
   stats: Stats;
-  /** When true (default false), the strip would animate on scroll-in on
-      its own. Not used today — the one animating caller (Home) owns the
-      count-up timing because it's slaved to the map reveal, and passes
-      pre-computed `values`. The flag is kept in the API because the
-      About brief specified it and because a future standalone caller
-      may want a simple self-animating strip. */
-  animate?: boolean;
   /** Per-key count overrides. Supplied by HomeMap each frame so the
       strip's digits tick in sync with the map reveal. When omitted the
       strip shows the final values straight from `stats`. */
