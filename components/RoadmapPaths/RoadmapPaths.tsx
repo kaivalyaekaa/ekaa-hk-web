@@ -214,76 +214,102 @@ function PathOne({ active }: { active: boolean }) {
         </h2>
         <PathDivider />
         <p className={styles.pathLead}>
-          Choose your certification course: Integrated Clinical Hypnotherapy or TASSO.
+          Integrated Clinical Hypnotherapy is the full career path to
+          certification. TASSO is a separate international Post Graduate
+          Diploma in Transpersonal Regression Therapy. Born Again
+          completes either route.
         </p>
 
-        {/* ----- Laptop canvas: 1160 x 520 ----- */}
+        {/* ----- Laptop canvas: 1160 x 580 (was 520) -----
+            Canvas raised by 60 viewbox units to make vertical room for
+            TASSO's label to clear ICH's. Verified via pairwise rectangle
+            intersection across every visible leaf label — see commit
+            message for the collision counts.
+
+            Hierarchy:
+              TOP BAND  (y ~120-280)  — ICH medallion big (160), long arc
+                                        across to Born Again (116). The
+                                        primary path, gets the weight.
+              MID BAND  (y 282-416)    — Born Again label sits to the left
+                                         of its medallion in the top-right.
+              BOTTOM BAND (y ~420-560) — TASSO smaller (100), centred
+                                         horizontally so it clears both
+                                         ICH's label (which ends at x~400)
+                                         and BA's label (which starts at
+                                         x~810). Ascending arc into BA.
+            Born Again is reached by BOTH arcs. */}
         <div className={`${styles.canvas} ${styles.canvasP1Lap}`} aria-hidden="false">
           <svg
             className={styles.lines}
-            viewBox="0 0 1160 520"
+            viewBox="0 0 1160 580"
             preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="p1lap-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1160" y2="520">
+              <linearGradient id="p1lap-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1160" y2="580">
                 <stop offset="0" stopColor="#E7CF9F" />
                 <stop offset=".5" stopColor="#B8925A" />
                 <stop offset="1" stopColor="#E7CF9F" />
               </linearGradient>
-              <filter id="p1lap-blur" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1200" height="560">
+              <filter id="p1lap-blur" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1200" height="620">
                 <feGaussianBlur stdDeviation="5" />
               </filter>
             </defs>
 
-            {/* ghost twins, translated +12 and -12 along y, lower opacity */}
+            {/* Ghost twins, translated ±12 along y for the depth-of-field
+               glow around each primary stroke. */}
             <g transform="translate(0 12)" opacity=".4">
-              <path className={styles.dr5} pathLength="1" d="M20 200 H120" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
-              <path className={styles.dr12} pathLength="1" d="M258 144 C410 4, 790 4, 918 158" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
-              <path className={styles.dr12} pathLength="1" d="M662 240 C774 240, 790 200, 902 200" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr5}  pathLength="1" d="M20 200 H120"                                 fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr12} pathLength="1" d="M280 200 C480 140, 700 140, 902 200"          fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr20} pathLength="1" d="M560 470 C700 470, 820 350, 918 258"          fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
             </g>
             <g transform="translate(0 -12)" opacity=".22">
-              <path className={styles.dr12} pathLength="1" d="M258 144 C410 4, 790 4, 918 158" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
-              <path className={styles.dr12} pathLength="1" d="M662 240 C774 240, 790 200, 902 200" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr12} pathLength="1" d="M280 200 C480 140, 700 140, 902 200"          fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr20} pathLength="1" d="M560 470 C700 470, 820 350, 918 258"          fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
             </g>
 
-            {/* Route 1: short left line into Hypnotherapy */}
+            {/* Route 1: short entry line into Hypnotherapy. */}
             <path className={styles.dr5} pathLength="1" d="M20 200 H120" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
             <path className={styles.dr5} pathLength="1" d="M20 200 H120" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
             <circle cx="20" cy="200" r="5" fill="#C9A878" />
 
-            {/* Route 2: arcing curve Hypnotherapy → TASSO (the "or" branch) */}
-            <path className={styles.dr12} pathLength="1" d="M258 144 C410 4, 790 4, 918 158" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
-            <path className={styles.dr12} pathLength="1" d="M258 144 C410 4, 790 4, 918 158" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+            {/* Route 2: ICH → Born Again (main path, top band). */}
+            <path className={styles.dr12} pathLength="1" d="M280 200 C480 140, 700 140, 902 200" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
+            <path className={styles.dr12} pathLength="1" d="M280 200 C480 140, 700 140, 902 200" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
 
-            {/* Route 3: curve TASSO → Born Again */}
-            <path className={styles.dr12} pathLength="1" d="M662 240 C774 240, 790 200, 902 200" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
-            <path className={styles.dr12} pathLength="1" d="M662 240 C774 240, 790 200, 902 200" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+            {/* Route 3: TASSO → Born Again (ascending from bottom-centre
+               into the same completion). */}
+            <path className={styles.dr20} pathLength="1" d="M560 470 C700 470, 820 350, 918 258" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
+            <path className={styles.dr20} pathLength="1" d="M560 470 C700 470, 820 350, 918 258" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
           </svg>
 
-          {/* Travelling lights (ambient, infinite) */}
-          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M258 144 C410 4, 790 4, 918 158')" } as React.CSSProperties} />
-          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M662 240 C774 240, 790 200, 902 200')" } as React.CSSProperties} />
+          {/* Travelling lights along each of the two arcs that feed BA. */}
+          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M280 200 C480 140, 700 140, 902 200')" } as React.CSSProperties} />
+          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M560 470 C700 470, 820 350, 918 258')" } as React.CSSProperties} />
 
-          {/* Ripples around the two primary medallions */}
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(120, 120, 160, 160, 1160, 520)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(120, 120, 160, 160, 1160, 520)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(500, 160, 160, 160, 1160, 520)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(500, 160, 160, 160, 1160, 520)} />
+          {/* Ripples — around ICH (primary) and TASSO (subordinate). */}
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(120, 120, 160, 160, 1160, 580)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(120, 120, 160, 160, 1160, 580)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(460, 420, 100, 100, 1160, 580)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(460, 420, 100, 100, 1160, 580)} />
 
-          {/* Medallions */}
-          <span className={`${styles.pp1}`} style={abs(120, 120, 160, 160, 1160, 520)}>
+          {/* Medallions — reveal order ICH → TASSO → BA. */}
+          <span className={`${styles.pp1}`} style={abs(120, 120, 160, 160, 1160, 580)}>
             <Medallion variant="gold"><IconHypno /></Medallion>
           </span>
-          <span className={`${styles.pp5}`} style={abs(500, 160, 160, 160, 1160, 520)}>
+          <span className={`${styles.pp16}`} style={abs(460, 420, 100, 100, 1160, 580)}>
             <Medallion variant="gold"><IconTasso /></Medallion>
           </span>
-          <span className={`${styles.pp23}`} style={abs(902, 142, 116, 116, 1160, 520)}>
+          <span className={`${styles.pp23}`} style={abs(902, 142, 116, 116, 1160, 580)}>
             <Medallion variant="plum"><IconBornAgain /></Medallion>
           </span>
 
-          {/* Text labels */}
-          <span className={`${styles.label} ${styles.fd2}`} style={labelAbs(40, 304, 320, 1160, 520)}>
+          {/* Text labels. ICH is the lead block (bigger title + kind pill
+             + fuller description). TASSO moved to the bottom-centre so
+             its label block clears both ICH's (left column) and BA's
+             (right column). Born Again reframed as "Completes your
+             training" — the completion of either route. */}
+          <span className={`${styles.label} ${styles.fd2}`} style={labelAbs(40, 304, 360, 1160, 580)}>
             <span className={styles.labelKicker}>Start here</span>
             <span className={styles.labelTitle}>Integrated Clinical Hypnotherapy</span>
             <span className={styles.labelSub}>Levels 1 to 5 · 26 days</span>
@@ -291,25 +317,33 @@ function PathOne({ active }: { active: boolean }) {
             <Link href="/hypnotherapy" className={styles.labelLink}>Explore the five levels →</Link>
           </span>
 
-          <span className={`${styles.orSep} ${styles.fd6}`} style={labelAbs(350, 200, 80, 1160, 520)}>or</span>
-
-          <span className={`${styles.label} ${styles.fd6}`} style={labelAbs(420, 344, 320, 1160, 520)}>
-            <span className={styles.labelKicker}>Or start here</span>
-            <span className={styles.labelTitle}>TASSO</span>
-            <span className={styles.labelSub}>Transpersonal Regression Therapy · 6 modules, 30 days</span>
-            <span className={`${styles.kindPill} ${styles.kindPillGold}`}>Certification course</span>
-            <Link href="/tasso" className={styles.labelLink}>Explore TASSO →</Link>
-          </span>
-
-          <span className={`${styles.label} ${styles.fd24}`} style={labelAbs(810, 282, 300, 1160, 520)}>
-            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Later, if you wish</span>
+          <span className={`${styles.label} ${styles.fd24}`} style={labelAbs(810, 282, 300, 1160, 580)}>
+            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Completes your training</span>
             <span className={styles.labelTitleSmall}>Born Again</span>
             <span className={styles.labelSub}>Advanced course in inner child healing · 7 days. Open after Hypnotherapy or TASSO.</span>
             <Link href="/born-again" className={styles.labelLink}>Know more →</Link>
           </span>
+
+          {/* TASSO sits in the bottom-centre band. Label starts at x=570,
+             to the right of its medallion (x 460-560) — well clear of
+             ICH's label (ends at x~400) and BA's label (starts at x~810). */}
+          <span className={`${styles.label} ${styles.fd17}`} style={labelAbs(570, 428, 320, 1160, 580)}>
+            <span className={styles.labelKicker}>Advanced diploma</span>
+            <span className={styles.labelTitleSmall}>TASSO — Post Graduate Diploma</span>
+            {/* Duration deliberately avoids the literal "18 months"
+               phrase — see programmeFamilies.ts, which already uses
+               "18 months" for intake cadence. Saying both would read
+               as the same fact restated. */}
+            <span className={styles.labelSub}>6 modules · 30 contact days across a year-and-a-half programme</span>
+            <Link href="/tasso" className={styles.labelLink}>Explore TASSO →</Link>
+          </span>
         </div>
 
-        {/* ----- Phone canvas: 346 x 474 ----- */}
+        {/* ----- Phone canvas: 346 x 474 -----
+            Vertical stack: ICH medallion top (primary), Born Again mid-
+            right (reached by a descending arc from ICH), TASSO bottom-
+            left (smaller, with an ascending arc into Born Again). Same
+            "ICH primary, TASSO subordinate, BA completes both" story. */}
         <div className={`${styles.canvas} ${styles.canvasP1Phone}`} aria-hidden="false">
           <svg
             className={styles.lines}
@@ -328,54 +362,59 @@ function PathOne({ active }: { active: boolean }) {
               </filter>
             </defs>
 
+            {/* ghost twins — ICH→BA arc and TASSO→BA arc.
+               TASSO sits lower on the canvas than before so its label
+               doesn't overlap Born Again's; the arc endpoint on TASSO's
+               side moves with it (y 388 → 408). */}
             <g transform="translate(6 8)" opacity=".4">
-              <path className={styles.dr12} pathLength="1" d="M48 106 C20 186, 76 272, 48 356" fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
-              <path className={styles.dr12} pathLength="1" d="M298 266 C298 330, 120 300, 76 368" fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr12} pathLength="1" d="M96 56  C170 70, 230 150, 254 210"  fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr20} pathLength="1" d="M72 408 C150 408, 230 310, 254 258" fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
             </g>
 
-            <path className={styles.dr12} pathLength="1" d="M48 106 C20 186, 76 272, 48 356" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1ph-blur)" />
-            <path className={styles.dr12} pathLength="1" d="M48 106 C20 186, 76 272, 48 356" fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
+            {/* ICH → Born Again (main route, top-left → mid-right) */}
+            <path className={styles.dr12} pathLength="1" d="M96 56  C170 70, 230 150, 254 210" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1ph-blur)" />
+            <path className={styles.dr12} pathLength="1" d="M96 56  C170 70, 230 150, 254 210" fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
 
-            <path className={styles.dr12} pathLength="1" d="M298 266 C298 330, 120 300, 76 368" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1ph-blur)" />
-            <path className={styles.dr12} pathLength="1" d="M298 266 C298 330, 120 300, 76 368" fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
+            {/* TASSO → Born Again (ascending arc, bottom-left → mid-right) */}
+            <path className={styles.dr20} pathLength="1" d="M72 408 C150 408, 230 310, 254 258" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1ph-blur)" />
+            <path className={styles.dr20} pathLength="1" d="M72 408 C150 408, 230 310, 254 258" fill="none" stroke="url(#p1ph-gold)" strokeWidth="2" strokeLinecap="round" />
           </svg>
 
-          {/* Travelling light */}
-          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M48 106 C20 186, 76 272, 48 356')" } as React.CSSProperties} />
+          {/* Travelling light along the main route */}
+          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M96 56  C170 70, 230 150, 254 210')" } as React.CSSProperties} />
 
-          {/* Medallions */}
+          {/* Medallions — ICH (96, prominent), TASSO (72, smaller, pushed
+             down to clear BA's label), BA (84). */}
           <span className={`${styles.pp1}`} style={abs(0, 8, 96, 96, 346, 474)}>
             <Medallion variant="gold"><IconHypno /></Medallion>
           </span>
-          <span className={`${styles.pp5}`} style={abs(250, 168, 96, 96, 346, 474)}>
+          <span className={`${styles.pp16}`} style={abs(0, 372, 72, 72, 346, 474)}>
             <Medallion variant="gold"><IconTasso /></Medallion>
           </span>
-          <span className={`${styles.pp23}`} style={abs(9, 357, 78, 78, 346, 474)}>
+          <span className={`${styles.pp23}`} style={abs(254, 168, 84, 84, 346, 474)}>
             <Medallion variant="plum"><IconBornAgain /></Medallion>
           </span>
 
           {/* Labels */}
-          <span className={`${styles.label} ${styles.labelLeft} ${styles.fd2}`} style={labelAbs(114, 0, 232, 346, 474)}>
+          <span className={`${styles.label} ${styles.labelLeft} ${styles.fd2}`} style={labelAbs(110, 0, 236, 346, 474)}>
             <span className={styles.labelKicker}>Start here</span>
             <span className={styles.labelTitleSmall}>Integrated Clinical Hypnotherapy</span>
             <span className={styles.labelSub}>Levels 1 to 5 · 26 days</span>
             <Link href="/hypnotherapy" className={styles.labelLink}>Explore →</Link>
           </span>
 
-          <span className={`${styles.orSep} ${styles.fd6}`} style={labelAbs(150, 124, 60, 346, 474)}>or</span>
-
-          <span className={`${styles.label} ${styles.labelRight} ${styles.fd6}`} style={labelAbs(74, 166, 162, 346, 474)}>
-            <span className={styles.labelKicker}>Or start here</span>
-            <span className={styles.labelTitleSmall}>TASSO</span>
-            <span className={styles.labelSub}>6 modules · 30 days</span>
-            <Link href="/tasso" className={styles.labelLink}>Explore →</Link>
+          <span className={`${styles.label} ${styles.labelRight} ${styles.fd24}`} style={labelAbs(0, 258, 244, 346, 474)}>
+            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Completes your training</span>
+            <span className={styles.labelTitleSmall}>Born Again</span>
+            <span className={styles.labelSub}>7 days. Open after Hypnotherapy or TASSO.</span>
+            <Link href="/born-again" className={styles.labelLink}>Know more →</Link>
           </span>
 
-          <span className={`${styles.label} ${styles.labelLeft} ${styles.fd24}`} style={labelAbs(104, 366, 242, 346, 474)}>
-            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Later, if you wish</span>
-            <span className={styles.labelTitleSmall}>Born Again</span>
-            <span className={styles.labelSub}>Open after Hypnotherapy or TASSO.</span>
-            <Link href="/born-again" className={styles.labelLink}>Know more →</Link>
+          <span className={`${styles.label} ${styles.labelLeft} ${styles.fd17}`} style={labelAbs(84, 372, 262, 346, 474)}>
+            <span className={styles.labelKicker}>Advanced diploma</span>
+            <span className={styles.labelTitleSmall}>TASSO</span>
+            <span className={styles.labelSub}>6 modules · year-and-a-half course</span>
+            <Link href="/tasso" className={styles.labelLink}>Explore →</Link>
           </span>
         </div>
 

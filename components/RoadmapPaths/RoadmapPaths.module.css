@@ -258,7 +258,7 @@
    margin-top 56 → 30. Aspect-ratio keeps the viewBox denominators intact
    (viewBox stays 0 0 1160 520 etc) so the whole composition scales
    together without touching any abs() call in the TSX. */
-.canvasP1Lap   { display: none; aspect-ratio: 1160 / 520; max-width: 900px; margin-top: 30px; }
+.canvasP1Lap   { display: none; aspect-ratio: 1160 / 580; max-width: 900px; margin-top: 30px; }
 .canvasP2Lap   { display: none; aspect-ratio: 1160 / 430; max-width: 900px; margin-top: 30px; }
 
 @media (min-width: 1100px) {
