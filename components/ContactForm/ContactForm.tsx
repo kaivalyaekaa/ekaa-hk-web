@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { programmes } from "@/content/programmes";
 import { workshops } from "@/content/workshops";
 import { programmeId } from "@/lib/programmes";
-import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
+import { whatsappAttrs, whatsappDisplay, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./ContactForm.module.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -48,6 +48,11 @@ export function ContactForm({
 }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
+  // Set from the 500 response when the server's WhatsApp fallback is
+  // available. Prefer this over a client-side whatsappEnabled() check so
+  // the link in the error message matches the number the server actually
+  // tried (or will try) to send to.
+  const [waFallback, setWaFallback] = useState<{ href: string; display: string } | null>(null);
   const [sessionId, setSessionId] = useState("");
   const [sessionDate, setSessionDate] = useState("");
   const [selectedProgramme, setSelectedProgramme] = useState(programmeSlug ?? "");
@@ -109,11 +114,29 @@ export function ContactForm({
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setStatus("success");
+      if (res.ok) {
+        setStatus("success");
+        return;
+      }
+      // Pull the WhatsApp fallback out of the response if the server
+      // supplied one. On network errors (no response at all) we fall
+      // through to the catch and render whatever lib/whatsapp knows.
+      let fallback: { href: string; display: string } | null = null;
+      try {
+        const body = await res.json();
+        if (body && typeof body === "object" && body.whatsapp && typeof body.whatsapp.href === "string" && typeof body.whatsapp.display === "string") {
+          fallback = { href: body.whatsapp.href, display: body.whatsapp.display };
+        }
+      } catch {
+        // response wasn't JSON — leave fallback null, client-side detect below
+      }
+      setStatus("error");
+      setMessage(null);
+      setWaFallback(fallback);
     } catch {
       setStatus("error");
-      setMessage("Something went wrong. Please try again or contact us another way.");
+      setMessage(null);
+      setWaFallback(null);
     }
   };
 
@@ -234,8 +257,28 @@ export function ContactForm({
         )}
       </div>
 
-      {status === "error" && message && (
-        <p className={styles.error} role="alert">{message}</p>
+      {status === "error" && (
+        <p className={styles.error} role="alert">
+          {message ? (
+            message
+          ) : (() => {
+            // Prefer the server's fallback shape; otherwise fall back to
+            // the client-side lib (covers network errors with no response).
+            const fb = waFallback ?? (whatsappEnabled() ? { href: whatsappHref(), display: whatsappDisplay() } : null);
+            return fb ? (
+              <>
+                Couldn&rsquo;t send your enquiry. Please try again, or reach
+                us on{" "}
+                <a href={fb.href} {...whatsappAttrs()} className={styles.waLink}>
+                  WhatsApp — {fb.display}
+                </a>
+                .
+              </>
+            ) : (
+              "Couldn't send your enquiry. Please try again or contact us another way."
+            );
+          })()}
+        </p>
       )}
     </form>
   );

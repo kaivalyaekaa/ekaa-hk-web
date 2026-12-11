@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { whatsappAttrs, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
+import { whatsappAttrs, whatsappDisplay, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
 import styles from "./InterestForm.module.css";
 
 export type InterestDropdown = {
@@ -54,6 +54,7 @@ export function InterestForm({
 }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const [waFallback, setWaFallback] = useState<{ href: string; display: string } | null>(null);
   const [sessionId, setSessionId] = useState("");
   const [sessionDate, setSessionDate] = useState("");
   const [dropdownValue, setDropdownValue] = useState("");
@@ -109,11 +110,26 @@ export function InterestForm({
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setStatus("success");
+      if (res.ok) {
+        setStatus("success");
+        return;
+      }
+      let fallback: { href: string; display: string } | null = null;
+      try {
+        const body = await res.json();
+        if (body && typeof body === "object" && body.whatsapp && typeof body.whatsapp.href === "string" && typeof body.whatsapp.display === "string") {
+          fallback = { href: body.whatsapp.href, display: body.whatsapp.display };
+        }
+      } catch {
+        // response wasn't JSON — leave fallback null, client-side detect below
+      }
+      setStatus("error");
+      setMessage(null);
+      setWaFallback(fallback);
     } catch {
       setStatus("error");
-      setMessage("Something went wrong. Please try again or contact us another way.");
+      setMessage(null);
+      setWaFallback(null);
     }
   };
 
@@ -201,8 +217,26 @@ export function InterestForm({
           >{whatsappLabel()}</a>
         </p>
       </div>
-      {status === "error" && message && (
-        <p className={styles.error} role="alert">{message}</p>
+      {status === "error" && (
+        <p className={styles.error} role="alert">
+          {message ? (
+            message
+          ) : (() => {
+            const fb = waFallback ?? (whatsappEnabled() ? { href: whatsappHref(), display: whatsappDisplay() } : null);
+            return fb ? (
+              <>
+                Couldn&rsquo;t send your enquiry. Please try again, or reach
+                us on{" "}
+                <a href={fb.href} {...whatsappAttrs()} className={styles.waLink}>
+                  WhatsApp — {fb.display}
+                </a>
+                .
+              </>
+            ) : (
+              "Couldn't send your enquiry. Please try again or contact us another way."
+            );
+          })()}
+        </p>
       )}
     </form>
   );

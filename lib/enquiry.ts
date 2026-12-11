@@ -6,10 +6,19 @@ import { findProgrammeById } from "@/lib/programmes";
 import type { Enquiry } from "@/lib/types";
 
 // Enquiries store lives OUTSIDE public/ so the file is never web-served.
-// Path is /data/enquiries.json at the repo root; /data/ is in .gitignore so
-// visitor PII never reaches version control.
+// Path is /data/enquiries.ndjson at the repo root; /data/ is in .gitignore
+// so visitor PII never reaches version control.
+//
+// Append-only NDJSON (one JSON object per line) rather than a JSON array —
+// concurrent requests can both write without the earlier read-modify-write
+// race that silently overwrote submissions.
+//
+// On a serverless host (Vercel / Netlify) the filesystem is typically
+// ephemeral or read-only. In that environment storeEnquiry returns false
+// and the route still succeeds as long as mailEnquiry sent. Email is the
+// delivery; the file is a backup.
 const DATA_DIR = path.join(process.cwd(), "data");
-const STORE_PATH = path.join(DATA_DIR, "enquiries.json");
+const STORE_PATH = path.join(DATA_DIR, "enquiries.ndjson");
 
 export type EnquiryInput = {
   name: string;
@@ -63,8 +72,8 @@ export function validateEnquiry(input: EnquiryInput): ValidationResult {
   return { ok: true };
 }
 
-export async function storeEnquiry(input: EnquiryInput): Promise<StoredEnquiry> {
-  const row: StoredEnquiry = {
+export function buildEnquiry(input: EnquiryInput): StoredEnquiry {
+  return {
     name: input.name.trim(),
     phone: input.phone.trim(),
     email: input.email.trim(),
@@ -75,25 +84,29 @@ export async function storeEnquiry(input: EnquiryInput): Promise<StoredEnquiry> 
     sessionId: input.sessionId,
     sessionDateStart: input.sessionDateStart,
   };
-
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  let list: StoredEnquiry[] = [];
-  try {
-    const raw = await fs.readFile(STORE_PATH, "utf-8");
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) list = parsed;
-  } catch {
-    // first write — file doesn't exist yet
-  }
-  list.push(row);
-  await fs.writeFile(STORE_PATH, JSON.stringify(list, null, 2) + "\n", "utf-8");
-  return row;
 }
 
-// Fire-and-forget email delivery. When MAIL_HOST is set we try to send via
-// nodemailer; otherwise we log a "would-mail" line so local runs stay quiet
-// but visible. Mail errors never block storage or the user's success state.
-export async function mailEnquiry(row: StoredEnquiry): Promise<void> {
+/** Append the row as one NDJSON line. Returns true on write, false if the
+    filesystem rejected the write (read-only serverless host, permission
+    error, etc). Never throws out to the route. The row is logged on
+    failure so it is still recoverable from server logs. */
+export async function storeEnquiry(row: StoredEnquiry): Promise<boolean> {
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.appendFile(STORE_PATH, JSON.stringify(row) + "\n", "utf-8");
+    return true;
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error("[enquiry] file store failed:", err);
+    return false;
+  }
+}
+
+/** Send the enquiry email. Returns true only when transporter.sendMail
+    resolved. Returns false (and logs) when MAIL_HOST is unset, when the
+    SMTP send threw, or when the dynamic nodemailer import failed. Never
+    throws out to the route. */
+export async function mailEnquiry(row: StoredEnquiry): Promise<boolean> {
   const subject = row.programme
     ? `New enquiry — ${row.programme}`
     : "New enquiry — EKAA Hong Kong";
@@ -111,11 +124,10 @@ export async function mailEnquiry(row: StoredEnquiry): Promise<void> {
   const host = process.env.MAIL_HOST;
   if (!host) {
     // eslint-disable-next-line no-console
-    console.log(
-      `[enquiry] stored; would-mail "${subject}" to ${siteSettings.email}\n${lines}\n` +
-      `[enquiry] set MAIL_HOST / MAIL_PORT / MAIL_USER / MAIL_PASS / MAIL_FROM to enable real SMTP sending.`
+    console.warn(
+      `[enquiry] MAIL_HOST unset — no email will be sent. Row:\n${lines}`
     );
-    return;
+    return false;
   }
 
   try {
@@ -136,8 +148,24 @@ export async function mailEnquiry(row: StoredEnquiry): Promise<void> {
       subject,
       text: lines,
     });
+    return true;
   } catch (err) {
     // eslint-disable-next-line no-console
-    console.error("[enquiry] SMTP send failed; row already stored:", err);
+    console.error("[enquiry] SMTP send failed:", err);
+    return false;
   }
+}
+
+// Startup sanity check — run on first import. If MAIL_HOST is set but the
+// auth pair is empty, the first submission will fail AUTH silently and
+// nobody will notice until a visitor's enquiry goes unanswered. EKAA has
+// been bitten by this exact failure mode before (SMTP_USER typo'd as
+// tec@ekaa.global instead of tech@, outgoing mail failed for days).
+if (process.env.MAIL_HOST && (!process.env.MAIL_USER || !process.env.MAIL_PASS)) {
+  // eslint-disable-next-line no-console
+  console.warn(
+    "[enquiry] MAIL_HOST is set but MAIL_USER or MAIL_PASS is empty — " +
+    "SMTP authentication will fail. Set both in your environment " +
+    "(see .env.example at the repo root)."
+  );
 }
