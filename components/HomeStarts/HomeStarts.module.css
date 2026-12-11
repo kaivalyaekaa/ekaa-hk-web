@@ -1,15 +1,16 @@
-/* Part 5 §1.3: circles back. Grid of round medallions with artwork,
-   a path label and a one-line sentence underneath. Five intents
-   (DECODE, Hypnotherapy, TASSO, Family Constellation, Workshops),
-   laid out 1-col phone / 2-col tablet / 5-up single row on laptop.
-   One row reads as a single question with five answers; the earlier
-   3+2 split took ~780px of vertical height for one question and the
-   centred second row looked like an afterthought. */
+/* "Where would you like to start?" — three breakpoint shapes.
+
+   Phone (<640): compact rows. A 56px disc on the left, label + one line
+     + "Explore →" on the right, hairline between rows. The five stacked
+     180px circles previously ran to 1768px on a 3903px page (45%) with
+     no artwork to justify the height; this trims the section to ~450px.
+   Tablet (640-1099): two-up vertical cards with the full ring.
+   Laptop (≥1100): single row of five 180px discs. */
 
 .section {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 56px 22px 0;
+  padding: 32px 22px 0;
 }
 
 .heading {
@@ -22,39 +23,46 @@
   text-align: center;
 }
 
+/* -------- Phone (base): compact rows ------------------------------- */
+
 .grid {
   list-style: none;
   padding: 0;
-  margin: 36px 0 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px 20px;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
-.item { display: block; }
+.item {
+  border-top: 1px solid var(--hairline-ink);
+}
+.item:last-child {
+  border-bottom: 1px solid var(--hairline-ink);
+}
 
 .card {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
-  gap: 10px;
-  padding: 8px 4px;
+  gap: 14px;
+  padding: 10px 4px;
   text-decoration: none;
   color: var(--ink);
 }
 .card:hover .ring {
-  box-shadow: inset 0 0 0 2px var(--plum), 0 12px 24px -16px rgba(110, 45, 121, .4);
+  box-shadow: inset 0 0 0 1.5px var(--plum);
 }
 .card:hover .arrow { color: var(--plum-deep); }
 
-/* The ring is the slot. Empty ring = file not shipped yet; the frame is
-   still visible so nothing looks broken. */
+/* Ring slot — empty until a start-*.png lands (no broken-image icon,
+   just an empty circle framed by the gold rule). */
 .ring {
   position: relative;
-  width: 160px;
-  height: 160px;
-  border-radius: 80px;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px var(--gold);
   background: var(--card);
   display: grid;
@@ -69,9 +77,16 @@
   object-fit: contain;
 }
 
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .label {
-  margin-top: 6px;
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -79,28 +94,58 @@
 }
 
 .line {
-  max-width: 28ch;
   font-family: var(--font-display);
-  font-size: 17px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.3;
   color: var(--ink);
 }
 
+/* Arrow hidden on phone — the whole row is a link, the plum label
+   carries the hover affordance, and a third line of text would push
+   each row past the ~100px budget. Reappears at tablet+ where the
+   card returns to a vertical stack. */
 .arrow {
+  display: none;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: .04em;
   color: var(--plum);
   transition: color 160ms ease;
 }
 
+/* -------- Tablet (≥640): two-up vertical cards --------------------- */
+
 @media (min-width: 640px) {
+  .section { padding: 56px 22px 0; }
   .grid {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 36px 24px;
+    margin-top: 36px;
   }
+  .item { border: 0; }
+  .item:last-child { border: 0; }
+
+  .card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 8px 4px;
+  }
+  .card:hover .ring {
+    box-shadow: inset 0 0 0 2px var(--plum), 0 12px 24px -16px rgba(110, 45, 121, .4);
+  }
+
+  .ring { width: 160px; height: 160px; }
+  .text { flex: initial; align-items: center; gap: 4px; }
+  .label { margin-top: 6px; font-size: 11.5px; }
+  .line { font-size: 17px; max-width: 28ch; }
+  .arrow { display: block; font-size: 12.5px; }
 }
+
+/* -------- Laptop (≥1100): single row of five ----------------------- */
 
 @media (min-width: 1100px) {
   .section { padding: 72px 40px 0; }
@@ -108,5 +153,5 @@
     grid-template-columns: repeat(5, 1fr);
     gap: 32px;
   }
-  .ring { width: 180px; height: 180px; border-radius: 90px; }
+  .ring { width: 180px; height: 180px; }
 }

@@ -5,15 +5,14 @@ import styles from "./HomeStarts.module.css";
 
 type Props = { intents: HomeIntent[] };
 
-// P3 §4.1 section 2 "Where would you like to start?" — restored to the
-// circle grid Kaivalya asked for in Part 5 §1.3. Each path gets a round
-// medallion with an optional line-art mark (from DESIGN_ASSETS.md:
-// `start-{slug}.png`, 600x600, transparent).
-//
-// The <Image> only renders when the intent carries a `mark` path —
-// otherwise the ring stays empty rather than firing Next's image
-// optimizer at a missing file and surfacing the browser's broken-image
-// icon. Part 4 §4 rule.
+// "Where would you like to start?" — five paths.
+// Phone: compact rows (small 56px disc on the left, label + one line of
+// text on the right, hairline between rows). Measured at 390: before =
+// 1768px (45% of a 3903px page); target is < 600px and the page around
+// 2700px — so the stacked artwork-less circles stop dominating the
+// mobile viewport until the start-*.png marks ship.
+// Tablet: two-up vertical cards.
+// Laptop: single row of five discs with 180px rings — works at width.
 export function HomeStarts({ intents }: Props) {
   const usable = intents.filter((i) => Boolean(i.line));
   if (usable.length === 0) return null;
@@ -35,9 +34,11 @@ export function HomeStarts({ intents }: Props) {
                   />
                 )}
               </span>
-              <span className={styles.label}>{it.label}</span>
-              <span className={styles.line}>{it.line}</span>
-              <span className={styles.arrow} aria-hidden="true">Explore →</span>
+              <span className={styles.text}>
+                <span className={styles.label}>{it.label}</span>
+                <span className={styles.line}>{it.line}</span>
+                <span className={styles.arrow} aria-hidden="true">Explore →</span>
+              </span>
             </Link>
           </li>
         ))}
