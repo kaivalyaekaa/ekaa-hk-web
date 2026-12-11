@@ -11,13 +11,13 @@ import privacyStyles from "@/app/privacy/page.module.css";
 const doc = legalPages.terms;
 
 export const metadata: Metadata = {
-  title: `${doc.title} | EKAA Hong Kong`,
+  title: doc.title,
   description: doc.lead,
   alternates: { canonical: "/terms" },
   robots: doc.approved ? undefined : { index: false, follow: true },
   openGraph: {
     url: "/terms",
-    title: `${doc.title} | EKAA Hong Kong`,
+    title: doc.title,
     description: doc.lead,
     images: ["/assets/media/og-image.jpg"],
   },

@@ -8,7 +8,7 @@ import { EmptyPageNotice } from "@/components/EmptyPageNotice/EmptyPageNotice";
 import { books } from "@/content/books";
 
 export const metadata: Metadata = {
-  title: "Books — EKAA Hong Kong",
+  title: "Books",
   description: "Books written and recommended by the EKAA team.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/books" },

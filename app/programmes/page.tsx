@@ -6,13 +6,13 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { RoadmapPaths } from "@/components/RoadmapPaths/RoadmapPaths";
 
 export const metadata: Metadata = {
-  title: "Programmes — EKAA Hong Kong",
+  title: "Programmes",
   description:
     "Two paths at EKAA Hong Kong: train as a certified therapist (Hypnotherapy or TASSO, with Born Again later), or begin your own healing (free DECODE session, DECODE levels, workshops).",
   alternates: { canonical: "/programmes" },
   openGraph: {
     url: "/programmes",
-    title: "Programmes — EKAA Hong Kong",
+    title: "Programmes",
     description:
       "Two paths at EKAA Hong Kong: become a therapist or begin your own healing.",
     images: ["/assets/media/og-image.jpg"],

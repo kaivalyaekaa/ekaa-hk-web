@@ -10,13 +10,13 @@ import { whatsappAttrs, whatsappDisplay, whatsappEnabled, whatsappHref, whatsapp
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Contact Us | EKAA Hong Kong",
+  title: "Contact Us",
   description:
     "Get in touch with EKAA Hong Kong — WhatsApp, email, or send us a note. We'd love to hear from you.",
   alternates: { canonical: "/contact" },
   openGraph: {
     url: "/contact",
-    title: "Contact Us | EKAA Hong Kong",
+    title: "Contact Us",
     description: "We'd love to hear from you.",
     images: ["/assets/media/og-image.jpg"],
   },

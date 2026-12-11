@@ -12,12 +12,12 @@ import { programmeFamilies } from "@/content/programmeFamilies";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Schedule | EKAA Hong Kong",
+  title: "Schedule",
   description: "Upcoming EKAA programmes and workshops in Hong Kong.",
   alternates: { canonical: "/schedule" },
   openGraph: {
     url: "/schedule",
-    title: "Schedule | EKAA Hong Kong",
+    title: "Schedule",
     description: "Upcoming EKAA programmes and workshops in Hong Kong.",
     images: ["/assets/media/og-image.jpg"],
   },

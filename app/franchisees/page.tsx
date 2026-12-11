@@ -8,7 +8,7 @@ import { EmptyPageNotice } from "@/components/EmptyPageNotice/EmptyPageNotice";
 import { franchisees } from "@/content/franchisees";
 
 export const metadata: Metadata = {
-  title: "Franchisees — EKAA Hong Kong",
+  title: "Franchisees",
   description: "EKAA franchisee partners near Hong Kong.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/franchisees" },

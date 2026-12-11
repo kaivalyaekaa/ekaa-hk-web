@@ -10,6 +10,7 @@ import {
   getProgramme,
   getProgrammesInFamily,
   getSessionsForProgramme,
+  stripSiteSuffix,
 } from "@/lib/content";
 import { programmeId } from "@/lib/programmes";
 
@@ -26,13 +27,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = getProgramme(slug, FAMILY_SLUG);
   if (!p) return {};
   const url = `/decode/${p.slug}`;
+  const t = stripSiteSuffix(p.seoTitle);
   return {
-    title: p.seoTitle,
+    title: t,
     description: p.seoDescription,
     alternates: { canonical: url },
     openGraph: {
       url,
-      title: p.seoTitle,
+      title: t,
       description: p.seoDescription,
       images: ["/assets/media/og-image.jpg"],
     },

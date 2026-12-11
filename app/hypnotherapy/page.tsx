@@ -28,7 +28,7 @@ export const metadata: Metadata = family
       alternates: { canonical: "/hypnotherapy" },
       openGraph: {
         url: "/hypnotherapy",
-        title: `${family.name} in Hong Kong | EKAA Hong Kong`,
+        title: `${family.name} in Hong Kong`,
         description: family.lead,
         images: ["/assets/media/og-image.jpg"],
       },

@@ -13,12 +13,12 @@ import { getUpcomingSessionsByProgrammeSlugs } from "@/lib/sessions";
 import { getTestimonialsForHome } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Workshops & retreats | EKAA Hong Kong",
+  title: "Workshops & retreats",
   description: "Immersive experiences to explore, release and realign.",
   alternates: { canonical: "/workshops" },
   openGraph: {
     url: "/workshops",
-    title: "Workshops & retreats | EKAA Hong Kong",
+    title: "Workshops & retreats",
     description: "Immersive experiences to explore, release and realign.",
     images: ["/assets/media/og-image.jpg"],
   },

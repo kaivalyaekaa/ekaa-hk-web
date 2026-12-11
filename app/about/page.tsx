@@ -11,13 +11,13 @@ import { isPagePublished, siteSettings } from "@/lib/content";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "About EKAA — Vision, directors and global affiliations | EKAA Hong Kong",
+  title: "About EKAA — Vision, directors and global affiliations",
   description:
     "About EKAA Hong Kong: our vision, mission, the directors behind the institute, and the global affiliations that back our training.",
   alternates: { canonical: "/about" },
   openGraph: {
     url: "/about",
-    title: "About EKAA Hong Kong",
+    title: "About EKAA",
     description:
       "Vision, mission, directors and global affiliations behind EKAA's hypnotherapy and conscious-transformation work.",
     images: ["/assets/media/og-image.jpg"],

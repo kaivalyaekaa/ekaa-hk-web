@@ -16,7 +16,8 @@ import { glimpses } from "@/content/glimpses";
 import { getTestimonialsForHome } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "EKAA Hong Kong — Hypnotherapy, DECODE, TASSO and workshops",
+  // Absolute so the layout template doesn't append " | EKAA Hong Kong".
+  title: { absolute: "EKAA Hong Kong — Hypnotherapy, DECODE, TASSO and workshops" },
   description:
     "Integrated Clinical Hypnotherapy, DECODE, TASSO and experiential workshops, now in Hong Kong. Register your interest and our team will follow up.",
   alternates: { canonical: "/" },

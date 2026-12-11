@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { ProgrammeDetailBody } from "@/components/ProgrammeDetailBody/ProgrammeDetailBody";
-import { getProgramme, getSessionsForProgramme } from "@/lib/content";
+import { getProgramme, getSessionsForProgramme, stripSiteSuffix } from "@/lib/content";
 import { programmeId } from "@/lib/programmes";
 
 const SLUG = "born-again";
@@ -15,12 +15,12 @@ const programme = getProgramme(SLUG, FAMILY_SLUG);
 
 export const metadata: Metadata = programme
   ? {
-      title: programme.seoTitle,
+      title: stripSiteSuffix(programme.seoTitle),
       description: programme.seoDescription,
       alternates: { canonical: "/born-again" },
       openGraph: {
         url: "/born-again",
-        title: programme.seoTitle,
+        title: stripSiteSuffix(programme.seoTitle),
         description: programme.seoDescription,
         images: ["/assets/media/og-image.jpg"],
       },

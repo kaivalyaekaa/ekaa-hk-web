@@ -8,7 +8,7 @@ import { EmptyPageNotice } from "@/components/EmptyPageNotice/EmptyPageNotice";
 import { therapists } from "@/content/therapists";
 
 export const metadata: Metadata = {
-  title: "Certified Therapists — EKAA Hong Kong",
+  title: "Certified Therapists",
   description: "EKAA-certified clinical hypnotherapists you can work with in Hong Kong.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/therapists" },

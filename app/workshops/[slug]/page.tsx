@@ -9,7 +9,7 @@ import { AccordionSections } from "@/components/AccordionSections/AccordionSecti
 import { InterestForm } from "@/components/InterestForm/InterestForm";
 import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
 import { workshops } from "@/content/workshops";
-import { getSessionsForProgramme } from "@/lib/content";
+import { getSessionsForProgramme, stripSiteSuffix } from "@/lib/content";
 import styles from "./page.module.css";
 
 type Params = { slug: string };
@@ -23,13 +23,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const w = workshops.find((x) => x.slug === slug && x.published);
   if (!w) return {};
   const url = `/workshops/${w.slug}`;
+  const t = stripSiteSuffix(w.seoTitle);
   return {
-    title: w.seoTitle,
+    title: t,
     description: w.seoDescription,
     alternates: { canonical: url },
     openGraph: {
       url,
-      title: w.seoTitle,
+      title: t,
       description: w.seoDescription,
       images: ["/assets/media/og-image.jpg"],
     },

@@ -8,7 +8,7 @@ import { EmptyPageNotice } from "@/components/EmptyPageNotice/EmptyPageNotice";
 import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
-  title: "Blog — EKAA Hong Kong",
+  title: "Blog",
   description: "Writing from EKAA on hypnotherapy, consciousness and inner work.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/blog" },

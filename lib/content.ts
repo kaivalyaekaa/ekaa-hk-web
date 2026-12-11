@@ -9,6 +9,15 @@ import { siteSettings } from "@/content/siteSettings";
 import type { PageEntry, Programme, ProgrammeFamily, ProgrammeFamilySlug, ProgrammeKind, Session, Testimonial } from "@/lib/types";
 import { programmeId } from "@/lib/programmes";
 
+// Strip a trailing " | EKAA Hong Kong" or " — EKAA Hong Kong" from
+// legacy seoTitle strings. app/layout.tsx owns the title template now,
+// so the suffix must land exactly once; baking it into content made
+// every detail page render "Level 1 ... | EKAA Hong Kong | EKAA Hong
+// Kong" in document.title.
+export function stripSiteSuffix(title: string): string {
+  return title.replace(/\s*[|—–-]\s*EKAA Hong Kong\s*$/, "");
+}
+
 export function getFamily(slug: ProgrammeFamilySlug): ProgrammeFamily | undefined {
   return programmeFamilies.find((f) => f.slug === slug && f.published);
 }

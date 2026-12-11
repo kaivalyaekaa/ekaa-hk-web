@@ -33,7 +33,7 @@ const TOOLBAR_THRESHOLD = 6;
 // engine can still index the page; "unpublished" would only mean the
 // internal nav drops the link.
 export const metadata: Metadata = {
-  title: "Trainers — EKAA Hong Kong",
+  title: "Trainers",
   description: "EKAA-certified trainers teaching in Hong Kong.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/trainers" },

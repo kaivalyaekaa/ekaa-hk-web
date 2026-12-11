@@ -10,13 +10,13 @@ import { roadmap } from "@/content/roadmap";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Roadmap to Professionalism | EKAA Hong Kong",
+  title: "Roadmap to Professionalism",
   description:
     "The path from Level 1 to certified Integrated Clinical Hypnotherapist: training, internship cases, final certification.",
   alternates: { canonical: "/roadmap" },
   openGraph: {
     url: "/roadmap",
-    title: "Roadmap to Professionalism | EKAA Hong Kong",
+    title: "Roadmap to Professionalism",
     description:
       "Training, internship cases and final certification — the EKAA path to becoming a certified hypnotherapist.",
     images: ["/assets/media/og-image.jpg"],
