@@ -252,13 +252,13 @@
 }
 
 /* phone canvases: 346 wide ratios */
-.canvasP1Phone { aspect-ratio: 346 / 474; max-width: 346px; }
+.canvasP1Phone { aspect-ratio: 346 / 540; max-width: 346px; }
 .canvasP2Phone { aspect-ratio: 346 / 424; max-width: 346px; }
 /* laptop canvases: Part 4 §B §1 — shrink max-width 1160 → 900 and cut
    margin-top 56 → 30. Aspect-ratio keeps the viewBox denominators intact
    (viewBox stays 0 0 1160 520 etc) so the whole composition scales
    together without touching any abs() call in the TSX. */
-.canvasP1Lap   { display: none; aspect-ratio: 1160 / 580; max-width: 900px; margin-top: 30px; }
+.canvasP1Lap   { display: none; aspect-ratio: 1160 / 600; max-width: 900px; margin-top: 30px; }
 .canvasP2Lap   { display: none; aspect-ratio: 1160 / 430; max-width: 900px; margin-top: 30px; }
 
 @media (min-width: 1100px) {
@@ -369,7 +369,10 @@
    .canvasP1Phone / .canvasP2Phone overrides below are left alone. */
 .canvasP1Lap .labelKicker,
 .canvasP2Lap .labelKicker { font-size: 14px; }
-.canvasP1Lap .labelTitle,
+/* Path One titles bumped 21→24 per brief ("raise the label type size;
+   it is small against the h2"). Path Two stays at 21 — its tabs are
+   unchanged. */
+.canvasP1Lap .labelTitle { font-size: 24px; }
 .canvasP2Lap .labelTitle { font-size: 21px; }
 .canvasP1Lap .labelTitleSmall,
 .canvasP2Lap .labelTitleSmall { font-size: 18px; }
