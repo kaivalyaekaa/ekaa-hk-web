@@ -81,6 +81,22 @@ body {
   }
 }
 
+/* Bug-hunt B10: in print, drop every fixed overlay (WhatsApp disc,
+   bottom-bar reserve, skip link) so the printed page is clean
+   content. Header stays visible once at the top in natural flow. */
+@media print {
+  body { padding-bottom: 0 !important; }
+  [class*="WhatsAppFloat"],
+  [class*="BottomBar"],
+  .skip-link {
+    display: none !important;
+  }
+  header {
+    position: static !important;
+    box-shadow: none !important;
+  }
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 500;
