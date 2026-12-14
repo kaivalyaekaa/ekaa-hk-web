@@ -118,16 +118,18 @@
   color: var(--ink);
 }
 
-/* §3: contact-page social + "Visit website" text links need ≥44px tap
-   area. Padding-block + negative margin keeps the "·" separator layout
-   unchanged. */
+/* §3/§5: contact-page social + "Visit website" text links need ≥44px
+   tap. inline-flex + min-height keeps each link 44 tall without the
+   neg-margin pattern that was making adjacent stacked links' hit
+   boxes overlap in the "Other EKAA websites" column. */
 .otherLink {
-  display: inline-block;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 2px;
   color: var(--plum);
   font-weight: 600;
   text-decoration: none;
-  padding: 12px 2px;
-  margin: -12px -2px;
 }
 .otherLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
 

@@ -72,9 +72,12 @@
   font-size: 13.5px;
   color: var(--secondary);
 }
-/* §3: inline fineprint links ≥44px tap. */
-.privacy { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--plum); }
-.waLink  { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--whatsapp-link); font-weight: 600; }
+/* §3/§5: inline fineprint links ≥44px tap via inline-flex min-height.
+   When the paragraph wraps and the two links fall on adjacent lines
+   their hit boxes stack cleanly instead of overlapping the way the
+   neg-margin pattern did at 390. */
+.privacy { display: inline-flex; min-height: 44px; align-items: center; padding: 0 2px; color: var(--plum); }
+.waLink  { display: inline-flex; min-height: 44px; align-items: center; padding: 0 2px; color: var(--whatsapp-link); font-weight: 600; }
 
 .success {
   margin: 10px 0 0;

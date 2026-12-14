@@ -101,10 +101,10 @@
 }
 
 .fineprint { margin: 0; font-size: 13px; line-height: 1.5; color: var(--secondary); }
-/* §3: fineprint "Privacy" + "WhatsApp" ≥44px tap. */
-.privacy { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--plum); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+/* §3/§5: fineprint links ≥44px tap via inline-flex min-height. */
+.privacy { display: inline-flex; min-height: 44px; align-items: center; padding: 0 2px; color: var(--plum); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .privacy:hover { color: var(--plum-deep); }
-.waLink { display: inline-block; padding-block: 12px; margin-block: -12px; color: var(--whatsapp-link); font-weight: 600; text-decoration: none; }
+.waLink { display: inline-flex; min-height: 44px; align-items: center; padding: 0 2px; color: var(--whatsapp-link); font-weight: 600; text-decoration: none; }
 .waLink:hover { color: #0C6933; }
 
 .success { margin: 0; font-size: 15px; line-height: 1.55; color: var(--secondary-strong); }
