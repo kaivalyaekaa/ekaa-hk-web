@@ -403,7 +403,7 @@
 .canvasP1Lap .labelLink,
 .canvasP2Lap .labelLink { font-size: 13.5px; }
 .canvasP1Lap .kindPill,
-.canvasP2Lap .kindPill { font-size: 11px; }
+.canvasP2Lap .kindPill { font-size: 12px; }
 .canvasP1Lap .orSep,
 .canvasP2Lap .orSep { font-size: 19px; }
 
@@ -424,7 +424,7 @@
 .canvasP1Phone .orSep,
 .canvasP2Phone .orSep { font-size: 20px; }
 .canvasP1Phone .kindPill,
-.canvasP2Phone .kindPill { font-size: 11px; padding: 3px 10px; margin-top: 6px; }
+.canvasP2Phone .kindPill { font-size: 12px; padding: 3px 10px; margin-top: 6px; }
 .canvasP1Phone .labelLink,
 .canvasP2Phone .labelLink { font-size: 13px; margin-top: 6px; }
 
