@@ -85,10 +85,18 @@ export const siteSettings: SiteSettings = {
   // (optional) renders the current issue's cover alongside the Read link;
   // omit it to show the title + Read button only.
   //
-  // insightIssue: {
-  //   title: "February 2027 — Theme title",
-  //   url: "https://ekaa.global/insight/2027-02",
-  //   pastUrl: "/insight",
-  //   coverImage: "/assets/media/insight-cover.jpg",
-  // },
+  // Current issue of INSIGHT, EKAA's monthly magazine. The home-page
+  // "News Magazine" card renders only while this is set. Update title,
+  // url and coverImage each month; leave pastUrl unset until an archive
+  // page exists.
+  insightIssue: {
+    title: "INSIGHT — December 2026",
+    url: "/assets/media/insight-2026-12.pdf",
+    coverImage: "/assets/media/insight-cover-2026-12.jpg",
+    highlights: [
+      "The Mirror Effect — article by Yuvraj Kapadia",
+      "The Labyrinth — experiential workshop",
+      "Behind the Walls of Emotional Disconnection — a hypnotherapy case",
+    ],
+  },
 };

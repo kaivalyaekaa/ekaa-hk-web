@@ -166,10 +166,11 @@ export function HomeMap({ stats }: Props) {
       aria-labelledby="world-h"
     >
       <div className={styles.head}>
-        <p className="eyebrow-p3">A community that has grown one person at a time</p>
+        <p className="eyebrow-p3">EKAA around the world</p>
         <h2 id="world-h" className={styles.heading}>
-          EKAA around <span className={styles.headingItalic}>the world</span>
+          A global institute, now reaching <span className={styles.headingItalic}>Hong Kong.</span>
         </h2>
+        <p className={styles.sub}>EKAA began in India and grew outward. Hong Kong is the newest home.</p>
       </div>
 
       <div className={styles.mapWrap}>
@@ -284,6 +285,16 @@ export function HomeMap({ stats }: Props) {
             </text>
           </g>
         </svg>
+
+        {/* Pulse rings — Hong Kong (plum), India (gold) and the USA (gold).
+           Staggered animation per docs/design/home-laptop.html. */}
+        {!reduceMotion && (
+          <>
+            <span aria-hidden="true" className={`${styles.pulse} ${styles.pulseHk}`} style={{ left: `${(hkX / 1000) * 100}%`, top: `${(hkY / 436) * 100}%` }} />
+            <span aria-hidden="true" className={`${styles.pulse} ${styles.pulseIn}`} style={{ left: `${(inX / 1000) * 100}%`, top: `${(inY / 436) * 100}%` }} />
+            <span aria-hidden="true" className={`${styles.pulse} ${styles.pulseUs}`} style={{ left: `24.4%`, top: `28.9%` }} />
+          </>
+        )}
 
         <ul className={styles.legend} aria-label="Map key">
           <li><span className={`${styles.swatch} ${styles.swatchCentre}`} />Main centres</li>

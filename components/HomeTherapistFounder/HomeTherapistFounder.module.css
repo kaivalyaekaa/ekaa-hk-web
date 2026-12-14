@@ -1,0 +1,189 @@
+/* Home — Looking for a therapist + Founder (approved 14 Dec 2026).
+   Laptop: two cards side by side, left rose, right plum with a 220px
+   gold-ringed portrait on the left. Phone: two half-width tiles,
+   56px portrait, play badge small. */
+
+.section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 16px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* ----- left card ----- */
+
+.cardTherapist {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--rose-tint) 0%, var(--paper) 70%);
+  border: 1px solid rgba(211, 108, 103, .35);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-height: 150px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.phoneIcon { display: block; }
+.heartArt { display: none; position: absolute; right: -40px; bottom: -40px; width: 260px; height: 260px; opacity: .35; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--sail-deep);
+}
+.eyebrowGold { color: var(--gold-deep); }
+
+.cardTitle {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--hull);
+  line-height: 1.2;
+}
+
+.cardLead {
+  margin: 0;
+  font-size: 13px;
+  color: var(--secondary-strong);
+  line-height: 1.45;
+}
+
+.cta {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ctaPrimary {}
+
+/* ----- right card ----- */
+
+.cardFounder {
+  position: relative;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%);
+  border: 1px solid rgba(184, 146, 90, .45);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-height: 150px;
+}
+
+.portrait {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(201, 168, 120, .18);
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.portrait[disabled] { cursor: default; }
+.portraitImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.playBadge {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 22px; height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: rgba(251, 247, 238, .92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.playBadge svg { width: 10px; height: 10px; }
+
+.founderBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.watchLink {
+  margin-top: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plum);
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.watchLink[disabled] { cursor: default; opacity: .6; }
+
+/* ------------- Laptop/desktop: two cards wider, portrait 220px ------------- */
+
+@media (min-width: 1100px) {
+  .section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    padding: 90px 40px;
+  }
+  .cardTherapist {
+    padding: 40px 36px;
+    border-radius: 24px;
+    gap: 14px;
+    min-height: auto;
+  }
+  .phoneIcon { display: none; }
+  .heartArt { display: block; }
+  .eyebrow { font-size: 12px; }
+  .cardTitle { font-size: clamp(28px, 3vw, 34px); margin: 0; }
+  .cardLead { font-size: 17px; max-width: 36ch; line-height: 1.55; color: var(--secondary-strong); }
+  .cta {
+    margin-top: 8px;
+    min-height: 48px;
+    padding: 0 26px;
+    background: var(--plum);
+    color: #fff;
+    border-radius: var(--radius-pill);
+    font-size: 16px;
+  }
+  .cta:hover { background: var(--plum-deep); color: #fff; }
+
+  .cardFounder {
+    padding: 32px;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 26px;
+    align-items: center;
+    min-height: auto;
+  }
+  .portrait {
+    width: 220px;
+    height: 220px;
+    box-shadow: 0 0 0 10px rgba(201, 168, 120, .18), 0 16px 40px rgba(74, 22, 74, .14);
+  }
+  .playBadge { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .playBadge svg { width: 22px; height: 22px; }
+  .watchLink { font-size: 16px; }
+}

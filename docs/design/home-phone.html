@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- DESIGN REFERENCE ONLY (approved 14 Dec 2026). Not a page of the site. Open in a browser from this folder to see the layout; asset paths assume the site root. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EKAA Hong Kong — home, phone (app style)</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF7EE}
+a{color:#6E2D79}a:hover{color:#4A164A}
+.eb{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#A84B45;margin:0}
+.h2{font-family:Lora,Georgia,serif;font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#6A1D04;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box}
+.bp{background:#6E2D79;color:#fff}.bo{border:1px solid #6E2D79;color:#6E2D79}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid rgba(106,29,4,.12);text-decoration:none;color:#1C1917;min-height:72px;box-sizing:border-box}
+.tile{border-radius:16px;background:#fff;border:1px solid rgba(106,29,4,.12);box-sizing:border-box;text-decoration:none;color:#1C1917;display:flex;flex-direction:column;gap:6px}
+.pulse{animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+<div style="font-family: 'Source Sans 3', system-ui, sans-serif; color: #1C1917; background: #FBF7EE; width: 100%; box-sizing: border-box">
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: #FBF7EE; border-bottom: 1px solid rgba(106,29,4,.12); height: 56px; box-sizing: border-box">
+  <img src="/assets/media/logo.png" alt="EKAA" style="height: 38px; width: auto">
+  <button type="button" aria-label="Open menu" style="width: 44px; height: 44px; border: 0; background: none; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A164A" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<section id="top" style="position: relative; overflow: hidden; height: 300px; background: #FBF7EE">
+  <img src="/assets/media/hk-banner-1000.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,247,238,.2) 0%, rgba(251,247,238,.92) 55%, #FBF7EE 100%)"></div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 18px; display: flex; flex-direction: column; gap: 8px">
+    <p class="eb">Now extending to Hong Kong</p>
+    <h1 style="margin: 0; font-family: Lora, Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -.02em; color: #6A1D04">EKAA <em style="color: #6E2D79">Hong Kong</em></h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #4A443E">Hypnotherapy, DECODE, TASSO and workshops.</p>
+    <a href="#contact" class="btn bp" style="align-self: flex-start; margin-top: 4px">Register your interest</a>
+  </div>
+</section>
+
+<section style="padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px">
+  <p class="eb">Where would you like to begin?</p>
+  <a href="Programmes.dc.html" class="row">
+    <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 50%; background: #F1E6F2; border: 1px solid #C9A878; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6E2D79" stroke-width="1.6" stroke-linecap="round"><path d="M12 12c0-1.1.9-2 2-2a3 3 0 0 1 0 6 5 5 0 0 1-5-5 7 7 0 0 1 7-7 9 9 0 0 1 9 9"/></svg></span>
+    <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 18px; color: #4A164A">Become a therapist</b><span style="font-size: 13.5px; color: #4A443E">Hypnotherapy L1–5 · Born Again · TASSO</span></span>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <a href="Programmes.dc.html" class="row">
+    <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 50%; background: #FBEAE8; border: 1px solid #D36C67; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A84B45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 4.5-4 8-8 11z"/><path d="M12 7.5V21"/></svg></span>
+    <span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 18px; color: #4A164A">Heal yourself</b><span style="font-size: 13.5px; color: #4A443E">DECODE · Workshops · Retreats</span></span>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<section id="about" style="margin: 14px 16px 0; position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #C9A878; background: #FBF7EE; height: 190px">
+  <img src="world-light.svg" alt="" style="position: absolute; left: -10%; top: 0; width: 120%; height: 100%; object-fit: cover; object-position: 70% 40%; opacity: .75">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #FBF7EE 0%, rgba(251,247,238,.85) 45%, rgba(251,247,238,.2) 100%)"></div>
+  <span class="pulse" aria-hidden="true" style="position: absolute; left: 84%; top: 46%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2px solid #6E2D79"></span>
+  <span aria-hidden="true" style="position: absolute; left: 84%; top: 46%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #4A164A; border: 2px solid #fff"></span>
+  <div style="position: relative; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; justify-content: center">
+    <p class="eb">EKAA around the world</p>
+    <div style="display: grid; grid-template-columns: repeat(3, auto); gap: 4px 18px; justify-content: start">
+      <b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 26px; color: #6E2D79">6</b><b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 26px; color: #6E2D79">27</b><b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 26px; color: #6E2D79">457</b>
+      <span style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A443E">Countries</span><span style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A443E">Cities</span><span style="font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A443E">Therapists</span>
+    </div>
+    <span style="font-size: 13px; color: #4A164A; font-weight: 600">Now reaching Hong Kong →</span>
+  </div>
+</section>
+
+<section id="upcoming" style="padding: 22px 0 6px; display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px"><p class="eb">Upcoming &amp; news</p><a href="#upcoming" style="font-size: 13px; font-weight: 600">See all →</a></div>
+  <div style="display: flex; gap: 12px; padding: 0 16px 6px; overflow-x: auto">
+    <a href="#upcoming" class="tile" style="flex: none; width: 250px; padding: 16px; background: linear-gradient(160deg, #F1E6F2 0%, #FBF7EE 70%)">
+      <p class="eb">Upcoming Programs</p>
+      <b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 19px; color: #6A1D04; line-height: 1.2">Hong Kong dates will be announced here.</b>
+      <span style="font-size: 13.5px; color: #4A443E">Register and we will write to you first.</span>
+      <span style="font-size: 14px; font-weight: 600; color: #6E2D79; margin-top: 4px">Register your interest →</span>
+    </a>
+    <a href="#magazine" id="magazine" class="tile" style="flex: none; width: 250px; padding: 14px; flex-direction: row; gap: 12px; align-items: center">
+      <img src="/assets/media/insight-cover-2026-12.jpg" alt="INSIGHT magazine cover, December 2026" style="width: 84px; height: 109px; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 8px 18px rgba(74,22,74,.18); flex: none">
+      <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><p class="eb">News Magazine</p><b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 17px; color: #6A1D04; line-height: 1.2">INSIGHT — December 2026</b><span style="font-size: 13px; font-weight: 600; color: #6E2D79">Read this issue →</span></span>
+    </a>
+    <a href="#upcoming" class="tile" style="flex: none; width: 120px; padding: 16px; justify-content: center; align-items: center; text-align: center; background: #F4ECDF"><span style="font-size: 13px; font-weight: 600; color: #6E2D79">Past issues →</span></a>
+  </div>
+</section>
+
+<section style="padding: 14px 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+  <a href="#contact" class="tile" style="padding: 16px; background: linear-gradient(160deg, #FBEAE8 0%, #FBF7EE 70%); min-height: 150px">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A84B45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 4.5-4 8-8 11z"/></svg>
+    <b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 18px; color: #6A1D04; line-height: 1.2; margin-top: 6px">Looking for a therapist?</b>
+    <span style="font-size: 13px; color: #4A443E">We'll point you to the right person.</span>
+    <span style="font-size: 14px; font-weight: 600; color: #6E2D79; margin-top: auto">Ask us →</span>
+  </a>
+  <a href="#contact" class="tile" style="padding: 16px; background: linear-gradient(160deg, #F1E6F2 0%, #FBF7EE 70%); min-height: 150px; align-items: flex-start">
+    <span style="position: relative; display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 1px solid #C9A878; box-shadow: 0 0 0 4px rgba(201,168,120,.18)"><img src="/assets/media/yuvraj-kapadia-600.webp" alt="" style="width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(251,247,238,.92); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="#6E2D79"><path d="M8 5v14l11-7z"/></svg></span></span>
+    <b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 18px; color: #6A1D04; line-height: 1.2; margin-top: 6px">A word from our founder</b>
+    <span style="font-size: 14px; font-weight: 600; color: #6E2D79; margin-top: auto">Watch (2 min) →</span>
+  </a>
+</section>
+
+<section id="contact" style="padding: 22px 16px 24px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+  <h2 class="h2">We'll be in touch when Hong Kong opens.</h2>
+  <a href="Register.dc.html" class="btn bp" style="width: 100%; max-width: 320px">Register your interest</a>
+  <span style="font-size: 13px; color: #6A6258">Opens a short form · or WhatsApp <a href="#contact" style="font-weight: 600">+91 98334 02655</a></span>
+</section>
+
+<footer style="background: #F4ECDF; border-top: 1px solid #C9A878; color: #4A443E; text-align: center; padding: 18px 16px 90px; font-size: 12px; display: flex; flex-direction: column; gap: 4px">
+  <span>support@ekaa.global</span><span>© 2026 EKAA Hong Kong · Terms · Privacy</span>
+</footer>
+
+<nav aria-label="Bottom bar" style="position: sticky; bottom: 0; margin-top: -68px; height: 68px; background: rgba(251,247,238,.97); border-top: 1px solid rgba(106,29,4,.12); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 11.5px; font-weight: 600">
+  <a href="#top" style="text-decoration: none; color: #6E2D79; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6E2D79" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="Programmes.dc.html" style="text-decoration: none; color: #6A6258; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6A6258" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Programmes</a>
+  <a href="#upcoming" style="text-decoration: none; color: #6A6258; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6A6258" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Upcoming</a>
+  <a href="Register.dc.html" style="text-decoration: none; color: #6A6258; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6A6258" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Contact us</a>
+</nav>
+</div>
+</body>
+</html>

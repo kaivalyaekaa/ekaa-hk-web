@@ -4,16 +4,12 @@ import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { HomeHero } from "@/components/HomeHero/HomeHero";
-import { HomeStarts } from "@/components/HomeStarts/HomeStarts";
+import { HomePaths } from "@/components/HomePaths/HomePaths";
 import { HomeMap } from "@/components/HomeMap/HomeMap";
-import { WelcomeFounder } from "@/components/WelcomeFounder/WelcomeFounder";
-import { HomeHealInsight } from "@/components/HomeHealInsight/HomeHealInsight";
-import { GlimpsesStrip } from "@/components/GlimpsesStrip/GlimpsesStrip";
-import { TestimonialStrip } from "@/components/TestimonialStrip/TestimonialStrip";
+import { HomeUpcoming } from "@/components/HomeUpcoming/HomeUpcoming";
+import { HomeTherapistFounder } from "@/components/HomeTherapistFounder/HomeTherapistFounder";
+import { HomeRegister } from "@/components/HomeRegister/HomeRegister";
 import { siteSettings } from "@/content/siteSettings";
-import { homeIntents } from "@/content/homeIntents";
-import { glimpses } from "@/content/glimpses";
-import { getTestimonialsForHome } from "@/lib/content";
 
 export const metadata: Metadata = {
   // Absolute so the layout template doesn't append " | EKAA Hong Kong".
@@ -30,6 +26,19 @@ export const metadata: Metadata = {
   },
 };
 
+// Home rebuild — approved 14 Dec 2026 per docs/design/home-laptop.html
+// + docs/design/home-phone.html. Section order:
+//   1. Hero — unchanged banner layout; CTAs now Register / Explore
+//   2. Two paths — cream→rose gradient band, mandala + flow thread, two
+//      certification / self-healing cards (laptop), two tap rows (phone)
+//   3. EKAA around the world — map + pulse rings + StatsStrip
+//   4. Upcoming Programs + News Magazine — two-col / phone snap row
+//   5. Looking for a therapist + founder — two-col / two half-tiles
+//   6. Register your interest — inline centred form card (laptop); phone
+//      shows a tile that opens the RegisterSheet (step 4)
+// Retired from Home: HomeStarts, WelcomeFounder, HomeHealInsight,
+// GlimpsesStrip, TestimonialStrip (components kept, they'll come back
+// to Home when photos / testimonials exist).
 export default function Home() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -40,22 +49,16 @@ export default function Home() {
     sameAs: [siteSettings.socials.fb, siteSettings.socials.ig, siteSettings.socials.in].filter(Boolean),
   };
 
-  const testimonials = getTestimonialsForHome();
-
   return (
     <>
       <Header />
       <main id="main">
         <HomeHero />
-        <HomeStarts intents={homeIntents} />
+        <HomePaths />
         <HomeMap stats={siteSettings.stats} />
-        <WelcomeFounder videoUrl={siteSettings.founderVideoUrl} />
-        <HomeHealInsight
-          insightIssue={siteSettings.insightIssue}
-          images={siteSettings.homeImages}
-        />
-        <GlimpsesStrip glimpses={glimpses} />
-        <TestimonialStrip testimonials={testimonials} />
+        <HomeUpcoming insightIssue={siteSettings.insightIssue} />
+        <HomeTherapistFounder videoUrl={siteSettings.founderVideoUrl} />
+        <HomeRegister />
       </main>
       <Footer />
       <BottomBar />

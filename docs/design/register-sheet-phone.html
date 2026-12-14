@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- DESIGN REFERENCE ONLY (approved 14 Dec 2026). Not a page of the site. Open in a browser from this folder to see the layout; asset paths assume the site root. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EKAA Hong Kong — register your interest, bottom sheet</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF7EE}
+a{color:#6E2D79}a:hover{color:#4A164A}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box}
+.bp{background:#6E2D79;color:#fff}
+.in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(106,29,4,.2);font:inherit;font-size:16px;box-sizing:border-box;background:#fff}
+.lb{font-size:13px;font-weight:600;color:#4A443E}
+</style>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: 'Source Sans 3', system-ui, sans-serif; color: #1C1917; background: #FBF7EE; box-sizing: border-box">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+    <div style="height: 56px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid rgba(106,29,4,.12)"><img src="/assets/media/logo.png" alt="" style="height: 38px; width: auto"></div>
+    <div style="position: relative; height: 300px; overflow: hidden"><img src="/assets/media/hk-banner-1000.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,247,238,.2) 0%, rgba(251,247,238,.92) 55%, #FBF7EE 100%)"></div><div style="position: absolute; left: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #A84B45">Now extending to Hong Kong</span><span style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.02; color: #6A1D04">EKAA <em style="color: #6E2D79">Hong Kong</em></span></div></div>
+    <div style="padding: 18px 16px; display: flex; flex-direction: column; gap: 10px"><div style="height: 72px; border-radius: 16px; background: #fff; border: 1px solid rgba(106,29,4,.12)"></div><div style="height: 72px; border-radius: 16px; background: #fff; border: 1px solid rgba(106,29,4,.12)"></div></div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(28,25,23,.45)"></div>
+
+  <section aria-label="Register your interest" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FBF7EE; border-radius: 24px 24px 0 0; padding: 10px 20px 28px; box-shadow: 0 -16px 40px rgba(28,25,23,.18); display: flex; flex-direction: column; gap: 12px; box-sizing: border-box">
+    <span aria-hidden="true" style="width: 40px; height: 4px; border-radius: 2px; background: rgba(106,29,4,.25); align-self: center"></span>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <b style="font-family: Lora, Georgia, serif; font-weight: 500; font-size: 22px; color: #6A1D04">Register your interest</b>
+      <a href="Phone.dc.html" aria-label="Close" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; margin-right: -10px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A443E" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A443E">We'll write to you when the first Hong Kong dates are announced. Takes 30 seconds.</p>
+    <form style="display: flex; flex-direction: column; gap: 10px">
+      <label for="n" class="lb">Name</label><input id="n" type="text" class="in" placeholder="Your name">
+      <label for="e" class="lb">Email</label><input id="e" type="email" class="in" placeholder="you@example.com">
+      <label for="p" class="lb">Phone</label><input id="p" type="tel" class="in" placeholder="+852">
+      <label for="i" class="lb">I'm interested in</label>
+      <div id="i" role="group" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #6E2D79; background: #F1E6F2; color: #4A164A; font: inherit; font-weight: 600; font-size: 14px">Hypnotherapy</button><button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(106,29,4,.2); background: #fff; color: #4A443E; font: inherit; font-size: 14px">DECODE</button><button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(106,29,4,.2); background: #fff; color: #4A443E; font: inherit; font-size: 14px">TASSO</button><button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(106,29,4,.2); background: #fff; color: #4A443E; font: inherit; font-size: 14px">Workshops</button></div>
+      <button type="button" class="btn bp" style="border: 0; margin-top: 6px; width: 100%">Send</button>
+      <p style="margin: 2px 0 0; font-size: 13px; color: #6A6258; text-align: center">Or WhatsApp us on <a href="#" style="font-weight: 600">+91 98334 02655</a></p>
+    </form>
+  </section>
+</div>
+</body>
+</html>

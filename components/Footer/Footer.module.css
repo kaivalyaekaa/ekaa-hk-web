@@ -4,10 +4,18 @@
 
 .band {
   position: relative;
-  min-height: 200px;
+  min-height: 120px;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
+}
+
+/* Approved 14 Dec 2026: light cream footer, no dark hk-footer banner.
+   Replaces the min-height: 200 artwork band. */
+.bandLight {
+  min-height: 0;
+  background: #F4ECDF;
+  border-top: 1px solid var(--gold);
 }
 
 .bandImg { object-fit: cover; object-position: right center; }

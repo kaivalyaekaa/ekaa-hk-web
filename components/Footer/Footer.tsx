@@ -61,16 +61,11 @@ export function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.band}>
-        <Image
-          src="/assets/media/hk-footer-2000.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className={styles.bandImg}
-          aria-hidden="true"
-        />
-        <div className={styles.bandOverlay} aria-hidden="true" />
+      {/* Approved 14 Dec 2026: no dark artwork banner in the footer.
+         The previous hk-footer-2000.jpg band + overlay has been
+         retired; the footer is a solid #F4ECDF with the logo, email
+         and socials on top. */}
+      <div className={`${styles.band} ${styles.bandLight}`}>
         <div className={styles.bandInner}>
           <Image
             src="/assets/media/logo.png"

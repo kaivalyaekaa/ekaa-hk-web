@@ -28,6 +28,36 @@
   height: auto;
 }
 
+.sub {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--secondary-strong);
+}
+
+/* ------------- Pulse rings on HK, India, USA (approved 14 Dec 2026) --- */
+
+.pulse {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 2px solid var(--plum);
+  animation: map-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes map-pulse {
+  0% { transform: scale(.5); opacity: .8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pulseHk { border-color: var(--plum); }
+.pulseIn { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: .9s; }
+.pulseUs { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: 1.6s; }
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; opacity: 0; }
+}
+
 .legend {
   list-style: none;
   padding: 0;

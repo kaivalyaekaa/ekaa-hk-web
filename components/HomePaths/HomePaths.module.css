@@ -1,0 +1,247 @@
+/* Home — Two paths section (approved 14 Dec 2026).
+   Laptop: two cards side by side with a mandala behind + dashed flow line.
+   Phone/tablet: two 72px tap rows. Docs/design/home-laptop.html #paths +
+   docs/design/home-phone.html. */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--paper) 0%, #F6EDF1 100%);
+}
+
+.mandala {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 760px;
+  height: 760px;
+  margin: -380px 0 0 -380px;
+  opacity: .14;
+  animation: paths-spin 120s linear infinite;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+@keyframes paths-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mandala { animation: none; }
+  .thread path { animation: none; }
+}
+
+.inner {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 22px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+}
+
+.head { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--sail-deep);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: var(--hull);
+}
+
+.lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--secondary-strong);
+}
+
+/* ------------- Laptop/tablet: cards + flow thread ------------- */
+
+.cards { display: none; }
+.thread { position: absolute; left: 0; right: 0; top: 56px; width: 100%; height: 60px; }
+.thread path {
+  stroke-dasharray: 6 8;
+  animation: paths-flow 3s linear infinite;
+}
+@keyframes paths-flow { to { stroke-dashoffset: -56; } }
+
+.card {
+  position: relative;
+  padding: 36px 34px 34px;
+  border-radius: 24px;
+  border: 1px solid rgba(184, 146, 90, .45);
+  box-shadow: 0 24px 50px rgba(74, 22, 74, .08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  text-align: left;
+}
+.cardGold { background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%); }
+.cardRose { background: linear-gradient(160deg, var(--rose-tint) 0%, var(--paper) 70%); border-color: rgba(211, 108, 103, .4); }
+
+.numeral {
+  position: absolute;
+  right: 28px; top: 14px;
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 1;
+  color: rgba(110, 45, 121, .08);
+}
+.numeralRose { color: rgba(211, 108, 103, .1); }
+
+.medallion {
+  width: 112px; height: 112px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 8px rgba(201, 168, 120, .18), 0 12px 30px rgba(74, 22, 74, .12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.medallionRose {
+  border-color: #D36C67;
+  box-shadow: 0 0 0 8px rgba(211, 108, 103, .14), 0 12px 30px rgba(168, 75, 69, .12);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--sail-deep);
+}
+.kickerGold { color: var(--gold-deep); }
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--plum-deep);
+}
+
+.cardLead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--secondary-strong);
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid rgba(184, 146, 90, .45);
+  color: var(--ink);
+}
+
+/* ------------- Phone/tablet: 72px tap rows ------------- */
+
+.rows {
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(106, 29, 4, .12);
+  text-decoration: none;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.rowGold { border-color: var(--gold); }
+.rowRose { border-color: #D36C67; }
+
+.rowMed {
+  flex: none;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--tint-plum);
+  border: 1px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rowMed svg { width: 24px; height: 24px; }
+.rowMedGold { background: var(--tint-plum); border-color: var(--gold); }
+.rowMedRose { background: var(--rose-tint); border-color: #D36C67; }
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rowTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--plum-deep);
+  line-height: 1.2;
+}
+.rowMeta {
+  font-size: 13.5px;
+  color: var(--secondary-strong);
+}
+
+.chevron {
+  flex: none;
+  width: 20px; height: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ------------- Breakpoint flip ------------- */
+
+@media (min-width: 1100px) {
+  .section { padding: 0; }
+  .inner { padding: 96px 40px; gap: 40px; }
+  .rows { display: none; }
+  .cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 100%;
+    text-align: left;
+  }
+  .lead { font-size: 18px; }
+}

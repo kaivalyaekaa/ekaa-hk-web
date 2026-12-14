@@ -261,6 +261,10 @@ export type InsightIssue = {
   url?: string;
   pastUrl?: string;
   coverImage?: string;         // absolute path under /public
+  /** Three one-line article summaries shown on the laptop home magazine
+      card. Phone home shows only the title. Optional — the card still
+      renders without them. */
+  highlights?: string[];
 };
 
 // Home-page image slots. Each is an optional absolute path under /public.
