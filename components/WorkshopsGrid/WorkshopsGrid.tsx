@@ -63,6 +63,11 @@ export function WorkshopsGrid({ workshops }: Props) {
           const showDuration =
             Boolean(duration) &&
             duration!.toLowerCase() !== format.toLowerCase();
+          // §6: format can itself carry "·" separators (e.g. Insomnia:
+          // "4 weekly sessions · 2 hours each"). On phone we show only
+          // the first segment in sentence case; tablet+ shows the full
+          // string plus duration, uppercase.
+          const [metaFirst, ...metaRest] = format.split(/\s*·\s*/);
           return (
             <li key={w.slug} className={styles.card}>
               <Link href={`/workshops/${w.slug}`} className={styles.cardLink}>
@@ -84,12 +89,18 @@ export function WorkshopsGrid({ workshops }: Props) {
                 <h3 className={styles.name}>{w.name}</h3>
                 <p className={styles.intro}>{w.intro}</p>
                 <p className={styles.meta}>
-                  <span>{format}</span>
-                  {showDuration && (
-                    <>
+                  <span className={styles.metaFirst}>{metaFirst}</span>
+                  {metaRest.map((part, i) => (
+                    <span key={`r${i}`} className={styles.metaRest}>
                       <span aria-hidden="true" className={styles.dot}>·</span>
-                      <span>{duration}</span>
-                    </>
+                      {part}
+                    </span>
+                  ))}
+                  {showDuration && (
+                    <span className={styles.metaRest}>
+                      <span aria-hidden="true" className={styles.dot}>·</span>
+                      {duration}
+                    </span>
                   )}
                 </p>
                 <span className={styles.know} aria-hidden="true">Know more →</span>
