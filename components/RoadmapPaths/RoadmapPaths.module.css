@@ -136,16 +136,15 @@
 
 .tab {
   flex: 1;
-  height: 42px;
+  /* §5: the 36/42 tabs failed WCAG tap size. Both states now 44. */
+  height: 44px;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--secondary);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: height .18s ease-out, font-size .18s ease-out;
 }
-.tabsCollapsed .tab { height: 36px; font-size: 13.5px; }
 .tabActive { background: var(--tint-lilac); color: var(--plum); }
 
 @media (min-width: 1100px) { .tabsWrap { display: none; } }

@@ -131,11 +131,12 @@
 .dot { color: var(--gold-deep); }
 
 .know {
-  display: inline-block;
-  /* §3: 13px "View details" link needs ≥44px tap area. */
-  margin-top: -12px;
-  padding: 14px 0;
-  margin-bottom: -14px;
+  /* §5: min-height + flex avoids the neg-margin hit box covering the
+     uppercase meta above the "Know more →" link. */
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 2px;
   font-size: 13px;
   font-weight: 600;
   color: var(--plum);

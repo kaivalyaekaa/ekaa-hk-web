@@ -57,11 +57,13 @@
 }
 
 .rowTitle {
-  display: inline-block;
-  /* §3: 22px × 1.22 ≈ 27px — bump hit area to 44 via padding-block
-     (negative margin keeps card layout identical). */
-  padding-block: 9px;
-  margin: -5px 0 -9px;
+  /* §5: swap padding + neg-margin for inline-flex + min-height so the
+     title's hit box doesn't extend up into the "FREE MASTERCLASS"
+     eyebrow above. */
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 4px;
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.22;
