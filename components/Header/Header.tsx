@@ -103,6 +103,19 @@ export function Header() {
 
   const rootRef = useRef<HTMLDivElement>(null);
 
+  // Bug-hunt B2.1: menus were click-only. The brief wants hover AND
+  // keyboard focus to open them too. onPointerEnter/Leave covers
+  // mouse + pen; onFocusCapture covers keyboard Tab. A short close
+  // delay on leave lets the pointer move from button to panel
+  // without the panel vanishing under it.
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openProg = () => { setMoreOpen(false); setProgOpen(true); if (leaveTimer.current) { clearTimeout(leaveTimer.current); leaveTimer.current = null; } };
+  const openMore = () => { setProgOpen(false); setMoreOpen(true); if (leaveTimer.current) { clearTimeout(leaveTimer.current); leaveTimer.current = null; } };
+  const scheduleClose = () => {
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    leaveTimer.current = setTimeout(() => { setProgOpen(false); setMoreOpen(false); }, 160);
+  };
+
   const therapist = buildPanel(THERAPIST_ENTRIES);
   const heal = buildPanel(HEAL_ENTRIES);
   const more = buildMore();
@@ -145,7 +158,13 @@ export function Header() {
             </li>
 
             {panelHasAny && (
-              <li className={styles.menuWrap}>
+              <li
+                className={styles.menuWrap}
+                onPointerEnter={openProg}
+                onPointerLeave={scheduleClose}
+                onFocusCapture={openProg}
+                onBlurCapture={scheduleClose}
+              >
                 <button
                   type="button"
                   className={progPanelActive ? `${styles.deskLink} ${styles.deskLinkActive}` : styles.deskLink}
@@ -234,7 +253,13 @@ export function Header() {
             )}
 
             {more.length > 0 && (
-              <li className={styles.menuWrap}>
+              <li
+                className={styles.menuWrap}
+                onPointerEnter={openMore}
+                onPointerLeave={scheduleClose}
+                onFocusCapture={openMore}
+                onBlurCapture={scheduleClose}
+              >
                 <button
                   type="button"
                   className={styles.deskLink}
