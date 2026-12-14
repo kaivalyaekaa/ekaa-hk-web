@@ -35,7 +35,13 @@
   gap: 16px;
 }
 
-.logo { height: 54px; width: auto; object-fit: contain; }
+/* Bug-hunt A2: at 390 the 54px logo (320×80 intrinsic → 216 wide)
+   plus the three 44px social discs (152 incl gap) + 44 of band padding
+   added to 412 — overflowing the viewport by ~20px and triggering a
+   1px horizontal scroll bar. Shrink the logo one step on narrow
+   phones so the row fits. */
+.logo { height: 44px; width: auto; object-fit: contain; }
+@media (min-width: 480px) { .logo { height: 54px; } }
 
 .vrule { display: none; }
 
