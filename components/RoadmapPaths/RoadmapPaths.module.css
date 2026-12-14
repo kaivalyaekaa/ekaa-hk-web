@@ -340,12 +340,16 @@
 }
 
 .labelLink {
-  display: inline-block;
-  /* §3: 15px font × 1.45 ≈ 22px visible; padding-block grows the
-     hit area to 22 + 24 = 46 (≥ WCAG 2.5.5 44px) and the negative
-     margins put the visible position back where it was. */
-  padding-block: 12px;
-  margin: -2px 0 -12px;
+  /* §4: must be its own block, below the kindPill (which is also
+     inline-block). flex + width: fit-content behaves as a block but
+     only takes the width of the text. min-height carries the 44px
+     tap area without the neg-margin trick that was pulling the hit
+     box over the pill above. */
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 10px;
   font-size: 15px;
   font-weight: 600;
   color: var(--plum);

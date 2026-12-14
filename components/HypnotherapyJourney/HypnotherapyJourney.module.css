@@ -98,10 +98,13 @@
   color: var(--secondary);
 }
 .labelLink {
-  display: inline-block;
-  /* §3: 14px × 1.4 ≈ 20px visible → +24 padding = 44px hit. */
-  padding-block: 12px;
-  margin: -4px 0 -12px;
+  /* §4: flex + fit-content + min-height drops the link on its own
+     line without the neg-margin hit-box overlap. */
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 8px;
   font-size: 14px;
   font-weight: 600;
   color: var(--plum);
