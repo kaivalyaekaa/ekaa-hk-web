@@ -185,6 +185,10 @@
 
 .tassoCta {
   align-self: flex-start;
+  display: inline-block;
+  /* §3/§9: "Explore TASSO →" ≥44px tap. */
+  padding-block: 12px;
+  margin-block: -12px;
   color: var(--plum);
   font-weight: 600;
   text-decoration: none;

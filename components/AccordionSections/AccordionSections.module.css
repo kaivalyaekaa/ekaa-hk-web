@@ -38,7 +38,9 @@
   flex: none;
   background: none;
   border: 0;
-  padding: 0;
+  /* §3/§9: accordion "View details" / "Hide details" toggle ≥44px tap. */
+  min-height: 44px;
+  padding: 0 4px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;

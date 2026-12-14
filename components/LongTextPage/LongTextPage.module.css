@@ -16,6 +16,8 @@
   width: 100%;
   background: none;
   border: 0;
+  /* §3: "On this page" collapsible toggle ≥44px tap. */
+  min-height: 44px;
   padding: 6px 2px;
   font-family: inherit;
   font-size: 15px;
