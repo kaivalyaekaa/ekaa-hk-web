@@ -100,7 +100,7 @@
 }
 
 .copyright {
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: .04em;
   line-height: 1.7;
   color: var(--secondary);
@@ -108,7 +108,7 @@
 
 .legal {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: .04em;
   color: var(--secondary);
 }
