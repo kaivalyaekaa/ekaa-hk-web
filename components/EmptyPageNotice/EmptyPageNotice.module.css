@@ -26,7 +26,15 @@
   max-width: 54ch;
 }
 
+/* Bug-hunt A4: 15px text visually renders at 23px — the only tap
+   target on these notices, and it sat well under WCAG 2.5.5 at 44px.
+   inline-flex + min-height gives it a 44 tap without touching the
+   font size. */
 .cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
   font-weight: 600;
   color: var(--plum);
   text-decoration: none;
