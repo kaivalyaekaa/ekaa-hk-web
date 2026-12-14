@@ -89,6 +89,18 @@ export function Header() {
     };
   }, [anyOpen, closeAll]);
 
+  // Bug-hunt B1.2: lock body scroll while the phone drawer is open so
+  // touch scrolling can't bleed through the drawer onto the page
+  // beneath. Toggles `overflow: hidden` on the <body>; restores the
+  // prior value on close. Only wired up for the drawer — the laptop
+  // hover panels are short overlays that don't need a scroll lock.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [drawerOpen]);
+
   const rootRef = useRef<HTMLDivElement>(null);
 
   const therapist = buildPanel(THERAPIST_ENTRIES);
