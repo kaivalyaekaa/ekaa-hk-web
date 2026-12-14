@@ -242,19 +242,20 @@ function PathOne({ active }: { active: boolean }) {
         </p>
 
         {/* ----- Laptop canvas: 1160 x 600 -----
-            Order: ICH → Born Again → TASSO, left to right. ICH sits
-            LEFT with the gold mandala + orbit ring behind it. Born
-            Again centres and the wave dips under it ("next step" in
-            the flow, visually lower than ICH/TASSO). TASSO on the
-            right. Entry dot + line feed ICH; travelling light runs
-            ICH → BA → TASSO so the pulse matches the reading order.
-            Three equal 280px label columns at x=40 / 440 / 840 keep
-            the baseline level across all three cards. */}
+            Order: ICH → Born Again → TASSO, left to right. All three
+            medallions the same size (150 vb) — no hierarchy, three
+            cards reading as equals. ICH keeps the orbit ring and the
+            gold mandala sits behind it; BA centres, the wave dips
+            under it; TASSO on the right. Three equal 280px label
+            columns at x=40 / 440 / 840. Mandala is 240 vb (1.6× the
+            medallion) centred on ICH — right edge at x=300 leaves
+            200px before BA starts at x=505, so the mandala never
+            extends behind BA. */}
         <div className={`${styles.canvas} ${styles.canvasP1Lap}`} aria-hidden="false">
           <MandalaBackdrop
             variant="gold"
             revealClass={styles.fd2}
-            style={{ ...abs(-120, -100, 600, 600, 1160, 600), opacity: 0.32 }}
+            style={{ ...abs(60, 80, 240, 240, 1160, 600), opacity: 0.32 }}
           />
           <svg
             className={styles.lines}
@@ -276,51 +277,51 @@ function PathOne({ active }: { active: boolean }) {
             {/* Ghost twins (depth-of-field glow) — match the three
                primary paths one-for-one, translated ±12 along y. */}
             <g transform="translate(0 12)" opacity=".4">
-              <path className={styles.dr5}  pathLength="1" d="M20 200 H90"                                fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
-              <path className={styles.dr12} pathLength="1" d="M270 200 C380 200, 410 240, 522 240"        fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
-              <path className={styles.dr20} pathLength="1" d="M638 240 C750 240, 790 200, 930 200"        fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr5}  pathLength="1" d="M20 200 H105"                               fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr12} pathLength="1" d="M255 200 C380 200, 400 260, 505 260"       fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr20} pathLength="1" d="M655 260 C790 260, 810 200, 905 200"       fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
             </g>
             <g transform="translate(0 -12)" opacity=".22">
-              <path className={styles.dr12} pathLength="1" d="M270 200 C380 200, 410 240, 522 240"        fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
-              <path className={styles.dr20} pathLength="1" d="M638 240 C750 240, 790 200, 930 200"        fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr12} pathLength="1" d="M255 200 C380 200, 400 260, 505 260"       fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+              <path className={styles.dr20} pathLength="1" d="M655 260 C790 260, 810 200, 905 200"       fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
             </g>
 
             {/* Entry line into ICH (left). */}
-            <path className={styles.dr5} pathLength="1" d="M20 200 H90" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
-            <path className={styles.dr5} pathLength="1" d="M20 200 H90" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dr5} pathLength="1" d="M20 200 H105" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
+            <path className={styles.dr5} pathLength="1" d="M20 200 H105" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
             <circle cx="20" cy="200" r="5" fill="#C9A878" />
 
             {/* ICH → Born Again wave (dips down into the centre). */}
-            <path className={styles.dr12} pathLength="1" d="M270 200 C380 200, 410 240, 522 240" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
-            <path className={styles.dr12} pathLength="1" d="M270 200 C380 200, 410 240, 522 240" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dr12} pathLength="1" d="M255 200 C380 200, 400 260, 505 260" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
+            <path className={styles.dr12} pathLength="1" d="M255 200 C380 200, 400 260, 505 260" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
 
             {/* Born Again → TASSO wave (rises back up to the right). */}
-            <path className={styles.dr20} pathLength="1" d="M638 240 C750 240, 790 200, 930 200" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
-            <path className={styles.dr20} pathLength="1" d="M638 240 C750 240, 790 200, 930 200" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dr20} pathLength="1" d="M655 260 C790 260, 810 200, 905 200" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#p1lap-blur)" />
+            <path className={styles.dr20} pathLength="1" d="M655 260 C790 260, 810 200, 905 200" fill="none" stroke="url(#p1lap-gold)" strokeWidth="2" strokeLinecap="round" />
           </svg>
 
           {/* Travelling light — one along the full wave ICH → BA → TASSO. */}
-          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M90 200 H270 C380 200, 410 240, 522 240 H638 C750 240, 790 200, 930 200 H1030')" } as React.CSSProperties} />
+          <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M105 200 H255 C380 200, 400 260, 505 260 H655 C790 260, 810 200, 905 200 H1055')" } as React.CSSProperties} />
 
           {/* Ripples around each medallion. */}
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(90, 110, 180, 180, 1160, 600)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(90, 110, 180, 180, 1160, 600)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(522, 182, 116, 116, 1160, 600)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(522, 182, 116, 116, 1160, 600)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(930, 150, 100, 100, 1160, 600)} />
-          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(930, 150, 100, 100, 1160, 600)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(105, 125, 150, 150, 1160, 600)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(105, 125, 150, 150, 1160, 600)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(505, 185, 150, 150, 1160, 600)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(505, 185, 150, 150, 1160, 600)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold}`} style={abs(905, 125, 150, 150, 1160, 600)} />
+          <span aria-hidden="true" className={`${styles.rip} ${styles.ripGold} ${styles.ripDelay}`} style={abs(905, 125, 150, 150, 1160, 600)} />
 
-          {/* Medallions — ICH left (180, orbit ring + mandala behind),
-             Born Again centre (116, wave dips under), TASSO right (100).
-             Reveal L-to-R: pp1 ICH → pp16 BA → pp23 TASSO so the light
-             flows in reading order. Sizes equalise in §2 of this pass. */}
-          <span className={`${styles.pp1}`} style={abs(90, 110, 180, 180, 1160, 600)}>
+          {/* Medallions — all three at 150 vb. ICH left (orbit ring +
+             mandala behind), Born Again centre (wave dips under, y=260
+             centre), TASSO right. Reveal L-to-R: pp1 ICH → pp16 BA →
+             pp23 TASSO so the light flows in reading order. */}
+          <span className={`${styles.pp1}`} style={abs(105, 125, 150, 150, 1160, 600)}>
             <Medallion variant="gold" orbit><IconHypno /></Medallion>
           </span>
-          <span className={`${styles.pp16}`} style={abs(522, 182, 116, 116, 1160, 600)}>
+          <span className={`${styles.pp16}`} style={abs(505, 185, 150, 150, 1160, 600)}>
             <Medallion variant="plum"><IconBornAgain /></Medallion>
           </span>
-          <span className={`${styles.pp23}`} style={abs(930, 150, 100, 100, 1160, 600)}>
+          <span className={`${styles.pp23}`} style={abs(905, 125, 150, 150, 1160, 600)}>
             <Medallion variant="gold"><IconTasso /></Medallion>
           </span>
 
@@ -391,15 +392,16 @@ function PathOne({ active }: { active: boolean }) {
           {/* Travelling light down the vertical stroke */}
           <span aria-hidden="true" className={`${styles.gl} ${styles.gl26} ${styles.glGold}`} style={{ offsetPath: "path('M48 10 V520')" } as React.CSSProperties} />
 
-          {/* Medallions — ICH (96), BA (84), TASSO (72), all centred
-             on x=48 (left column). Sizes equalise to 96 in §2. */}
+          {/* Medallions — all three at 96 vb, centred on x=48 (left
+             column). ICH keeps the orbit ring; equal sizes on phone
+             mirror the laptop no-hierarchy treatment. */}
           <span className={`${styles.pp1}`} style={abs(0, 10, 96, 96, 346, 540)}>
-            <Medallion variant="gold"><IconHypno /></Medallion>
+            <Medallion variant="gold" orbit><IconHypno /></Medallion>
           </span>
-          <span className={`${styles.pp16}`} style={abs(6, 196, 84, 84, 346, 540)}>
+          <span className={`${styles.pp16}`} style={abs(0, 196, 96, 96, 346, 540)}>
             <Medallion variant="plum"><IconBornAgain /></Medallion>
           </span>
-          <span className={`${styles.pp23}`} style={abs(12, 362, 72, 72, 346, 540)}>
+          <span className={`${styles.pp23}`} style={abs(0, 362, 96, 96, 346, 540)}>
             <Medallion variant="gold"><IconTasso /></Medallion>
           </span>
 
