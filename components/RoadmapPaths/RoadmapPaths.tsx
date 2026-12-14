@@ -338,16 +338,16 @@ function PathOne({ active }: { active: boolean }) {
           </span>
 
           <span className={`${styles.label} ${styles.fd17}`} style={labelAbs(440, 340, 280, 1160, 600)}>
-            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Completes your training</span>
+            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Next step</span>
             <span className={styles.labelTitle}>Born Again</span>
             <span className={styles.labelSub}>Advanced course in inner child healing · 7 days. Open after Hypnotherapy or TASSO.</span>
             <Link href="/born-again" className={styles.labelLink}>Know more →</Link>
           </span>
 
           <span className={`${styles.label} ${styles.fd24}`} style={labelAbs(840, 340, 280, 1160, 600)}>
-            <span className={styles.labelKicker}>Advanced diploma</span>
+            <span className={styles.labelKicker}>Post Graduate Diploma</span>
             <span className={styles.labelTitle}>TASSO — Post Graduate Diploma</span>
-            <span className={styles.labelSub}>Transpersonal Regression Therapy · 6 modules · 30 contact days across a year-and-a-half programme</span>
+            <span className={styles.labelSub}>Transpersonal Regression Therapy · 6 modules · 30 contact days · 1.5 years</span>
             <span className={`${styles.kindPill} ${styles.kindPillGold}`}>Certification course</span>
             <Link href="/tasso" className={styles.labelLink}>Explore TASSO →</Link>
           </span>
@@ -415,16 +415,16 @@ function PathOne({ active }: { active: boolean }) {
           </span>
 
           <span className={`${styles.label} ${styles.labelLeft} ${styles.fd17}`} style={labelAbs(110, 190, 230, 346, 540)}>
-            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Completes your training</span>
+            <span className={`${styles.labelKicker} ${styles.labelKickerPlum}`}>Next step</span>
             <span className={styles.labelTitleSmall}>Born Again</span>
-            <span className={styles.labelSub}>7 days. Open after Hypnotherapy or TASSO.</span>
+            <span className={styles.labelSub}>Advanced course in inner child healing · 7 days. Open after Hypnotherapy or TASSO.</span>
             <Link href="/born-again" className={styles.labelLink}>Know more →</Link>
           </span>
 
           <span className={`${styles.label} ${styles.labelLeft} ${styles.fd24}`} style={labelAbs(110, 360, 230, 346, 540)}>
-            <span className={styles.labelKicker}>Advanced diploma</span>
+            <span className={styles.labelKicker}>Post Graduate Diploma</span>
             <span className={styles.labelTitleSmall}>TASSO — Post Graduate Diploma</span>
-            <span className={styles.labelSub}>Transpersonal Regression Therapy · 6 modules · year-and-a-half course</span>
+            <span className={styles.labelSub}>Transpersonal Regression Therapy · 6 modules · 30 contact days · 1.5 years</span>
             <Link href="/tasso" className={styles.labelLink}>Explore →</Link>
           </span>
         </div>

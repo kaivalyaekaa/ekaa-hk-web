@@ -327,7 +327,12 @@
 }
 
 .labelSub {
-  display: block;
+  /* §3: cap every sub-line at two lines so the three cards' kicker +
+     title + sub + pill + link stack ends at the same baseline. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   margin-top: 6px;
   font-size: 15.5px;
   line-height: 1.45;
