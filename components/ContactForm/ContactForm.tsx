@@ -97,6 +97,9 @@ export function ContactForm({
       sourcePage,
       sessionId: sessionId || undefined,
       sessionDateStart: sessionDate || undefined,
+      // Honeypot — see hidden `website` field below. Real users leave
+      // it empty; bots fill every field.
+      website: String(data.get("website") || ""),
     };
     if (!payload.name || !payload.phone || !payload.email) {
       setStatus("error");
@@ -169,6 +172,20 @@ export function ContactForm({
   return (
     <form className={styles.card} onSubmit={onSubmit} noValidate>
       <h2 className={styles.title}>{title}</h2>
+
+      {/* Bug-hunt B4.7: honeypot. CSS-hidden off-screen and marked
+          tabIndex=-1 + autoComplete=off so keyboard users and
+          password managers skip it. Bots that crawl forms and fill
+          every field tag the submission as spam; the server silently
+          drops it (see app/api/enquiry/route.ts). */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }}
+      />
 
       {sessionId && (
         <p className={styles.sessionLine}>

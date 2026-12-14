@@ -24,6 +24,16 @@ export async function POST(req: Request) {
   }
 
   const b = body as Record<string, unknown>;
+
+  // Bug-hunt B4.7: honeypot. The form carries a hidden `website` field
+  // CSS-hidden off-screen; only a bot script fills it. If filled,
+  // silently 200 — the bot thinks it succeeded and moves on, nothing
+  // is mailed or stored. No visible noise to a real user (the real
+  // form never submits a `website` value).
+  if (typeof b.website === "string" && b.website.trim() !== "") {
+    return NextResponse.json({ ok: true, mailed: false, stored: false });
+  }
+
   const input = {
     name: typeof b.name === "string" ? b.name : "",
     phone: typeof b.phone === "string" ? b.phone : "",

@@ -96,6 +96,9 @@ export function InterestForm({
       sourcePage: sourcePage ?? (typeof window !== "undefined" ? window.location.pathname : "/"),
       sessionId: sessionId || undefined,
       sessionDateStart: sessionDate || undefined,
+      // Honeypot — the hidden `website` field is only ever filled by
+      // bots. Server silently drops filled submissions.
+      website: String(data.get("website") || ""),
     };
 
     if (!payload.name || !payload.phone || !payload.email) {
@@ -154,6 +157,16 @@ export function InterestForm({
   return (
     <form className={styles.wrap} ref={formRef} onSubmit={onSubmit} noValidate>
       <h2 className={styles.title}>{title}</h2>
+
+      {/* Bug-hunt B4.7: honeypot. See ContactForm for the full note. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }}
+      />
       {sessionId && (
         <p className={styles.sessionLine}>
           About the session on <strong>{sessionDate}</strong>.
