@@ -103,6 +103,12 @@ export function InterestForm({
       setMessage("Please fill in your name, phone and email.");
       return;
     }
+    // Bug-hunt B4.2: noValidate disables HTML5 email format checks. */
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      setStatus("error");
+      setMessage("Please enter a valid email address.");
+      return;
+    }
 
     try {
       const res = await fetch("/api/enquiry", {

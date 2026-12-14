@@ -103,6 +103,15 @@ export function ContactForm({
       setMessage("Please fill in your name, phone and email.");
       return;
     }
+    // Bug-hunt B4.2: noValidate on the <form> disables HTML5 email
+    // format checks, so "not-an-email" used to POST all the way to the
+    // server. Block it client-side. Pattern matches the HTML5 email
+    // production rule's practical subset (no spaces, one @, one dot).
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      setStatus("error");
+      setMessage("Please enter a valid email address.");
+      return;
+    }
     if (requireConsent && !data.get("consent")) {
       setStatus("error");
       setMessage("Please confirm you agree to be contacted about your enquiry.");
