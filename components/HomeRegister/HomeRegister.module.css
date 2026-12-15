@@ -61,7 +61,6 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-block: -14px;
   padding: 0 2px;
   font-weight: 600;
   color: var(--plum);
