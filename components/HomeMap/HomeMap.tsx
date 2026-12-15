@@ -330,7 +330,12 @@ export function HomeMap({ stats }: Props) {
         </ul>
       </div>
 
-      <StatsStrip stats={stats} values={statsValues} />
+      {/* Step 0 (16 Dec): wrap the StatsStrip so visibility is toggled
+         by one wrapper class instead of overriding `display` on the
+         component's internal grid. */}
+      <div className={styles.statsStripWrap}>
+        <StatsStrip stats={stats} values={statsValues} />
+      </div>
     </section>
   );
 }

@@ -172,10 +172,15 @@
 .swatchDot { background: var(--gold-deep); width: 8px; height: 8px; }
 .swatchHi { width: 20px; height: 10px; border-radius: 3px; background: rgba(110, 45, 121, .22); }
 
-/* StatsStrip is hidden on phone/tablet (the 3-stat phoneCard replaces it).
-   The selector targets the component's wrapper class — any class containing
-   "StatsStrip" is visible only ≥1100. */
-.section :global([class*="StatsStrip"]) { display: none; }
+/* Step 0 (16 Dec): the earlier `display: none` / `display: revert` rules
+   targeting `[class*="StatsStrip"]` inside the section collapsed the
+   StatsStrip's grid at ≥1100 (numbers stacked, labels overlapped). The
+   phone phoneCard already shows the three-stat summary; the StatsStrip
+   wrapper itself is now hidden on phone via a dedicated wrapper class
+   (.statsStripWrap) that HomeMap renders around the real StatsStrip,
+   so no CSS override touches the inner grid layout. */
+.statsStripWrap { display: block; }
+@media (max-width: 1099.98px) { .statsStripWrap { display: none; } }
 
 /* ------------- Laptop breakpoint flip ------------- */
 
@@ -192,7 +197,7 @@
     margin: 24px auto 0;
     max-width: 980px;
   }
-  .section :global([class*="StatsStrip"]) { display: revert; }
+  /* Laptop restores the strip via .statsStripWrap (see above). */
 }
 
 @media (min-width: 768px) and (max-width: 1099.98px) {
