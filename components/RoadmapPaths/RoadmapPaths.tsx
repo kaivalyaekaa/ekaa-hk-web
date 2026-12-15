@@ -433,6 +433,63 @@ function PathOne({ active }: { active: boolean }) {
           </span>
         </div>
 
+        {/* Phone-only row list, per docs/design/programmes-phone.html.
+            Replaces the phone canvas at <1,100 via CSS. Three cards
+            linked by short gold tick dividers: ICH → Born Again →
+            TASSO with pills "Start here" / "Next step" / "Post Graduate
+            Diploma". */}
+        <div className={styles.phoneRows}>
+          <p className={styles.phoneLead}>
+            Integrated Clinical Hypnotherapy is the full career path to
+            certification. Born Again follows it. TASSO is a separate
+            Post Graduate Diploma.
+          </p>
+          <Link href="/hypnotherapy" className={`${styles.phoneRow} ${styles.phoneRowGold}`}>
+            <span aria-hidden="true" className={`${styles.phoneMed} ${styles.phoneMedGold}`}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6E2D79" strokeWidth="1.6" strokeLinecap="round"><path d="M12 12c0-1.1.9-2 2-2a3 3 0 0 1 0 6 5 5 0 0 1-5-5 7 7 0 0 1 7-7 9 9 0 0 1 9 9" /></svg>
+            </span>
+            <span className={styles.phoneRowText}>
+              <span className={`${styles.phonePill} ${styles.phonePillGold}`}>Start here</span>
+              <b className={styles.phoneRowTitle}>Integrated Clinical Hypnotherapy</b>
+              <span className={styles.phoneRowMeta}>Levels 1 to 5 · 26 days · Certification</span>
+            </span>
+            <span aria-hidden="true" className={styles.phoneChev}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+            </span>
+          </Link>
+          <span aria-hidden="true" className={styles.phoneTick} />
+          <Link href="/born-again" className={styles.phoneRow}>
+            <span aria-hidden="true" className={`${styles.phoneMed} ${styles.phoneMedPlum}`}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6E2D79" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21v-9" /><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z" /><path d="M12 12c0-4-3-7-7-7 0 4 3 7 7 7z" /></svg>
+            </span>
+            <span className={styles.phoneRowText}>
+              <span className={`${styles.phonePill} ${styles.phonePillPlum}`}>Next step</span>
+              <b className={styles.phoneRowTitle}>Born Again</b>
+              <span className={styles.phoneRowMeta}>Inner child healing · 7 days</span>
+            </span>
+            <span aria-hidden="true" className={styles.phoneChev}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+            </span>
+          </Link>
+          <span aria-hidden="true" className={styles.phoneTick} />
+          <Link href="/tasso" className={styles.phoneRow}>
+            <span aria-hidden="true" className={styles.phoneMed}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6E2D79" strokeWidth="1.6" strokeLinecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" /><path d="M3 4v4h4" /><path d="M12 8v4l3 2" /></svg>
+            </span>
+            <span className={styles.phoneRowText}>
+              <span className={`${styles.phonePill} ${styles.phonePillGold}`}>Post Graduate Diploma</span>
+              <b className={styles.phoneRowTitle}>TASSO</b>
+              <span className={styles.phoneRowMeta}>Transpersonal Regression Therapy · 6 modules · 1.5 years</span>
+            </span>
+            <span aria-hidden="true" className={styles.phoneChev}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+            </span>
+          </Link>
+          <Link href="/hypnotherapy" className={`btn--p3 ${styles.phoneCta}`}>
+            Start with Hypnotherapy →
+          </Link>
+        </div>
+
         {/* CTA layout mirrors #heal's: one outline button + a line of
            text with an inline link beside it, left-aligned on laptop.
            The previous pair of centred buttons sat on top of the TASSO
@@ -630,6 +687,38 @@ function PathTwo({ active }: { active: boolean }) {
             <span className={styles.labelSub}>Family Constellation and more</span>
             <Link href="/workshops" className={styles.labelLink}>See all →</Link>
           </span>
+        </div>
+
+        {/* Phone-only row list for Path Two — DECODE + Workshops. */}
+        <div className={styles.phoneRows}>
+          <p className={styles.phoneLead}>
+            For your own healing. These do not certify you as a therapist.
+          </p>
+          <Link href="/decode" className={`${styles.phoneRow} ${styles.phoneRowRose}`}>
+            <span aria-hidden="true" className={`${styles.phoneMed} ${styles.phoneMedRose}`}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A84B45" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 4.5-4 8-8 11z" /><path d="M12 7.5V21" /></svg>
+            </span>
+            <span className={styles.phoneRowText}>
+              <span className={`${styles.phonePill} ${styles.phonePillRose}`}>Free · start here</span>
+              <b className={styles.phoneRowTitle}>DECODE</b>
+              <span className={styles.phoneRowMeta}>The science of the subconscious, for self-healing</span>
+            </span>
+            <span aria-hidden="true" className={styles.phoneChev}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+            </span>
+          </Link>
+          <Link href="/workshops" className={styles.phoneRow}>
+            <span aria-hidden="true" className={`${styles.phoneMed} ${styles.phoneMedRose}`}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A84B45" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2" /></svg>
+            </span>
+            <span className={styles.phoneRowText}>
+              <b className={styles.phoneRowTitle}>Workshops &amp; retreats</b>
+              <span className={styles.phoneRowMeta}>Family Constellation, Hidden Colors, The Quest and more</span>
+            </span>
+            <span aria-hidden="true" className={styles.phoneChev}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+            </span>
+          </Link>
         </div>
 
         <div className={styles.pathCta}>

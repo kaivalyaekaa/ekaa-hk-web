@@ -261,6 +261,123 @@
 /* phone canvases: 346 wide ratios */
 .canvasP1Phone { aspect-ratio: 346 / 540; max-width: 346px; }
 .canvasP2Phone { aspect-ratio: 346 / 424; max-width: 346px; }
+
+/* Step 3 (14 Dec rebuild): phone switches from the SVG canvas to a
+   plain row list per docs/design/programmes-phone.html. The canvases
+   above are hidden <1,100; the list is visible only there. */
+@media (max-width: 1099.98px) {
+  .canvasP1Phone, .canvasP2Phone { display: none; }
+  /* The old phone CTA block ("Start with Hypnotherapy" outline +
+     inline TASSO note, and "See free DECODE sessions" on path two)
+     is replaced on phone by the single .phoneCta button inside the
+     Path One list. Path Two's phone layout ends at the rows. */
+  .pathCta { display: none; }
+}
+.phoneRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 8px;
+  text-align: left;
+}
+@media (min-width: 1100px) { .phoneRows { display: none; } }
+
+.phoneLead {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--secondary-strong);
+}
+
+.phoneRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(106, 29, 4, .12);
+  text-decoration: none;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.phoneRowGold {
+  border-color: var(--gold);
+  background: linear-gradient(160deg, var(--tint-plum) 0%, #fff 70%);
+}
+.phoneRowRose {
+  border-color: #D36C67;
+  background: linear-gradient(160deg, var(--rose-tint) 0%, #fff 70%);
+}
+
+.phoneMed {
+  flex: none;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.phoneMedGold { box-shadow: 0 0 0 4px rgba(201, 168, 120, .18); }
+.phoneMedPlum { border-color: var(--plum); }
+.phoneMedRose { border-color: #D36C67; }
+
+.phoneRowText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.phonePill {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+}
+.phonePillGold { background: #E3C99A; color: var(--hull); }
+.phonePillPlum { background: var(--tint-plum); color: var(--plum); }
+.phonePillRose { background: var(--rose-tint); color: var(--sail-deep); }
+
+.phoneRowTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--plum-deep);
+  line-height: 1.15;
+}
+
+.phoneRowMeta {
+  font-size: 13px;
+  color: var(--secondary-strong);
+}
+
+.phoneChev {
+  flex: none;
+  width: 20px; height: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Short gold tick between rows 1-2 and 2-3 of Path One. */
+.phoneTick {
+  width: 2px;
+  height: 14px;
+  background: var(--gold);
+  margin-left: 39px;
+}
+
+.phoneCta {
+  margin-top: 8px;
+  align-self: stretch;
+}
 /* laptop canvases: Part 4 §B §1 — shrink max-width 1160 → 900 and cut
    margin-top 56 → 30. Aspect-ratio keeps the viewBox denominators intact
    (viewBox stays 0 0 1160 520 etc) so the whole composition scales
