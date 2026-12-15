@@ -223,6 +223,10 @@ function PathOne({ active }: { active: boolean }) {
       aria-labelledby="path1-h"
       ref={ref}
     >
+      {/* Secondary anchor so Home's phone tap-rows (step 2 of the 14 Dec
+         rebuild) can link to /programmes#path-one and land on the
+         Become-a-therapist section regardless of this element's primary id. */}
+      <span id="path-one" aria-hidden="true" />
       <OrnamentLeft variant="gold" />
       <div className={styles.pathInner}>
         <p className={styles.pathEyebrow}>
@@ -456,6 +460,8 @@ function PathTwo({ active }: { active: boolean }) {
       aria-labelledby="path2-h"
       ref={ref}
     >
+      {/* See PathOne — secondary anchor for /programmes#path-two deep-link. */}
+      <span id="path-two" aria-hidden="true" />
       <OrnamentRight variant="rose" />
       <div className={styles.pathInner}>
         <p className={`${styles.pathEyebrow} ${styles.pathEyebrowHeal}`}>

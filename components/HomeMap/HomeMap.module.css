@@ -1,10 +1,113 @@
+/* Home — EKAA around the world.
+   Phone/tablet: compact 190px card with a faded map behind and three
+   stats inline.
+   Laptop (≥1100): full interactive map + heading + legend + StatsStrip.
+   docs/design/home-phone.html + docs/design/home-laptop.html #about. */
+
 .section {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 56px 22px 0;
+  padding: 14px 16px 0;
 }
 
-.head { text-align: center; }
+/* ------------- Phone/tablet compact card ------------- */
+
+.phoneCard {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--gold);
+  background: var(--paper);
+  height: 190px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.phoneCardMap {
+  position: absolute;
+  left: -10%; top: 0;
+  width: 120%; height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+  opacity: .75;
+}
+
+.phoneCardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--paper) 0%, rgba(251, 247, 238, .85) 45%, rgba(251, 247, 238, .2) 100%);
+}
+
+.phoneCardPulse {
+  position: absolute;
+  left: 84%; top: 46%;
+  width: 22px; height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 2px solid var(--plum);
+  animation: map-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+.phoneCardMarker {
+  position: absolute;
+  left: 84%; top: 46%;
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--plum-deep);
+  border: 2px solid #fff;
+}
+
+.phoneCardBody {
+  position: relative;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.phoneCardEyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--sail-deep);
+}
+
+.phoneCardStats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 4px 18px;
+  justify-content: start;
+}
+.phoneCardNum {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  color: var(--plum);
+  line-height: 1;
+}
+.phoneCardLabel {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--secondary-strong);
+}
+
+.phoneCardCta {
+  font-size: 13px;
+  color: var(--plum-deep);
+  font-weight: 600;
+}
+
+/* ------------- Laptop-only full map ------------- */
+
+.head { display: none; }
 
 .heading {
   margin: 10px 0 0;
@@ -16,18 +119,6 @@
 }
 .headingItalic { font-style: italic; color: var(--plum); }
 
-.mapWrap {
-  position: relative;
-  margin: 24px auto 0;
-  max-width: 980px;
-}
-
-.map {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .sub {
   margin: 10px 0 0;
   font-size: 16px;
@@ -35,7 +126,13 @@
   color: var(--secondary-strong);
 }
 
-/* ------------- Pulse rings on HK, India, USA (approved 14 Dec 2026) --- */
+.mapWrap { display: none; }
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .pulse {
   position: absolute;
@@ -55,7 +152,7 @@
 .pulseIn { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: .9s; }
 .pulseUs { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: 1.6s; }
 @media (prefers-reduced-motion: reduce) {
-  .pulse { animation: none; opacity: 0; }
+  .pulse, .phoneCardPulse { animation: none; opacity: 0; }
 }
 
 .legend {
@@ -75,9 +172,29 @@
 .swatchDot { background: var(--gold-deep); width: 8px; height: 8px; }
 .swatchHi { width: 20px; height: 10px; border-radius: 3px; background: rgba(110, 45, 121, .22); }
 
-/* `.stats` / `.statRow` / `.statNum` / `.statLabel` moved to
-   components/StatsStrip/StatsStrip.module.css. */
+/* StatsStrip is hidden on phone/tablet (the 3-stat phoneCard replaces it).
+   The selector targets the component's wrapper class — any class containing
+   "StatsStrip" is visible only ≥1100. */
+.section :global([class*="StatsStrip"]) { display: none; }
+
+/* ------------- Laptop breakpoint flip ------------- */
 
 @media (min-width: 1100px) {
   .section { padding: 72px 40px 0; }
+  .phoneCard { display: none; }
+  .head {
+    display: block;
+    text-align: center;
+  }
+  .mapWrap {
+    display: block;
+    position: relative;
+    margin: 24px auto 0;
+    max-width: 980px;
+  }
+  .section :global([class*="StatsStrip"]) { display: revert; }
+}
+
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .section { max-width: 720px; }
 }

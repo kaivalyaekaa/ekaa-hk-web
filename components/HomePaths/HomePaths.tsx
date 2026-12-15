@@ -101,11 +101,12 @@ export function HomePaths() {
           </article>
         </div>
 
-        {/* Phone/tablet: two 72px tap rows. Same links as the laptop cards
-            but collapsed to a single action per row. */}
+        {/* Phone/tablet: two 72px tap rows. Deep-link into /programmes
+            path-one / path-two anchors — the phone /programmes page
+            (step 3) scrolls to those sections. */}
         <ul className={styles.rows} aria-label="Two paths">
           <li>
-            <Link href="/hypnotherapy" className={`${styles.row} ${styles.rowGold}`}>
+            <Link href="/programmes#path-one" className={`${styles.row} ${styles.rowGold}`}>
               <span aria-hidden="true" className={`${styles.rowMed} ${styles.rowMedGold}`}><IconSpiral /></span>
               <span className={styles.rowText}>
                 <b className={styles.rowTitle}>Become a therapist</b>
@@ -117,7 +118,7 @@ export function HomePaths() {
             </Link>
           </li>
           <li>
-            <Link href="/decode" className={`${styles.row} ${styles.rowRose}`}>
+            <Link href="/programmes#path-two" className={`${styles.row} ${styles.rowRose}`}>
               <span aria-hidden="true" className={`${styles.rowMed} ${styles.rowMedRose}`}><IconHeartLeaf /></span>
               <span className={styles.rowText}>
                 <b className={styles.rowTitle}>Heal yourself</b>

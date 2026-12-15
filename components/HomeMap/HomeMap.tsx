@@ -165,6 +165,33 @@ export function HomeMap({ stats }: Props) {
       className={styles.section}
       aria-labelledby="world-h"
     >
+      {/* Phone/tablet compact card — 190px, world-light.svg faded behind
+         a cream gradient, 3 stats and the "Now reaching Hong Kong →"
+         link. Hidden ≥1100px; the full map below takes over. */}
+      <a href="/about#presence" className={styles.phoneCard} aria-label="EKAA around the world">
+        <img
+          src="/assets/media/world-light.svg"
+          alt=""
+          className={styles.phoneCardMap}
+          aria-hidden="true"
+        />
+        <div aria-hidden="true" className={styles.phoneCardOverlay} />
+        <span aria-hidden="true" className={styles.phoneCardPulse} />
+        <span aria-hidden="true" className={styles.phoneCardMarker} />
+        <div className={styles.phoneCardBody}>
+          <p className={styles.phoneCardEyebrow}>EKAA around the world</p>
+          <div className={styles.phoneCardStats}>
+            <b className={styles.phoneCardNum}>{stats.country ?? ""}</b>
+            <b className={styles.phoneCardNum}>{stats.city ?? ""}</b>
+            <b className={styles.phoneCardNum}>{stats.therapists ?? ""}</b>
+            <span className={styles.phoneCardLabel}>Countries</span>
+            <span className={styles.phoneCardLabel}>Cities</span>
+            <span className={styles.phoneCardLabel}>Therapists</span>
+          </div>
+          <span className={styles.phoneCardCta}>Now reaching Hong Kong →</span>
+        </div>
+      </a>
+
       <div className={styles.head}>
         <p className="eyebrow-p3">EKAA around the world</p>
         <h2 id="world-h" className={styles.heading}>

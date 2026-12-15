@@ -26,7 +26,10 @@ export function HomeHero() {
         <h1 id="home-h1" className={styles.title}>
           EKAA <span className={styles.titleItalic}>Hong Kong</span>
         </h1>
-        <p className={styles.lead}>
+        <p className={`${styles.lead} ${styles.leadShort}`}>
+          Hypnotherapy, DECODE, TASSO and workshops.
+        </p>
+        <p className={`${styles.lead} ${styles.leadLong}`}>
           Integrated Clinical Hypnotherapy, DECODE, TASSO and experiential
           workshops, now in Hong Kong.
         </p>
@@ -34,7 +37,9 @@ export function HomeHero() {
           <Link href="#register" data-open-register className="btn--p3">
             Register your interest
           </Link>
-          <Link href="/programmes" className="btn--p3-out">Explore programmes</Link>
+          <Link href="/programmes" className={`btn--p3-out ${styles.secondaryCta}`}>
+            Explore programmes
+          </Link>
         </div>
       </div>
     </section>

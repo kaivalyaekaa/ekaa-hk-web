@@ -1,44 +1,44 @@
+/* Home hero — phone (<1100px) is a 300px banner-and-text block, laptop
+   (≥1100px) keeps the ≥540px full hero. docs/design/home-phone.html hero
+   + docs/design/home-laptop.html #top. */
+
 .hero {
   position: relative;
-  min-height: clamp(420px, 60vw, 540px);
+  height: 300px;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
 }
 
-.banner { object-fit: cover; object-position: right center; }
+.banner { object-fit: cover; object-position: 70% center; }
 
 .overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
-    var(--paper) 0%,
-    rgba(251, 247, 238, .82) 28%,
-    rgba(251, 247, 238, 0) 52%
+    180deg,
+    rgba(251, 247, 238, .2) 0%,
+    rgba(251, 247, 238, .92) 55%,
+    var(--paper) 100%
   );
 }
 
-/* Phone: banner is top, text below. The bottom gradient fades into paper
-   so the text column reads cleanly. */
-.bottomFade {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 48%;
-  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 0%, var(--paper) 100%);
-}
+.bottomFade { display: none; }
 
 .inner {
   position: relative;
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 56px 22px;
+  padding: 0 20px 18px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .eyebrow {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .14em;
@@ -49,10 +49,7 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  /* Hero-title sizes cut 30% from the reference to feel right at 125%
-     display scaling (Kaivalya review 2026-12-08). Previously
-     clamp(44px, 9vw, 80px). */
-  font-size: clamp(31px, 6.3vw, 56px);
+  font-size: 34px;
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -.02em;
@@ -61,22 +58,62 @@
 .titleItalic { font-style: italic; color: var(--plum); }
 
 .lead {
-  margin: 20px 0 0;
-  max-width: 40ch;
-  font-size: clamp(16px, 2.4vw, 20.5px);
-  line-height: 1.6;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
   color: var(--secondary-strong);
 }
+.leadShort { display: block; }
+.leadLong { display: none; }
 
 .actions {
-  margin-top: 30px;
+  margin-top: 4px;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
+  align-items: center;
 }
 
+.secondaryCta { display: none; }
+
+/* ------------- Tablet (768–1099): match phone layout but max-width 720 ---- */
+
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .hero { height: 340px; }
+  .inner { max-width: 720px; padding: 0 22px 22px; }
+}
+
+/* ------------- Laptop (≥1100px): full hero + both CTAs + long lead ------- */
+
 @media (min-width: 1100px) {
-  .hero { min-height: 540px; }
-  .inner { padding: 56px 40px; }
-  .bottomFade { display: none; }
+  .hero {
+    height: auto;
+    min-height: 540px;
+    align-items: center;
+  }
+  .banner { object-position: right center; }
+  .overlay {
+    background: linear-gradient(
+      90deg,
+      var(--paper) 0%,
+      rgba(251, 247, 238, .82) 28%,
+      rgba(251, 247, 238, 0) 52%
+    );
+  }
+  .inner { padding: 56px 40px; gap: 0; align-items: flex-start; }
+  .eyebrow { margin-bottom: 12px; }
+  .title {
+    font-size: clamp(42px, 5vw, 60px);
+    line-height: 1.02;
+  }
+  .lead {
+    margin: 20px 0 0;
+    max-width: 40ch;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  .leadShort { display: none; }
+  .leadLong { display: block; }
+  .actions { margin-top: 30px; gap: 14px; }
+  .secondaryCta { display: inline-flex; }
 }

@@ -34,7 +34,11 @@ export function HomeTherapistFounder({ videoUrl }: { videoUrl?: string }) {
         </svg>
         <p className={styles.eyebrow}>HEAL</p>
         <h3 className={styles.cardTitle}>Looking for a therapist?</h3>
-        <p className={styles.cardLead}>
+        {/* Phone: short one-liner. Laptop: full lead with max-width 36ch. */}
+        <p className={`${styles.cardLead} ${styles.cardLeadShort}`}>
+          We&rsquo;ll point you to the right person.
+        </p>
+        <p className={`${styles.cardLead} ${styles.cardLeadLong}`}>
           Do you feel it would be good to take some help? Tell us a little
           about where you are and we will point you to the right person.
         </p>
@@ -69,7 +73,7 @@ export function HomeTherapistFounder({ videoUrl }: { videoUrl?: string }) {
         <div className={styles.founderBody}>
           <p className={`${styles.eyebrow} ${styles.eyebrowGold}`}>Welcome to EKAA</p>
           <h3 className={styles.cardTitle}>A word from our founder</h3>
-          <p className={styles.cardLead}>
+          <p className={`${styles.cardLead} ${styles.founderLeadLaptop}`}>
             Yuvraj Kapadia, Founder-Director, on what EKAA brings to Hong Kong.
           </p>
           <button

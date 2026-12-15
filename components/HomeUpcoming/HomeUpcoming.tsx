@@ -78,9 +78,10 @@ export function HomeUpcoming({ insightIssue }: { insightIssue?: InsightIssue }) 
       {/* Phone/tablet — horizontal snap row */}
       <div className={styles.phoneHead}>
         <p className={styles.eyebrow}>Upcoming &amp; news</p>
+        <Link href="/schedule" className={styles.seeAll}>See all →</Link>
       </div>
       <div className={styles.snap}>
-        <Link href="#register" data-open-register className={`${styles.tile} ${styles.tileRegister}`}>
+        <Link href="/schedule" className={`${styles.tile} ${styles.tileRegister}`}>
           <p className={styles.eyebrow}>Upcoming Programs</p>
           <b className={styles.tileHead}>Hong Kong dates will be announced here.</b>
           <span className={styles.tileMeta}>Register and we will write to you first.</span>

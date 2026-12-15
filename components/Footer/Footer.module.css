@@ -18,6 +18,12 @@
   border-top: 1px solid var(--gold);
 }
 
+/* Approved 14 Dec 2026: phone footer is short. Hide the artwork band
+   (logo + socials) and keep only email + copyright + legal. */
+@media (max-width: 1023.98px) {
+  .bandLight { display: none; }
+}
+
 .bandImg { object-fit: cover; object-position: right center; }
 
 .bandOverlay {

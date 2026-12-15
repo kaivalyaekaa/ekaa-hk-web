@@ -1,45 +1,30 @@
-/* Home — Two paths section (approved 14 Dec 2026).
-   Laptop: two cards side by side with a mandala behind + dashed flow line.
-   Phone/tablet: two 72px tap rows. Docs/design/home-laptop.html #paths +
-   docs/design/home-phone.html. */
+/* Home — Two paths.
+   Phone/tablet: two 72px tap rows, no mandala, no section heading.
+   Laptop (≥1100px): two cards + rotating mandala + flow thread.
+   docs/design/home-phone.html + docs/design/home-laptop.html #paths */
+
+/* ------------- Phone/tablet base ------------- */
 
 .section {
   position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--paper) 0%, #F6EDF1 100%);
+  background: var(--paper);
 }
 
-.mandala {
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 760px;
-  height: 760px;
-  margin: -380px 0 0 -380px;
-  opacity: .14;
-  animation: paths-spin 120s linear infinite;
-  transform-origin: 50% 50%;
-  pointer-events: none;
-}
-@keyframes paths-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .mandala { animation: none; }
-  .thread path { animation: none; }
-}
+/* Mandala hidden on phone; it is a laptop-only accent. */
+.mandala { display: none; }
 
 .inner {
   position: relative;
-  max-width: 1240px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 44px 22px;
+  padding: 14px 16px 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  align-items: center;
-  text-align: center;
+  gap: 10px;
 }
 
-.head { display: flex; flex-direction: column; gap: 12px; max-width: 640px; }
+.head { display: none; }
 
 .eyebrow {
   margin: 0;
@@ -53,7 +38,7 @@
 .heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(26px, 5vw, 40px);
+  font-size: 40px;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -.02em;
@@ -62,20 +47,93 @@
 
 .lead {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.6;
   color: var(--secondary-strong);
 }
 
-/* ------------- Laptop/tablet: cards + flow thread ------------- */
-
+/* Cards are laptop-only. Hide on phone so the page doesn't carry an
+   empty slot below the rows. */
 .cards { display: none; }
+
+/* ------------- Phone/tablet rows ------------- */
+
+.rows {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(106, 29, 4, .12);
+  text-decoration: none;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+.rowGold { border-color: var(--gold); }
+.rowRose { border-color: #D36C67; }
+
+.rowMed {
+  flex: none;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rowMed svg { width: 24px; height: 24px; }
+.rowMedGold { background: var(--tint-plum); border: 1px solid var(--gold); }
+.rowMedRose { background: var(--rose-tint); border: 1px solid #D36C67; }
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rowTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--plum-deep);
+  line-height: 1.2;
+}
+.rowMeta {
+  font-size: 13.5px;
+  color: var(--secondary-strong);
+}
+
+.chevron {
+  flex: none;
+  width: 20px; height: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ------------- Laptop-only cards + mandala + flow thread ------------- */
+
 .thread { position: absolute; left: 0; right: 0; top: 56px; width: 100%; height: 60px; }
 .thread path {
   stroke-dasharray: 6 8;
   animation: paths-flow 3s linear infinite;
 }
 @keyframes paths-flow { to { stroke-dashoffset: -56; } }
+@media (prefers-reduced-motion: reduce) {
+  .thread path { animation: none; }
+  .mandala { animation: none; }
+}
 
 .card {
   position: relative;
@@ -161,79 +219,39 @@
   color: var(--ink);
 }
 
-/* ------------- Phone/tablet: 72px tap rows ------------- */
-
-.rows {
-  width: 100%;
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 72px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: #fff;
-  border: 1px solid rgba(106, 29, 4, .12);
-  text-decoration: none;
-  color: var(--ink);
-  box-sizing: border-box;
-}
-.rowGold { border-color: var(--gold); }
-.rowRose { border-color: #D36C67; }
-
-.rowMed {
-  flex: none;
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  background: var(--tint-plum);
-  border: 1px solid var(--gold);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.rowMed svg { width: 24px; height: 24px; }
-.rowMedGold { background: var(--tint-plum); border-color: var(--gold); }
-.rowMedRose { background: var(--rose-tint); border-color: #D36C67; }
-
-.rowText {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.rowTitle {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  color: var(--plum-deep);
-  line-height: 1.2;
-}
-.rowMeta {
-  font-size: 13.5px;
-  color: var(--secondary-strong);
-}
-
-.chevron {
-  flex: none;
-  width: 20px; height: 20px;
-  display: inline-flex;
-  align-items: center;
-}
-
-/* ------------- Breakpoint flip ------------- */
+/* ------------- Laptop breakpoint flip ------------- */
 
 @media (min-width: 1100px) {
-  .section { padding: 0; }
-  .inner { padding: 96px 40px; gap: 40px; }
+  .section {
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--paper) 0%, #F6EDF1 100%);
+  }
+  .mandala {
+    display: block;
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 760px;
+    height: 760px;
+    margin: -380px 0 0 -380px;
+    opacity: .14;
+    animation: paths-spin 120s linear infinite;
+    transform-origin: 50% 50%;
+    pointer-events: none;
+  }
+  @keyframes paths-spin { to { transform: rotate(360deg); } }
+  .inner {
+    max-width: 1240px;
+    padding: 96px 40px;
+    gap: 40px;
+    align-items: center;
+    text-align: center;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+  }
   .rows { display: none; }
   .cards {
     position: relative;
@@ -243,5 +261,6 @@
     width: 100%;
     text-align: left;
   }
+  .heading { font-size: clamp(28px, 5vw, 40px); }
   .lead { font-size: 18px; }
 }

@@ -36,15 +36,37 @@
 
 .lap { display: none; }
 
-.phoneHead { padding: 22px 16px 0; }
+.phoneHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 16px 0;
+  max-width: 720px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -14px;
+  padding: 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: none;
+}
 
 .snap {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   padding: 10px 16px 14px;
+  margin: 0 auto;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  max-width: 720px;
+  box-sizing: border-box;
 }
 
 .tile {
