@@ -26,24 +26,24 @@
 }
 
 /* Phone (and tablet, since <1,100 uses the phone layout): horizontal snap
-   row of 240px cards with a peek of the next one. */
+   row with a clear 20 px gutter on both ends and a slice of the next card
+   visible. Card width 300 at 390, 320 from 768 (tablet). */
 .row {
   display: flex;
   gap: 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 10px 4px 10px;
+  scroll-padding-left: 20px;
+  padding: 10px 20px;
   margin: 0 -20px;
-  padding-left: 20px;
-  padding-right: 20px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
-.row::-webkit-scrollbar { display: none; }
+.row::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
 .card {
   flex: none;
-  width: 240px;
+  width: 300px;
   background: rgba(255, 255, 255, .65);
   border: 1px solid var(--hairline);
   border-radius: 18px;
@@ -51,6 +51,9 @@
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
+}
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .card { width: 320px; }
 }
 
 /* Three different tinted fields behind the monogram / behind the photo, so
@@ -109,7 +112,8 @@
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  /* --sail-deep (A84B45) → 6.25:1 on near-white; --gold-deep was 2.69. */
+  color: var(--sail-deep);
 }
 
 .teaser {
@@ -240,7 +244,7 @@
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  color: var(--sail-deep);
 }
 
 .closeBtn {

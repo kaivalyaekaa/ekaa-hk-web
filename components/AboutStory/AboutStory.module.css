@@ -75,7 +75,9 @@
 .quote {
   margin: 0;
   position: relative;
-  padding: 16px 18px;
+  /* Reserve 44 px on the left so the decorative mark has its own column
+     and never intersects the quote body on phone / tablet. */
+  padding: 16px 18px 16px 44px;
   border-radius: 18px;
   background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%);
   border: 1px solid rgba(184, 146, 90, .45);
@@ -86,12 +88,13 @@
 
 .quoteMark {
   position: absolute;
-  left: 16px;
-  top: 2px;
+  left: 12px;
+  top: 8px;
   font-family: var(--font-display);
-  font-size: 80px;
+  font-size: 56px;
   line-height: 1;
-  color: rgba(201, 168, 120, .45);
+  color: var(--gold-deep);
+  opacity: .35;
   pointer-events: none;
 }
 
@@ -131,7 +134,7 @@
     border-radius: 24px;
     gap: 14px;
   }
-  .quoteMark { left: 22px; top: 6px; font-size: 110px; }
+  .quoteMark { left: 22px; top: 6px; font-size: 110px; color: rgba(201, 168, 120, .45); opacity: 1; }
   .quoteBody { font-size: 25px; line-height: 1.35; }
   .quoteCap { font-size: 14px; }
 }
