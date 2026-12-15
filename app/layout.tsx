@@ -40,13 +40,17 @@ export const metadata: Metadata = {
     icon: "/assets/media/favicon-32.png",
     apple: "/assets/media/apple-touch-icon.png",
   },
+  manifest: "/manifest.webmanifest",
 };
 
+// Step 5 (14 Dec rebuild): theme-color is now plum. Devices that honour
+// Add-to-Home-Screen read theme_color from the manifest; browsers also
+// use <meta name="theme-color"> for the address-bar tint.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FBF7EE",
+  themeColor: "#6E2D79",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
