@@ -6,8 +6,10 @@ import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { StatsStrip } from "@/components/StatsStrip/StatsStrip";
+import { AboutStory } from "@/components/AboutStory/AboutStory";
+import { AboutDirectors } from "@/components/AboutDirectors/AboutDirectors";
 import { about } from "@/content/about";
-import { isPagePublished, siteSettings } from "@/lib/content";
+import { siteSettings } from "@/lib/content";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -24,13 +26,13 @@ export const metadata: Metadata = {
   },
 };
 
-// Part 4 §E: every director rendered identically (same heading level, same
-// layout, same spacing). Yuvraj's existing yuvraj-kapadia photo is not
-// surfaced here until Abhishek + Priya portraits ship — see docs/
-// PART4_QUESTIONS.md Q2. Unequal treatment is not acceptable.
+// Approved design 15 Dec 2026 — docs/design/about-laptop.html and
+// docs/design/about-phone.html. Tablet (768-1,099) uses the phone layout
+// inside a 720px centred column. All copy comes from content/about.ts
+// unchanged; the component maps paragraphs 1-4 into: hero lead, quote card,
+// two "Our story" paragraphs behind a tap-to-open on phone / inline on
+// laptop, and the presence sentence under the body.
 export default function AboutPage() {
-  const showFranchiseeTeaser = isPagePublished("franchisees");
-
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -40,124 +42,129 @@ export default function AboutPage() {
     sameAs: [siteSettings.socials.fb, siteSettings.socials.ig, siteSettings.socials.in].filter(Boolean),
   };
 
+  const [p1, p2, p3, p4] = about.whoWeAre;
+
   return (
     <>
       <Header />
-      <main id="main">
+      <main id="main" className={styles.page}>
+        {/* Hero — banner behind, gradient scrim, eyebrow + h1. */}
         <section className={styles.hero} aria-labelledby="about-h1">
-          <p className="eyebrow-p3">About EKAA</p>
-          <h1 id="about-h1" className={styles.title}>About <span className={styles.titleItalic}>EKAA</span></h1>
-          {/* Hero lead removed — it was the vision sentence verbatim, and
-             the Vision block below printed the same sentence a second
-             time. "Who we are" opens the page instead. */}
+          <Image
+            src="/assets/media/hk-banner-1000.webp"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1100px) 100vw, 100vw"
+            className={styles.heroImg}
+          />
+          <div aria-hidden="true" className={styles.heroScrim} />
+          <div className={styles.heroInner}>
+            <p className={`eyebrow-p3 ${styles.heroEyebrow}`}>About EKAA</p>
+            <h1 id="about-h1" className={styles.heroH1}>
+              An institute of Integrated Clinical <em className={styles.heroItalic}>Hypnotherapy</em>
+            </h1>
+          </div>
         </section>
 
-        {about.whoWeAre.length > 0 && (
-          <section id="who-we-are" className={styles.wwaSection} aria-labelledby="wwa-h">
-            <div className={styles.sectionHead}>
-              <p className="eyebrow-p3">About the institute</p>
-              <h2 id="wwa-h" className={styles.sectionTitle}>Who we <span className={styles.titleItalic}>are</span></h2>
-            </div>
-            <div className={styles.wwaBody}>
-              {about.whoWeAre.map((p, i) => (
-                <p key={i} className={styles.wwaPara}>{p}</p>
-              ))}
-            </div>
-          </section>
-        )}
+        {/* Who we are — text col + quote card (laptop); lead + quote + toggle (phone). */}
+        <section className={styles.wwaSection} aria-labelledby="wwa-h">
+          <div className={styles.sectionHead}>
+            <p className="eyebrow-p3">Who we are</p>
+            <h2 id="wwa-h" className={styles.sectionH2}>Previously CHII. Shaped by three directors.</h2>
+          </div>
+          <AboutStory
+            lead={p1}
+            storyA={p2}
+            quote={p3}
+            storyB={p4}
+            presence={about.presence}
+          />
+        </section>
 
-        <section id="vision-mission" className={styles.vmSection} aria-labelledby="vm-h">
+        {/* Vision + Mission — two tinted cards with a round icon. */}
+        <section className={styles.vmSection} aria-labelledby="vm-h">
           <h2 id="vm-h" className="sr-only">Vision and Mission</h2>
           <div className={styles.vmGrid}>
-            <div className={styles.vmBlock}>
-              <p className={styles.vmLabel}>Vision</p>
-              <p className={styles.vmText}>{about.vision}</p>
-            </div>
-            <div className={styles.vmBlock}>
-              <p className={styles.vmLabel}>Mission</p>
-              <p className={styles.vmText}>{about.mission}</p>
-            </div>
+            <article className={`${styles.vmCard} ${styles.vmCardV}`}>
+              <span aria-hidden="true" className={`${styles.vmIcon} ${styles.vmIconV}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+              <div className={styles.vmBody}>
+                <p className="eyebrow-p3">Vision</p>
+                <p className={styles.vmText}>{about.vision}</p>
+              </div>
+            </article>
+            <article className={`${styles.vmCard} ${styles.vmCardM}`}>
+              <span aria-hidden="true" className={`${styles.vmIcon} ${styles.vmIconM}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="1.5" />
+                </svg>
+              </span>
+              <div className={styles.vmBody}>
+                <p className="eyebrow-p3">Mission</p>
+                <p className={styles.vmText}>{about.mission}</p>
+              </div>
+            </article>
           </div>
         </section>
 
-        {about.presence && (
-          <section id="presence" className={styles.presenceSection} aria-labelledby="pres-h">
-            <div className={styles.sectionHead}>
-              <p className="eyebrow-p3">Reach</p>
-              <h2 id="pres-h" className={styles.sectionTitle}>Our <span className={styles.titleItalic}>presence</span></h2>
-            </div>
-            <StatsStrip stats={siteSettings.stats} />
-            <p className={styles.presenceLine}>{about.presence}</p>
-          </section>
-        )}
-
-        <section id="directors" className={styles.directorsSection} aria-labelledby="dir-h">
-          <div className={styles.sectionHead}>
-            <p className="eyebrow-p3">Leadership</p>
-            <h2 id="dir-h" className={styles.sectionTitle}>Meet our <span className={styles.titleItalic}>directors</span></h2>
-          </div>
-          <div className={styles.directorsGrid}>
-            {about.directors.map((d) => (
-              <article key={d.id} className={styles.director}>
-                <p className={styles.directorRole}>{d.role}</p>
-                <h3 className={styles.directorName}>{d.name}</h3>
-                {d.paragraphs.map((p, i) => (
-                  <p key={i} className={styles.directorBio}>{p}</p>
-                ))}
-              </article>
-            ))}
-          </div>
+        {/* Six-number band — reuses the existing StatsStrip component. */}
+        <section className={styles.statsSection} aria-label="EKAA by the numbers">
+          <StatsStrip stats={siteSettings.stats} />
         </section>
 
-        {showFranchiseeTeaser && (
-          <aside className={styles.franchiseeTeaser}>
-            <p>{about.franchiseeTeaser}</p>
-            <Link href="/franchisees" className={styles.franchiseeLink}>
-              Explore EKAA Franchisees →
-            </Link>
-          </aside>
-        )}
+        {/* Directors — client component with "Full bio" dialog. */}
+        <AboutDirectors directors={about.directors} />
 
-        <section id="affiliations" className={styles.affSection} aria-labelledby="aff-h">
+        {/* Affiliations — 7-logo grid (4x2 on phone with an 'All 7 →' marker). */}
+        <section className={styles.affSection} aria-labelledby="aff-h">
           <div className={styles.sectionHead}>
-            <p className="eyebrow-p3">In good company</p>
-            <h2 id="aff-h" className={styles.sectionTitle}>Our <span className={styles.titleItalic}>affiliations</span></h2>
+            <p className="eyebrow-p3">Our affiliations</p>
+            <h2 id="aff-h" className={styles.sectionH2}>Recognised by international bodies.</h2>
           </div>
           <ul className={styles.affList}>
             {about.affiliations.map((a) => (
               <li key={a.name} className={styles.affItem}>
-                {a.logo && (
-                  <div className={styles.affLogoWrap}>
-                    <Image
-                      src={`/assets/media/${a.logo}.png`}
-                      alt={a.name}
-                      width={160}
-                      height={160}
-                      sizes="(min-width: 700px) 120px, 100px"
-                      className={styles.affLogo}
-                    />
-                  </div>
-                )}
-                <div className={styles.affBody}>
-                  <h3 className={styles.affName}>{a.name}</h3>
-                  <p className={styles.affLine}>{a.firstSentence}</p>
-                </div>
                 <a
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.affVisit}
+                  className={styles.affLink}
+                  aria-label={a.name}
                 >
-                  Visit website ↗
+                  {a.logo && (
+                    <Image
+                      src={`/assets/media/${a.logo}.png`}
+                      alt=""
+                      width={160}
+                      height={160}
+                      sizes="120px"
+                      className={styles.affLogo}
+                    />
+                  )}
+                  <span className={styles.affName}>{a.name}</span>
                 </a>
               </li>
             ))}
+            <li aria-hidden="true" className={styles.affAll}>All 7 <span className={styles.affAllArrow}>→</span></li>
           </ul>
         </section>
 
-        <section className={styles.cta}>
-          <Link href="/programmes" className="btn--p3">Our programmes</Link>
-          <Link href="/contact" className="btn--p3-out">Contact us</Link>
+        {/* Close — "Bring EKAA's work to Hong Kong with us." + single CTA. */}
+        <section className={styles.ctaSection}>
+          <h2 className={styles.ctaH2}>Bring EKAA&rsquo;s work to Hong Kong with us.</h2>
+          <p className={styles.ctaLead}>
+            Register your interest and we will write to you when the first Hong Kong programmes are announced.
+          </p>
+          <Link href="/#register" data-open-register className={`btn--p3 ${styles.ctaBtn}`}>
+            Register your interest
+          </Link>
         </section>
       </main>
       <Footer />

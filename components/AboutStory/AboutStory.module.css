@@ -1,0 +1,137 @@
+/* About — Who we are.
+   Phone / tablet: lead → quote card → "Our story" toggle → hidden panel.
+   Laptop: two columns — text left (lead + both paragraphs + presence line),
+   quote card right. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--secondary-strong);
+}
+
+.inline { display: none; }
+
+.body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--secondary-strong);
+}
+
+.presence {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+.toggle:hover { color: var(--plum-deep); }
+.toggle:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; border-radius: 4px; }
+
+.chevron { color: var(--gold-deep); transition: transform 180ms ease-out; }
+.chevronOpen { color: var(--gold-deep); transition: transform 180ms ease-out; transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .chevron, .chevronOpen { transition: none; }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 2px 4px;
+}
+/* HTML `hidden` attribute must beat our explicit `display: flex` above. */
+.panel[hidden] { display: none; }
+
+.quote {
+  margin: 0;
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%);
+  border: 1px solid rgba(184, 146, 90, .45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quoteMark {
+  position: absolute;
+  left: 16px;
+  top: 2px;
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 1;
+  color: rgba(201, 168, 120, .45);
+  pointer-events: none;
+}
+
+.quoteBody {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--plum-deep);
+}
+
+.quoteCap {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+/* ---------- Laptop (≥1,100) ---------- */
+@media (min-width: 1100px) {
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .textCol { gap: 18px; }
+  .lead { font-size: 19px; line-height: 1.6; color: var(--secondary-strong); max-width: 48ch; }
+  .inline { display: flex; flex-direction: column; gap: 16px; }
+  .body { font-size: 17px; line-height: 1.65; color: var(--secondary-strong); }
+  .presence { font-size: 15px; color: var(--secondary); }
+  .toggle, .panel { display: none; }
+  .quote {
+    padding: 40px 36px 36px 44px;
+    border-radius: 24px;
+    gap: 14px;
+  }
+  .quoteMark { left: 22px; top: 6px; font-size: 110px; }
+  .quoteBody { font-size: 25px; line-height: 1.35; }
+  .quoteCap { font-size: 14px; }
+}

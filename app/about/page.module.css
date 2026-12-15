@@ -1,245 +1,368 @@
-/* Part 4 §E: hairlines + open space. No cream panels. No director portrait
-   frame (equal treatment with no photos is correct until all three ship). */
+/* About — approved design 15 Dec 2026.
+   Phone / tablet (<1,100): single column at 20px gutter, each section
+   capped to a 720px centred reading column so tablet reuses the phone
+   layout without stretching wide.
+   Laptop (≥1,100): wider 1,240px shell with 40px gutter. */
 
+.page {
+  background: var(--paper);
+}
+
+/* Shared section head used by "Who we are", "Affiliations", et al. */
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 0 12px;
+  max-width: 720px;
+  margin: 0 auto 0;
+}
+
+.sectionH2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: var(--hull);
+}
+
+/* ---------- Hero ---------- */
 .hero {
-  max-width: 1040px;
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.heroImg {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(251,247,238,.2) 0%, rgba(251,247,238,.92) 50%, var(--paper) 100%);
+  pointer-events: none;
+}
+
+.heroInner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 40px 22px 24px;
-  text-align: center;
+  box-sizing: border-box;
 }
 
-.title {
-  margin: 10px 0 0;
+.heroEyebrow { display: none; }
+
+.heroH1 {
+  margin: 0;
   font-family: var(--font-display);
-  /* Hero-title sizes cut 30% (Kaivalya review 2026-12-08). Previously
-     clamp(36px, 7vw, 56px). */
-  font-size: clamp(25px, 4.9vw, 39px);
   font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -.015em;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -.02em;
   color: var(--hull);
+  max-width: 14ch;
 }
-.titleItalic { font-style: italic; color: var(--plum); }
+.heroItalic { font-style: italic; color: var(--plum); }
 
-/* "Who we are" — same section-head treatment as Directors / Affiliations.
-   Four paragraphs in a measure column; same reading type as vmText. */
+/* ---------- Who we are ---------- */
 .wwaSection {
-  max-width: 1040px;
-  margin: 40px auto 0;
-  padding: 0 22px;
-}
-.wwaBody {
-  margin: 32px auto 0;
-  max-width: 68ch;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  border-top: 1px solid var(--gold);
-  padding-top: 28px;
-}
-.wwaPara {
-  margin: 0;
-  font-size: clamp(16.5px, 2.1vw, 18px);
-  line-height: 1.7;
-  color: var(--ink);
+  max-width: 720px;
+  margin: 10px auto 0;
+  padding: 0 20px 16px;
 }
 
-/* "Our presence" — section head, StatsStrip, single sentence beneath. */
-.presenceSection {
-  max-width: 1040px;
-  margin: 72px auto 0;
-  padding: 0 22px;
-}
-.presenceLine {
-  margin: 28px auto 0;
-  max-width: 62ch;
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: clamp(17px, 2.2vw, 20px);
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-/* Vision + Mission — two blocks, hairline rule between, not panels. */
+/* ---------- Vision + Mission ---------- */
 .vmSection {
-  max-width: 1040px;
-  margin: 32px auto 0;
-  padding: 0 22px;
+  max-width: 720px;
+  margin: 0 auto 0;
+  padding: 0 20px 18px;
 }
+
 .vmGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  border-top: 1px solid var(--gold);
-}
-.vmBlock { padding: 24px 0 0; }
-.vmLabel {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--plum);
-}
-.vmText {
-  margin: 12px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.8vw, 24px);
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.sectionHead { text-align: center; }
-.sectionTitle {
-  margin: 10px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(28px, 5vw, 44px);
-  font-weight: 500;
-  line-height: 1.12;
-  color: var(--hull);
-}
-
-/* Directors — three equal articles, hairline between them. */
-.directorsSection {
-  max-width: 1040px;
-  margin: 72px auto 0;
-  padding: 0 22px;
-}
-.directorsGrid {
-  margin-top: 32px;
   display: flex;
   flex-direction: column;
-  gap: 0;
-}
-.director {
-  padding: 32px 0;
-  border-top: 1px solid var(--hairline-ink);
-  max-width: 680px;
-}
-.director:last-child { border-bottom: 1px solid var(--hairline-ink); }
-.directorRole {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--sail-deep);
-}
-.directorName {
-  margin: 6px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(22px, 3.2vw, 28px);
-  color: var(--ink);
-  line-height: 1.2;
-}
-.directorBio {
-  margin: 14px 0 0;
-  font-size: clamp(15.5px, 2vw, 17px);
-  line-height: 1.7;
-  color: var(--ink);
+  gap: 8px;
 }
 
-/* Affiliations — hairline rows, no logos (see PART4_QUESTIONS Q1). */
-.affSection {
-  max-width: 1040px;
-  margin: 72px auto 0;
-  padding: 0 22px;
+.vmCard {
+  background: rgba(255, 255, 255, .65);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
 }
+.vmCardV { background: linear-gradient(160deg, var(--rose-tint) 0%, var(--paper) 70%); }
+.vmCardM { background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%); }
+
+.vmIcon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vmIconV { border: 1px solid var(--sail); color: var(--sail-deep); }
+.vmIconM { border: 1px solid var(--gold); color: var(--plum); }
+
+.vmBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vmText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  line-height: 1.4;
+  color: var(--plum-deep);
+}
+
+/* ---------- Stats band ---------- */
+.statsSection {
+  background: #F4ECDF;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 8px 20px 18px;
+  margin: 0;
+}
+.statsSection :global([class*="stats"]) {
+  max-width: 720px;
+  margin: 0 auto;
+  /* About's stats band is 3×2 on phone per spec, not the StatsStrip
+     default of 2×3; override the grid-template-columns via :global. */
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px 10px !important;
+  padding-top: 14px !important;
+}
+.statsSection :global([class*="statRow"]) { gap: 0 !important; }
+.statsSection :global([class*="statNum"]) { font-size: 26px !important; line-height: 1.1 !important; }
+.statsSection :global([class*="statLabel"]) { font-size: 11.5px !important; letter-spacing: .08em !important; color: var(--secondary-strong) !important; }
+
+/* ---------- Affiliations ---------- */
+.affSection {
+  max-width: 720px;
+  margin: 24px auto 0;
+  padding: 0 20px 20px;
+}
+
 .affList {
   list-style: none;
   padding: 0;
-  margin: 32px 0 0;
-  border-top: 1px solid var(--gold);
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 8px;
 }
+
 .affItem {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.affLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--secondary-strong);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 2px;
+}
+.affLink:hover .affLogo { filter: none; opacity: 1; }
+.affLink:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; border-radius: 6px; }
+
+.affLogo {
+  height: 48px;
+  width: auto;
+  max-width: 96px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .75;
+  transition: filter 160ms ease-out, opacity 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .affLogo { transition: none; }
+}
+
+.affName {
+  /* Names are visible on laptop under each logo; phone hides them to keep
+     the 4×2 grid compact. */
+  display: none;
+}
+
+.affAll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+.affAllArrow { margin-left: 4px; }
+
+/* ---------- Close CTA ---------- */
+.ctaSection {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 6px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 2px;
-  border-bottom: 1px solid var(--hairline-ink);
+  gap: 8px;
+  align-items: center;
+  text-align: center;
 }
 
-/* Logo column — phone size (100px) scales to laptop (120px) via the
-   affLogo width:auto / height:auto trick. Object-contain keeps
-   aspect intact across the 7 downloaded files (some portrait, some
-   landscape) without a gold frame or cream card around them. */
-.affLogoWrap {
-  flex: none;
-  width: 100px;
-  height: 100px;
-  display: grid;
-  place-items: center;
-}
-.affLogo {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.affBody { flex: 1; min-width: 0; }
-.affName {
+.ctaH2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.22;
-  color: var(--ink);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: var(--hull);
 }
-.affLine {
-  margin: 6px 0 0;
+.ctaLead {
+  margin: 0;
   font-size: 15px;
   line-height: 1.55;
   color: var(--secondary-strong);
+  max-width: 46ch;
 }
-.affVisit {
-  align-self: flex-start;
-  display: inline-block;
-  /* §3: "Visit website ↗" ≥44px tap. */
-  padding-block: 12px;
-  margin-block: -12px;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--plum);
-  text-decoration: none;
-}
-.affVisit:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
-
-.franchiseeTeaser {
-  max-width: 1040px;
-  margin: 32px auto 0;
-  padding: 24px 22px;
-  background: var(--tint-lilac);
-  border-radius: var(--radius-card-lg);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-}
-.franchiseeLink { color: var(--plum); font-weight: 600; }
-
-.cta {
-  max-width: 1040px;
-  margin: 72px auto 0;
-  padding: 0 22px 72px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+.ctaBtn {
+  margin-top: 4px;
+  min-height: 48px;
+  width: 100%;
+  max-width: 320px;
 }
 
-@media (min-width: 700px) {
-  .vmGrid { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .vmBlock { padding: 28px 0 0; }
-  .director { max-width: none; }
-  .affItem { flex-direction: row; align-items: center; gap: 24px; }
-  .affLogoWrap { width: 120px; height: 120px; }
-  .affVisit { white-space: nowrap; flex: none; }
-  .cta { flex-direction: row; justify-content: center; gap: 18px; }
-}
-
+/* ============================= LAPTOP ≥1,100 ============================= */
 @media (min-width: 1100px) {
-  .hero { padding: 72px 40px 32px; }
-  .vmSection, .directorsSection, .affSection, .cta, .franchiseeTeaser,
-  .wwaSection, .presenceSection { padding-left: 40px; padding-right: 40px; }
+  .sectionHead { max-width: none; text-align: center; align-items: center; padding-bottom: 28px; gap: 10px; }
+  .sectionH2 { font-size: 36px; }
+
+  .hero {
+    height: auto;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+  }
+  .heroImg { object-position: right center; }
+  .heroScrim {
+    background: linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,.85) 34%, rgba(251,247,238,0) 60%);
+  }
+  .heroInner {
+    position: static;
+    width: 100%;
+    max-width: 1240px;
+    padding: 56px 40px;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .heroEyebrow { display: block; }
+  .heroH1 {
+    font-size: 54px;
+    line-height: 1.04;
+  }
+
+  .wwaSection {
+    max-width: 1240px;
+    margin: 40px auto 0;
+    padding: 0 40px 16px;
+  }
+  .wwaSection .sectionHead {
+    /* The laptop spec leaves this heading left-aligned above the two-column
+       body, inside the first column. Override the centred default. */
+    text-align: left;
+    align-items: flex-start;
+    padding-bottom: 20px;
+  }
+
+  .vmSection {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 40px 32px;
+  }
+  .vmGrid {
+    flex-direction: row;
+    gap: 26px;
+  }
+  .vmCard {
+    flex: 1;
+    padding: 32px 34px;
+    gap: 20px;
+  }
+  .vmIcon { width: 56px; height: 56px; }
+  .vmIcon svg { width: 26px; height: 26px; }
+  .vmBody { gap: 8px; }
+  .vmText { font-size: 22px; line-height: 1.35; }
+
+  .statsSection { padding: 18px 40px 24px; }
+  .statsSection :global([class*="stats"]) {
+    max-width: 1200px;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .statsSection :global([class*="statNum"]) { font-size: 40px !important; }
+  .statsSection :global([class*="statLabel"]) { font-size: 12px !important; letter-spacing: .1em !important; }
+
+  .affSection {
+    max-width: 1240px;
+    margin: 48px auto 0;
+    padding: 0 40px 24px;
+  }
+  .affList {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .affLink {
+    flex-direction: column;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px;
+    text-align: center;
+  }
+  .affLogo { height: 72px; max-width: 140px; }
+  .affName {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: var(--secondary-strong);
+  }
+  .affAll { display: none; }
+
+  .ctaSection {
+    max-width: 1240px;
+    padding: 40px 40px 56px;
+    gap: 12px;
+  }
+  .ctaH2 { font-size: 36px; }
+  .ctaLead { font-size: 17px; line-height: 1.65; }
+  .ctaBtn { width: auto; max-width: none; padding-left: 26px; padding-right: 26px; }
 }
