@@ -6,7 +6,9 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { HomeHero } from "@/components/HomeHero/HomeHero";
 import { HomePaths } from "@/components/HomePaths/HomePaths";
 import { HomeMap } from "@/components/HomeMap/HomeMap";
+import { GlimpsesCarousel } from "@/components/GlimpsesCarousel/GlimpsesCarousel";
 import { HomeUpcoming } from "@/components/HomeUpcoming/HomeUpcoming";
+import { glimpses } from "@/content/glimpses";
 import { HomeTherapistFounder } from "@/components/HomeTherapistFounder/HomeTherapistFounder";
 import { HomeRegister } from "@/components/HomeRegister/HomeRegister";
 import { siteSettings } from "@/content/siteSettings";
@@ -56,6 +58,10 @@ export default function Home() {
         <HomeHero />
         <HomePaths />
         <HomeMap stats={siteSettings.stats} />
+        {/* Step 6 (14 Dec rebuild): carousel renders only when at least
+           3 entries exist in content/glimpses.ts — otherwise it returns
+           null and the section is absent. */}
+        <GlimpsesCarousel glimpses={glimpses} />
         <HomeUpcoming insightIssue={siteSettings.insightIssue} />
         <HomeTherapistFounder videoUrl={siteSettings.founderVideoUrl} />
         <HomeRegister />
