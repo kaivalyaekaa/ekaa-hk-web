@@ -93,22 +93,30 @@ export function TassoJourney({ programmes, detailBase }: Props) {
     { x: 975, y: 244, w: 184, fh: styles.fh47 },
   ];
 
-  // GEOMETRY.md — phone (vbW 346 × vbH 788):
+  // GEOMETRY.md — phone (vbW 346 × vbH 838):
+  // Step 1 (16 Dec): original spacing 138 (138/138/138/138/138) pushed
+  // each Know-more link's 44px hit box 9 CSS-px into the next
+  // medallion's circle at 390 and 834. Added 12 vb between every
+  // consecutive pair (150 effective gap) and bumped the canvas
+  // viewBox height 788 → 838; the SVG curves + travelling-light path
+  // follow the new y coords one-for-one. Medallion size + label layout
+  // unchanged; the extra 60 vb sit between the links and the next
+  // circle, not inside the link itself.
   const phMed = [
     { x: 6,   y: 6,   w: 84, ph: styles.ph1 },
-    { x: 256, y: 144, w: 84, ph: styles.ph11 },
-    { x: 6,   y: 282, w: 84, ph: styles.ph20 },
-    { x: 256, y: 420, w: 84, ph: styles.ph29 },
-    { x: 6,   y: 558, w: 84, ph: styles.ph38 },
-    { x: 256, y: 696, w: 84, ph: styles.ph47 },
+    { x: 256, y: 156, w: 84, ph: styles.ph11 },
+    { x: 6,   y: 306, w: 84, ph: styles.ph20 },
+    { x: 256, y: 456, w: 84, ph: styles.ph29 },
+    { x: 6,   y: 606, w: 84, ph: styles.ph38 },
+    { x: 256, y: 756, w: 84, ph: styles.ph47 },
   ];
   const phLabels = [
     { x: 104, y: 14,  w: 242, fh: styles.fh1 },
-    { x: 0,   y: 152, w: 242, fh: styles.fh11 },
-    { x: 104, y: 290, w: 242, fh: styles.fh20 },
-    { x: 0,   y: 428, w: 242, fh: styles.fh29 },
-    { x: 104, y: 566, w: 242, fh: styles.fh38 },
-    { x: 0,   y: 704, w: 242, fh: styles.fh47 },
+    { x: 0,   y: 164, w: 242, fh: styles.fh11 },
+    { x: 104, y: 314, w: 242, fh: styles.fh20 },
+    { x: 0,   y: 464, w: 242, fh: styles.fh29 },
+    { x: 104, y: 614, w: 242, fh: styles.fh38 },
+    { x: 0,   y: 764, w: 242, fh: styles.fh47 },
   ];
 
   return (
@@ -206,48 +214,48 @@ export function TassoJourney({ programmes, detailBase }: Props) {
 
       {/* ---------- Phone canvas: 346 x 788 ---------- */}
       <div className={`${styles.canvas} ${styles.canvasPhone}`}>
-        <svg className={styles.lines} viewBox="0 0 346 788" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <svg className={styles.lines} viewBox="0 0 346 838" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
-            <linearGradient id="tpgold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="346" y2="788">
+            <linearGradient id="tpgold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="346" y2="838">
               <stop offset="0" stopColor="#E7CF9F" />
               <stop offset=".5" stopColor="#B8925A" />
               <stop offset="1" stopColor="#E7CF9F" />
             </linearGradient>
-            <filter id="tpblur" filterUnits="userSpaceOnUse" x="-20" y="-20" width="386" height="828">
+            <filter id="tpblur" filterUnits="userSpaceOnUse" x="-20" y="-20" width="386" height="878">
               <feGaussianBlur stdDeviation="5" />
             </filter>
           </defs>
 
           <g transform="translate(6 9)" opacity=".4">
-            <path className={styles.dh3}  pathLength="1" d="M48 90 C48 120, 298 114, 298 144"  fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-            <path className={styles.dh12} pathLength="1" d="M298 228 C298 258, 48 252, 48 282" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-            <path className={styles.dh21} pathLength="1" d="M48 366 C48 396, 298 390, 298 420" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-            <path className={styles.dh30} pathLength="1" d="M298 504 C298 534, 48 528, 48 558" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-            <path className={styles.dh39} pathLength="1" d="M48 642 C48 672, 298 666, 298 696" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dh3}  pathLength="1" d="M48 90 C48 120, 298 126, 298 156"  fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dh12} pathLength="1" d="M298 240 C298 270, 48 276, 48 306" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dh21} pathLength="1" d="M48 390 C48 420, 298 426, 298 456" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dh30} pathLength="1" d="M298 540 C298 570, 48 576, 48 606" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+            <path className={styles.dh39} pathLength="1" d="M48 690 C48 720, 298 726, 298 756" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
           </g>
 
-          <path className={styles.dh3}  pathLength="1" d="M48 90 C48 120, 298 114, 298 144"  fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
-          <path className={styles.dh3}  pathLength="1" d="M48 90 C48 120, 298 114, 298 144"  fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-          <path className={styles.dh12} pathLength="1" d="M298 228 C298 258, 48 252, 48 282" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
-          <path className={styles.dh12} pathLength="1" d="M298 228 C298 258, 48 252, 48 282" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-          <path className={styles.dh21} pathLength="1" d="M48 366 C48 396, 298 390, 298 420" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
-          <path className={styles.dh21} pathLength="1" d="M48 366 C48 396, 298 390, 298 420" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-          <path className={styles.dh30} pathLength="1" d="M298 504 C298 534, 48 528, 48 558" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
-          <path className={styles.dh30} pathLength="1" d="M298 504 C298 534, 48 528, 48 558" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
-          <path className={styles.dh39} pathLength="1" d="M48 642 C48 672, 298 666, 298 696" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
-          <path className={styles.dh39} pathLength="1" d="M48 642 C48 672, 298 666, 298 696" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+          <path className={styles.dh3}  pathLength="1" d="M48 90 C48 120, 298 126, 298 156"  fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
+          <path className={styles.dh3}  pathLength="1" d="M48 90 C48 120, 298 126, 298 156"  fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+          <path className={styles.dh12} pathLength="1" d="M298 240 C298 270, 48 276, 48 306" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
+          <path className={styles.dh12} pathLength="1" d="M298 240 C298 270, 48 276, 48 306" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+          <path className={styles.dh21} pathLength="1" d="M48 390 C48 420, 298 426, 298 456" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
+          <path className={styles.dh21} pathLength="1" d="M48 390 C48 420, 298 426, 298 456" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+          <path className={styles.dh30} pathLength="1" d="M298 540 C298 570, 48 576, 48 606" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
+          <path className={styles.dh30} pathLength="1" d="M298 540 C298 570, 48 576, 48 606" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
+          <path className={styles.dh39} pathLength="1" d="M48 690 C48 720, 298 726, 298 756" fill="none" stroke="#C9A878" strokeOpacity=".55" strokeWidth="7" strokeLinecap="round" filter="url(#tpblur)" />
+          <path className={styles.dh39} pathLength="1" d="M48 690 C48 720, 298 726, 298 756" fill="none" stroke="url(#tpgold)" strokeWidth="2" strokeLinecap="round" />
         </svg>
 
         <span
           aria-hidden="true"
           className={`${styles.gl} ${styles.gh}`}
-          style={{ offsetPath: "path('M48 48 V90 C48 120, 298 114, 298 144 V228 C298 258, 48 252, 48 282 V366 C48 396, 298 390, 298 420 V504 C298 534, 48 528, 48 558 V642 C48 672, 298 666, 298 696 V760')" } as React.CSSProperties}
+          style={{ offsetPath: "path('M48 48 V90 C48 120, 298 126, 298 156 V240 C298 270, 48 276, 48 306 V390 C48 420, 298 426, 298 456 V540 C298 570, 48 576, 48 606 V690 C48 720, 298 726, 298 756 V820')" } as React.CSSProperties}
         />
 
         {mods.map((p, i) => {
           const m = phMed[i];
           return (
-            <Link key={`ph-${p.slug}`} href={`${detailBase}/${p.slug}`} className={`${styles.medWrap} ${m.ph}`} style={abs(m.x, m.y, m.w, m.w, 346, 788)} aria-label={`${p.shortName}: ${p.name}`}>
+            <Link key={`ph-${p.slug}`} href={`${detailBase}/${p.slug}`} className={`${styles.medWrap} ${m.ph}`} style={abs(m.x, m.y, m.w, m.w, 346, 838)} aria-label={`${p.shortName}: ${p.name}`}>
               <Medallion variant="gold">
                 <RomanIcon n={ROMAN[i]} />
               </Medallion>
@@ -259,7 +267,7 @@ export function TassoJourney({ programmes, detailBase }: Props) {
           const l = phLabels[i];
           const alignLeft = l.x > 0;
           return (
-            <span key={`phlbl-${p.slug}`} className={`${styles.label} ${l.fh} ${alignLeft ? styles.labelAlignLeft : styles.labelAlignRight}`} style={labelAbs(l.x, l.y, l.w, 346, 788)}>
+            <span key={`phlbl-${p.slug}`} className={`${styles.label} ${l.fh} ${alignLeft ? styles.labelAlignLeft : styles.labelAlignRight}`} style={labelAbs(l.x, l.y, l.w, 346, 838)}>
               <span className={styles.labelKicker}>Module {i + 1}</span>
               <span className={styles.labelTitle}>{p.name}</span>
               <span className={styles.labelSub}>
