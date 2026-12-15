@@ -295,6 +295,7 @@ export type Enquiry = {
   name: string;
   phone: string;
   email: string;
+  city: string;                // visitor's city/town — required on every form
   programme?: string;          // programme slug
   sourcePage: string;          // path, e.g. "/hypnotherapy/level-1"
   createdAt: string;           // ISO timestamp

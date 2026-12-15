@@ -24,6 +24,7 @@ export type EnquiryInput = {
   name: string;
   phone: string;
   email: string;
+  city: string;            // required — Step 5 (16 Dec)
   programme?: string;      // programme slug
   sourcePage?: string;
   sessionId?: string;      // present iff visitor clicked "Enquire" on a specific row
@@ -47,10 +48,14 @@ export function validateEnquiry(input: EnquiryInput): ValidationResult {
   const name = (input.name ?? "").trim();
   const phone = (input.phone ?? "").trim();
   const email = (input.email ?? "").trim();
+  const city = (input.city ?? "").trim();
 
   if (!name || name.length < 2 || name.length > 120) errors.name = "Please enter your name.";
   if (!phone || phone.replace(/\D+/g, "").length < 6) errors.phone = "Please enter a phone number we can reach you on.";
   if (!email || !EMAIL_RE.test(email) || email.length > 200) errors.email = "Please enter a valid email address.";
+  // Step 5: required City. Reject empty or over-long values. Short city
+  // names ("Pune", "Oslo") are three letters, so the floor is 2.
+  if (!city || city.length < 2 || city.length > 120) errors.city = "Please enter the city you're in.";
 
   // The programme field is either unset, a composite programme id
   // ("family/slug", e.g. "hypnotherapy/level-1"), a workshop composite
@@ -77,6 +82,7 @@ export function buildEnquiry(input: EnquiryInput): StoredEnquiry {
     name: input.name.trim(),
     phone: input.phone.trim(),
     email: input.email.trim(),
+    city: input.city.trim(),
     programme: input.programme,
     sourcePage: input.sourcePage ?? "/",
     createdAt: new Date().toISOString(),
@@ -107,13 +113,16 @@ export async function storeEnquiry(row: StoredEnquiry): Promise<boolean> {
     SMTP send threw, or when the dynamic nodemailer import failed. Never
     throws out to the route. */
 export async function mailEnquiry(row: StoredEnquiry): Promise<boolean> {
-  const subject = row.programme
-    ? `New enquiry — ${row.programme}`
-    : "New enquiry — EKAA Hong Kong";
+  // Step 5: subject is "<Programme or Enquiry> — <City> — <Name>" so
+  // the mailbox can be sorted on either axis. Body lists City on its
+  // own line.
+  const programmeLabel = row.programme ?? "Enquiry";
+  const subject = `${programmeLabel} — ${row.city} — ${row.name}`;
   const lines = [
     `Name: ${row.name}`,
     `Phone: ${row.phone}`,
     `Email: ${row.email}`,
+    `City: ${row.city}`,
     `Programme: ${row.programme ?? "(none)"}`,
     `Source page: ${row.sourcePage}`,
     row.sessionId ? `Session: ${row.sessionId}` : null,

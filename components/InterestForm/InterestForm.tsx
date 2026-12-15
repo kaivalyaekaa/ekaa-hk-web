@@ -90,6 +90,7 @@ export function InterestForm({
       name: String(data.get("name") || "").trim(),
       phone: String(data.get("phone") || "").trim(),
       email: String(data.get("email") || "").trim(),
+      city: String(data.get("city") || "").trim(),
       // A dropdown value wins over the fixed programmeSlug prop. The dropdown
       // only appears on family / schedule forms where programmeSlug is unset.
       programme: dropdown ? (dropdownValue || undefined) : programmeSlug,
@@ -101,9 +102,9 @@ export function InterestForm({
       website: String(data.get("website") || ""),
     };
 
-    if (!payload.name || !payload.phone || !payload.email) {
+    if (!payload.name || !payload.phone || !payload.email || !payload.city) {
       setStatus("error");
-      setMessage("Please fill in your name, phone and email.");
+      setMessage("Please fill in your name, phone, email and city.");
       return;
     }
     // Bug-hunt B4.2: noValidate disables HTML5 email format checks. */
@@ -202,6 +203,10 @@ export function InterestForm({
              code and leave the field empty. */}
           <span className={styles.label}>Phone or WhatsApp (with country code)</span>
           <input name="phone" type="tel" required autoComplete="tel" placeholder="e.g. +852 5555 5555" className="fld-p3" />
+        </label>
+        <label className={styles.field}>
+          <span className={styles.label}>City</span>
+          <input name="city" type="text" required autoComplete="address-level2" placeholder="e.g. Hong Kong" className="fld-p3" />
         </label>
         <label className={`${styles.field} ${styles.fieldFull}`}>
           <span className={styles.label}>Email</span>

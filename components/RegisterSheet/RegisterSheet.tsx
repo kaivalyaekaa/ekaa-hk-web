@@ -85,13 +85,14 @@ export function RegisterSheet({ open, onClose, sourcePage }: Props) {
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       phone: String(data.get("phone") || "").trim(),
+      city: String(data.get("city") || "").trim(),
       programme: programme || undefined,
       sourcePage: sourcePage ?? (typeof window !== "undefined" ? window.location.pathname : "/"),
       website: String(data.get("website") || ""),
     };
-    if (!payload.name || !payload.phone || !payload.email) {
+    if (!payload.name || !payload.phone || !payload.email || !payload.city) {
       setStatus("error");
-      setMessage("Please fill in your name, phone and email.");
+      setMessage("Please fill in your name, phone, email and city.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
@@ -170,6 +171,8 @@ export function RegisterSheet({ open, onClose, sourcePage }: Props) {
               <input id="rs-email" name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" className={styles.in} />
               <label className={styles.lb} htmlFor="rs-phone">Phone</label>
               <input id="rs-phone" name="phone" type="tel" required autoComplete="tel" placeholder="+852" className={styles.in} />
+              <label className={styles.lb} htmlFor="rs-city">City</label>
+              <input id="rs-city" name="city" type="text" required autoComplete="address-level2" placeholder="e.g. Hong Kong" className={styles.in} />
               <span className={styles.lb} id="rs-chips-label">I&rsquo;m interested in</span>
               <div role="group" aria-labelledby="rs-chips-label" className={styles.chips}>
                 {CHIPS.map((c) => {

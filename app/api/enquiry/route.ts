@@ -38,6 +38,7 @@ export async function POST(req: Request) {
     name: typeof b.name === "string" ? b.name : "",
     phone: typeof b.phone === "string" ? b.phone : "",
     email: typeof b.email === "string" ? b.email : "",
+    city: typeof b.city === "string" ? b.city : "",
     programme: typeof b.programme === "string" && b.programme ? b.programme : undefined,
     sourcePage: typeof b.sourcePage === "string" ? b.sourcePage : undefined,
     sessionId: typeof b.sessionId === "string" && b.sessionId ? b.sessionId : undefined,

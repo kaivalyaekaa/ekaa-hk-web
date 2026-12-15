@@ -93,6 +93,7 @@ export function ContactForm({
       name: String(data.get("name") || "").trim(),
       phone: String(data.get("phone") || "").trim(),
       email: String(data.get("email") || "").trim(),
+      city: String(data.get("city") || "").trim(),
       programme: (String(data.get("programme") || "").trim() || programmeSlug || undefined),
       sourcePage,
       sessionId: sessionId || undefined,
@@ -101,9 +102,9 @@ export function ContactForm({
       // it empty; bots fill every field.
       website: String(data.get("website") || ""),
     };
-    if (!payload.name || !payload.phone || !payload.email) {
+    if (!payload.name || !payload.phone || !payload.email || !payload.city) {
       setStatus("error");
-      setMessage("Please fill in your name, phone and email.");
+      setMessage("Please fill in your name, phone, email and city.");
       return;
     }
     // Bug-hunt B4.2: noValidate on the <form> disables HTML5 email
@@ -204,6 +205,10 @@ export function ContactForm({
              two-line label was wrecking row baseline alignment. */}
           <span className={styles.label}>Phone or WhatsApp</span>
           <input name="phone" type="tel" required autoComplete="tel" placeholder="e.g. +852 5555 5555" className="fld-p3" />
+        </label>
+        <label className={styles.field}>
+          <span className={styles.label}>City</span>
+          <input name="city" type="text" required autoComplete="address-level2" placeholder="e.g. Hong Kong" className="fld-p3" />
         </label>
         <label className={styles.field}>
           <span className={styles.label}>Email</span>
