@@ -1,8 +1,7 @@
-/* Home — EKAA around the world.
-   Phone/tablet: compact 190px card with a faded map behind and three
-   stats inline.
-   Laptop (≥1100): full interactive map + heading + legend + StatsStrip.
-   docs/design/home-phone.html + docs/design/home-laptop.html #about. */
+/* Home — EKAA around the world (Step 3, 16 Dec).
+   Cream-to-rose radial inside a gold-hairline rounded card. Dot-
+   matrix land, rose→plum gradient routes, pulse rings and label
+   chips on HK / India / USA, stats under a gold hairline. */
 
 .section {
   max-width: 1320px;
@@ -10,123 +9,38 @@
   padding: 14px 16px 0;
 }
 
-/* ------------- Phone/tablet compact card ------------- */
-
-.phoneCard {
+.card {
   position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 16px;
+  border-radius: 24px;
   border: 1px solid var(--gold);
-  background: var(--paper);
-  height: 190px;
-  text-decoration: none;
-  color: var(--ink);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 60% at 50% 45%, #FBEAE8 0%, var(--paper) 55%, #F4ECDF 100%);
 }
 
-.phoneCardMap {
-  position: absolute;
-  left: -10%; top: 0;
-  width: 120%; height: 100%;
-  object-fit: cover;
-  object-position: 70% 40%;
-  opacity: .75;
-}
-
-.phoneCardOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--paper) 0%, rgba(251, 247, 238, .85) 45%, rgba(251, 247, 238, .2) 100%);
-}
-
-.phoneCardPulse {
-  position: absolute;
-  left: 84%; top: 46%;
-  width: 22px; height: 22px;
-  margin: -11px 0 0 -11px;
-  border-radius: 50%;
-  border: 2px solid var(--plum);
-  animation: map-pulse 2.6s ease-out infinite;
-  pointer-events: none;
-}
-.phoneCardMarker {
-  position: absolute;
-  left: 84%; top: 46%;
-  width: 12px; height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: var(--plum-deep);
-  border: 2px solid #fff;
-}
-
-.phoneCardBody {
-  position: relative;
-  padding: 18px 16px;
+.head {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  height: 100%;
-  box-sizing: border-box;
-  justify-content: center;
+  padding: 18px 18px 10px;
+  text-align: center;
 }
-
-.phoneCardEyebrow {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--sail-deep);
-}
-
-.phoneCardStats {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 4px 18px;
-  justify-content: start;
-}
-.phoneCardNum {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 26px;
-  color: var(--plum);
-  line-height: 1;
-}
-.phoneCardLabel {
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--secondary-strong);
-}
-
-.phoneCardCta {
-  font-size: 13px;
-  color: var(--plum-deep);
-  font-weight: 600;
-}
-
-/* ------------- Laptop-only full map ------------- */
-
-.head { display: none; }
 
 .heading {
-  margin: 10px 0 0;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 5vw, 44px);
+  font-size: clamp(22px, 4vw, 40px);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.1;
+  letter-spacing: -.01em;
   color: var(--hull);
 }
 .headingItalic { font-style: italic; color: var(--plum); }
 
-.sub {
-  margin: 10px 0 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--secondary-strong);
+.mapWrap {
+  position: relative;
+  padding: 0 10px;
 }
-
-.mapWrap { display: none; }
 
 .map {
   display: block;
@@ -134,72 +48,122 @@
   height: auto;
 }
 
+/* Route lines flow in a loop; reduced motion stops them static. */
+.routes {
+  animation: hm-flow 2.4s linear infinite;
+}
+@keyframes hm-flow {
+  to { stroke-dashoffset: -55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routes { animation: none; }
+  .pulse { animation: none; opacity: 0; }
+}
+
+.cityDot {
+  transition: r 160ms ease-out;
+}
+
+/* Pulse rings — HK plum, India + USA gold, staggered. */
 .pulse {
   position: absolute;
-  width: 28px;
-  height: 28px;
+  width: 28px; height: 28px;
   margin: -14px 0 0 -14px;
   border-radius: 50%;
   border: 2px solid var(--plum);
-  animation: map-pulse 2.6s ease-out infinite;
+  animation: hm-pulse 2.6s ease-out infinite;
   pointer-events: none;
 }
-@keyframes map-pulse {
+@keyframes hm-pulse {
   0% { transform: scale(.5); opacity: .8; }
   100% { transform: scale(2.6); opacity: 0; }
 }
 .pulseHk { border-color: var(--plum); }
 .pulseIn { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: .9s; }
 .pulseUs { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: 1.6s; }
-@media (prefers-reduced-motion: reduce) {
-  .pulse, .phoneCardPulse { animation: none; opacity: 0; }
+
+/* Label chips sit to the right of their markers. */
+.chip {
+  position: absolute;
+  margin: -14px 0 0 12px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 1px solid rgba(106, 29, 4, .18);
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--hull);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chipHk { border-color: var(--plum); font-weight: 500; color: var(--plum-deep); }
+
+.statsStripWrap {
+  display: none;
+  padding: 0 18px 20px;
 }
 
-.legend {
-  list-style: none;
-  padding: 0;
-  margin: 14px 0 0;
-  display: flex;
-  flex-wrap: wrap;
+/* Phone-only compact trio. */
+.phoneStats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 2px 20px;
   justify-content: center;
-  gap: 8px 22px;
-  font-size: 12.5px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--gold);
+  margin: 10px 14px 0;
+  text-align: center;
+}
+.phoneStats > div { display: flex; flex-direction: column; gap: 0; }
+.phoneNum {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  color: var(--plum);
+  line-height: 1.1;
+}
+.phoneLabel {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
   color: var(--secondary-strong);
 }
-.legend > li { display: flex; align-items: center; gap: 7px; }
-.swatch { width: 12px; height: 12px; border-radius: 50%; }
-.swatchCentre { background: var(--plum); }
-.swatchDot { background: var(--gold-deep); width: 8px; height: 8px; }
-.swatchHi { width: 20px; height: 10px; border-radius: 3px; background: rgba(110, 45, 121, .22); }
 
-/* Step 0 (16 Dec): the earlier `display: none` / `display: revert` rules
-   targeting `[class*="StatsStrip"]` inside the section collapsed the
-   StatsStrip's grid at ≥1100 (numbers stacked, labels overlapped). The
-   phone phoneCard already shows the three-stat summary; the StatsStrip
-   wrapper itself is now hidden on phone via a dedicated wrapper class
-   (.statsStripWrap) that HomeMap renders around the real StatsStrip,
-   so no CSS override touches the inner grid layout. */
-.statsStripWrap { display: block; }
-@media (max-width: 1099.98px) { .statsStripWrap { display: none; } }
+/* ------------- Phone: heavier strokes, only HK chip ------------- */
 
-/* ------------- Laptop breakpoint flip ------------- */
+@media (max-width: 1099.98px) {
+  .section { padding: 14px 16px 0; }
+  .card { border-radius: 16px; }
+  .head { padding: 14px 16px 0; }
+  .map { padding-bottom: 6px; }
+  /* Heavier strokes per the brief. */
+  .routes { stroke-width: 3.5; }
+  .cityDot { r: 11; }
+  /* Only the Hong Kong chip on phone — India / USA chips hidden. */
+  .chipIn, .chipUs, .pulseIn, .pulseUs { display: none; }
+}
+
+/* ------------- Laptop ------------- */
 
 @media (min-width: 1100px) {
   .section { padding: 72px 40px 0; }
-  .phoneCard { display: none; }
-  .head {
+  .card { border-radius: 24px; }
+  .head { padding: 28px 28px 14px; gap: 8px; }
+  .mapWrap { padding: 0 18px; }
+  .statsStripWrap {
     display: block;
-    text-align: center;
+    border-top: 1px solid var(--gold);
+    margin: 0 28px;
+    padding: 24px 0 28px;
   }
-  .mapWrap {
-    display: block;
-    position: relative;
-    margin: 24px auto 0;
-    max-width: 980px;
-  }
-  /* Laptop restores the strip via .statsStripWrap (see above). */
+  .phoneStats { display: none; }
+  /* Chip positioning — move chips a little further so they clear the
+     larger markers on wide viewports. */
+  .chip { margin-left: 14px; }
 }
 
-@media (min-width: 768px) and (max-width: 1099.98px) {
-  .section { max-width: 720px; }
+/* Light dot-matrix should scale down on very narrow viewports so the
+   land outline stays legible. */
+@media (max-width: 480px) {
+  .cityDot { r: 9; }
 }
