@@ -11,8 +11,11 @@ import styles from "./Header.module.css";
 // families don't live here (they're inside the Programmes panel); Schedule
 // and Workshops are their own top-level items. Privacy and Terms stay in the
 // footer. Published flags are respected by the renderer.
-// Part 5 §8: "Roadmap" (points at /programmes — the Two-paths page) sits
-// first, "Certification path" (the renamed /roadmap page) second.
+// Part 5 §8: "Roadmap" (points at /programmes — the Two-paths page)
+// sits first. "certificationPath" was second until 16 Dec; the page is
+// now unpublished and buildMore filters it out via `published`, but
+// the key is kept in the order so the day it comes back nothing else
+// has to change.
 const MORE_ORDER = ["roadmap", "certificationPath", "contact", "trainers", "therapists", "franchisees", "blog", "books"] as const;
 
 // Programmes panel: two columns of per-programme entries, each with a short

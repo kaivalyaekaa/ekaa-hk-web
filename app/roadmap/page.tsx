@@ -6,13 +6,19 @@ import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { LongTextBanner } from "@/components/LongTextBanner/LongTextBanner";
 import { LongTextPage, type TocEntry } from "@/components/LongTextPage/LongTextPage";
+import { EmptyPageNotice } from "@/components/EmptyPageNotice/EmptyPageNotice";
 import { roadmap } from "@/content/roadmap";
+import { isPagePublished } from "@/lib/content";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Roadmap to Professionalism",
   description:
     "The path from Level 1 to certified Integrated Clinical Hypnotherapist: training, internship cases, final certification.",
+  // 16 Dec: /roadmap is unpublished; keep the page out of the index
+  // so search engines don't surface the empty-state version while the
+  // page is dark. Same pattern as /trainers / /therapists.
+  robots: { index: false, follow: true },
   alternates: { canonical: "/roadmap" },
   openGraph: {
     url: "/roadmap",
@@ -34,6 +40,28 @@ const toc: TocEntry[] = [
 ];
 
 export default function RoadmapPage() {
+  const published = isPagePublished("certificationPath");
+  if (!published) {
+    return (
+      <>
+        <Header />
+        <main id="main">
+          <LongTextBanner
+            eyebrow="Professional journey"
+            title="Roadmap to Professionalism"
+            lead={roadmap.leadQuote}
+            breadcrumb={[{ label: "Home", href: "/" }, { label: "Roadmap" }]}
+          />
+          <EmptyPageNotice
+            message="Our certification roadmap page is being prepared for Hong Kong. Register your interest and we'll share it with you as soon as it's ready."
+          />
+        </main>
+        <Footer />
+        <BottomBar />
+        <WhatsAppFloat />
+      </>
+    );
+  }
   return (
     <>
       <Header />

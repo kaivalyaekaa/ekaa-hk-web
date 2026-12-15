@@ -49,7 +49,12 @@ export const siteSettings: SiteSettings = {
     // rules + certification requirements). Both pages, both URLs stay.
     // Naming logged in docs/PART5_QUESTIONS.md.
     roadmap:          { href: "/programmes", label: "Roadmap",            group: "programme", published: true  },
-    certificationPath:{ href: "/roadmap",    label: "Certification path", group: "ekaa",      published: true  },
+    // 16 Dec: certification-path page unpublished alongside trainers,
+    // therapists, franchisees, blog and books. /roadmap now renders
+    // the EmptyPageNotice; the menu, sitemap and any inline links no
+    // longer point at it. The route file stays in place for the day
+    // Kaivalya flips this back to true.
+    certificationPath:{ href: "/roadmap",    label: "Certification path", group: "ekaa",      published: false },
     schedule:      { href: "/schedule",     label: "Schedule",     group: "ekaa",      published: true  },
     contact:       { href: "/contact",      label: "Contact",      group: "ekaa",      published: true  },
 
