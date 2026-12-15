@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lora, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+import { RegisterSheetProvider } from "@/components/RegisterSheet/RegisterSheetProvider";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -54,6 +55,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        {/* Step 4 (14 Dec rebuild): intercepts [data-open-register]
+           clicks on phone/tablet and opens the bottom sheet. On laptop
+           the clicks fall through to the anchor's href="#register". */}
+        <RegisterSheetProvider />
       </body>
     </html>
   );
