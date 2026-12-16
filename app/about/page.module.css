@@ -158,7 +158,7 @@
 }
 .statsSection :global([class*="statRow"]) { gap: 0 !important; }
 .statsSection :global([class*="statNum"]) { font-size: 26px !important; line-height: 1.1 !important; }
-.statsSection :global([class*="statLabel"]) { font-size: 11.5px !important; letter-spacing: .08em !important; color: var(--secondary-strong) !important; }
+.statsSection :global([class*="statLabel"]) { font-size: 12px !important; letter-spacing: .08em !important; color: var(--secondary-strong) !important; }
 
 /* ---------- Affiliations ---------- */
 .affSection {

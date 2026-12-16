@@ -142,7 +142,9 @@
 .lightboxImg {
   width: auto;
   max-width: min(92vw, 1600px);
-  max-height: 80vh;
+  /* dvh so the lightbox image doesn't clip when the iOS URL bar
+     reappears mid-view. */
+  max-height: 80dvh;
   height: auto;
   object-fit: contain;
   border-radius: 8px;

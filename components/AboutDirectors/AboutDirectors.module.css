@@ -43,7 +43,9 @@
 
 .card {
   flex: none;
-  width: 300px;
+  /* 300 by default; cap at (viewport - 40 px) so the card never pushes
+     past the right edge on the narrowest phones (320, 280). */
+  width: min(300px, calc(100vw - 40px));
   background: rgba(255, 255, 255, .65);
   border: 1px solid var(--hairline);
   border-radius: 18px;

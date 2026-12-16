@@ -196,7 +196,7 @@
   .countries { gap: 6px; }
   .countries li { font-size: 12px; padding: 5px 10px; }
   .statsStripWrap :global([class*="statNum"]) { font-size: 24px !important; }
-  .statsStripWrap :global([class*="statLabel"]) { font-size: 11px !important; letter-spacing: .08em !important; }
+  .statsStripWrap :global([class*="statLabel"]) { font-size: 12px !important; letter-spacing: .08em !important; }
 }
 
 /* ---------- Laptop (≥1,100): 6-col stats, roomier card ---------- */

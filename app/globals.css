@@ -206,7 +206,7 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 56px;
+  min-height: 56px;
   padding: 0 32px;
   border-radius: var(--radius-pill);
   font-size: 17px;
@@ -218,6 +218,8 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
   background: linear-gradient(180deg, #7E3B8A 0%, #5C2366 100%);
   color: #FFFFFF;
   border: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   box-shadow:
     0 18px 28px -16px rgba(92, 35, 102, .7),
     inset 0 1px 0 rgba(255, 255, 255, .28);
@@ -231,7 +233,7 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 56px;
+  min-height: 56px;
   padding: 0 32px;
   border-radius: var(--radius-pill);
   font-size: 17px;
@@ -243,36 +245,55 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
   background: #FFFFFF;
   color: var(--plum);
   border: 1.5px solid var(--plum);
+  max-width: 100%;
+  box-sizing: border-box;
   box-shadow: 0 14px 24px -18px rgba(92, 35, 102, .45), inset 0 1px 0 rgba(255, 255, 255, .9);
   transition: transform .18s ease-out, background .18s ease-out;
 }
 .btn--p3-out:hover { background: var(--tint-plum); color: var(--plum); transform: translateY(-1px); }
 .btn--p3-out:active { transform: translateY(1px); }
 
-.btn--p3-sm { height: 50px; padding: 0 22px; font-size: 15.5px; }
+.btn--p3-sm { min-height: 50px; padding: 0 22px; font-size: 15.5px; }
 
 .btn--p3-wa {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 56px;
+  min-height: 56px;
   padding: 0 28px;
   border-radius: var(--radius-pill);
   font-size: 16.5px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.15;
   white-space: nowrap;
   text-decoration: none;
   background: var(--whatsapp);
   /* §4: white on #25D366 was 1.98:1. --ink #1C1917 on #25D366 is
      8.78:1. */
   color: var(--ink);
+  max-width: 100%;
+  box-sizing: border-box;
   box-shadow: 0 14px 28px -14px rgba(37, 211, 102, .55);
   transition: transform .18s ease-out;
 }
 .btn--p3-wa:hover { color: var(--ink); transform: translateY(-1px); }
 .btn--p3-wa:active { transform: translateY(1px); }
+
+/* Narrow phones (<360 CSS px): long button labels (e.g. "Chat on
+   WhatsApp — +91 98334 02655", "Explore programmes") used to push
+   past the viewport because the three pill buttons carry
+   `white-space: nowrap`. Below 360 let them wrap onto two lines and
+   trim the horizontal padding, keeping the pill shape and 56 px
+   minimum height. */
+@media (max-width: 359.98px) {
+  .btn--p3, .btn--p3-out, .btn--p3-wa {
+    white-space: normal;
+    text-align: center;
+    padding-inline: 18px;
+    line-height: 1.15;
+  }
+}
 
 /* dash bullet lists — no discs */
 .dash-list {
