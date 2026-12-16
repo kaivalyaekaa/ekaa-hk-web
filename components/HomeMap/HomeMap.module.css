@@ -1,7 +1,5 @@
-/* Home — EKAA around the world (Step 3, 16 Dec).
-   Cream-to-rose radial inside a gold-hairline rounded card. Dot-
-   matrix land, rose→plum gradient routes, pulse rings and label
-   chips on HK / India / USA, stats under a gold hairline. */
+/* Home — EKAA around the world (map v2, 16 Dec 2026).
+   Spec: docs/design/map-laptop.html + content/world-map-v2.json. */
 
 .section {
   max-width: 1320px;
@@ -11,159 +9,208 @@
 
 .card {
   position: relative;
-  border-radius: 24px;
-  border: 1px solid var(--gold);
+  border-radius: 20px;
+  border: 1px solid rgba(184, 146, 90, .5);
   overflow: hidden;
-  background:
-    radial-gradient(60% 60% at 50% 45%, #FBEAE8 0%, var(--paper) 55%, #F4ECDF 100%);
+  background: linear-gradient(160deg, #FBF7EE 0%, #F8E9EA 48%, #F1E6F2 100%);
+  box-shadow: 0 24px 60px rgba(74, 22, 74, .08);
+  padding: 20px 20px 18px;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(110, 45, 121, .10) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse at 60% 55%, #000 25%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 60% 55%, #000 25%, transparent 72%);
+  pointer-events: none;
 }
 
 .head {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px 18px 10px;
-  text-align: center;
+  padding: 0 0 6px;
 }
 
+.eyebrow { margin: 0; }
+
 .heading {
-  margin: 0;
+  margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(22px, 4vw, 40px);
   font-weight: 500;
+  font-size: clamp(22px, 4.6vw, 36px);
   line-height: 1.1;
-  letter-spacing: -.01em;
   color: var(--hull);
 }
 .headingItalic { font-style: italic; color: var(--plum); }
 
-.mapWrap {
-  position: relative;
-  padding: 0 10px;
+.legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--secondary-strong);
+  align-items: center;
+  flex-wrap: wrap;
 }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legDot { width: 12px; height: 12px; border-radius: 50%; background: var(--plum); display: inline-block; }
+.legRect { width: 14px; height: 10px; border-radius: 3px; background: #C9A0C0; display: inline-block; }
 
 .map {
-  display: block;
-  width: 100%;
-  height: auto;
+  position: relative;
+  margin: 10px auto 0;
+  max-width: 1060px;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
 }
 
-/* Route lines flow in a loop; reduced motion stops them static. */
-.routes {
-  animation: hm-flow 2.4s linear infinite;
+.map svg { display: block; width: 100%; height: auto; overflow: hidden; }
+
+.land { fill: #E9D9DC; stroke: #FBF7EE; stroke-width: .7; }
+.hi   { fill: url(#hm-hi); stroke: #fff; stroke-width: .9; }
+
+/* Arc glow + arc stroke. Arcs start hidden; `.animate` adds the
+   `draw` keyframe so the stroke sweeps in once. */
+.arcGlow { fill: none; stroke: #D36C67; stroke-opacity: .28; stroke-width: 6; stroke-linecap: round; filter: url(#hm-blur); }
+.arc {
+  fill: none;
+  stroke: url(#hm-g);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
 }
-@keyframes hm-flow {
-  to { stroke-dashoffset: -55; }
+.animate .arc { animation: hm-draw 1.8s cubic-bezier(.4, 0, .2, 1) forwards; }
+
+@keyframes hm-draw { to { stroke-dashoffset: 0; } }
+
+/* Travelling lights */
+.tr {
+  offset-distance: 0%;
+  animation: hm-travel 3.6s ease-in-out infinite;
+  opacity: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .routes { animation: none; }
-  .pulse { animation: none; opacity: 0; }
+@keyframes hm-travel {
+  0%   { offset-distance: 0%;   opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
 }
 
-.cityDot {
-  transition: r 160ms ease-out;
+/* Pop-in for centres + chips */
+.cen, .chip {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.animate .cen, .animate .chip { animation: hm-pop .7s cubic-bezier(.2, .8, .2, 1) both; }
+
+@keyframes hm-pop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
 }
 
-/* Pulse rings — HK plum, India + USA gold, staggered. */
+/* Pulse rings on Hong Kong + India */
 .pulse {
-  position: absolute;
-  width: 28px; height: 28px;
-  margin: -14px 0 0 -14px;
-  border-radius: 50%;
-  border: 2px solid var(--plum);
+  fill: none;
+  stroke: var(--plum);
+  stroke-width: 1.6;
+  transform-box: fill-box;
+  transform-origin: center;
   animation: hm-pulse 2.6s ease-out infinite;
-  pointer-events: none;
 }
 @keyframes hm-pulse {
-  0% { transform: scale(.5); opacity: .8; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
-.pulseHk { border-color: var(--plum); }
-.pulseIn { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: .9s; }
-.pulseUs { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-color: var(--gold); animation-delay: 1.6s; }
-
-/* Label chips sit to the right of their markers. */
-.chip {
-  position: absolute;
-  margin: -14px 0 0 12px;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: #fff;
-  border: 1px solid rgba(106, 29, 4, .18);
-  font-family: var(--font-display);
-  font-size: 13px;
-  color: var(--hull);
-  white-space: nowrap;
-  pointer-events: none;
-}
-.chipHk { border-color: var(--plum); font-weight: 500; color: var(--plum-deep); }
-
-.statsStripWrap {
-  display: none;
-  padding: 0 18px 20px;
+  0%   { transform: scale(.4); opacity: .9; }
+  100% { transform: scale(2.4); opacity: 0; }
 }
 
-/* Phone-only compact trio. */
-.phoneStats {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 2px 20px;
+.chipText {
+  font: 600 12.5px system-ui, -apple-system, sans-serif;
+}
+
+/* Country pills under the map */
+.countries {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: center;
-  padding: 12px 16px 16px;
-  border-top: 1px solid var(--gold);
-  margin: 10px 14px 0;
-  text-align: center;
+  position: relative;
 }
-.phoneStats > div { display: flex; flex-direction: column; gap: 0; }
-.phoneNum {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 26px;
-  color: var(--plum);
-  line-height: 1.1;
+.countries li {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--plum-deep);
+  background: #fff;
+  border: 1px solid rgba(184, 146, 90, .6);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
 }
-.phoneLabel {
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--secondary-strong);
+.pillHk { background: var(--plum-deep) !important; color: #fff !important; border-color: var(--plum-deep) !important; }
+
+/* Stats under a single hairline inside the card */
+.statsStripWrap {
+  position: relative;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(184, 146, 90, .5);
+}
+.statsStripWrap :global([class*="stats"]) {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 12px !important;
 }
 
-/* ------------- Phone: heavier strokes, only HK chip ------------- */
+/* Reduced motion: every animated piece in its final state. */
+@media (prefers-reduced-motion: reduce) {
+  .arc { stroke-dashoffset: 0 !important; animation: none !important; }
+  .cen, .chip { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .tr { animation: none !important; display: none; }
+  .pulse { animation: none !important; display: none; }
+}
 
+/* ---------- Phone (<1,100): heavier strokes, cropped viewBox ---------- */
 @media (max-width: 1099.98px) {
   .section { padding: 14px 16px 0; }
-  .card { border-radius: 16px; }
-  .head { padding: 14px 16px 0; }
-  .map { padding-bottom: 6px; }
-  /* Heavier strokes per the brief. */
-  .routes { stroke-width: 3.5; }
-  .cityDot { r: 11; }
-  /* Only the Hong Kong chip on phone — India / USA chips hidden. */
-  .chipIn, .chipUs, .pulseIn, .pulseUs { display: none; }
+  .card { border-radius: 16px; padding: 16px 16px 14px; }
+  .head { gap: 8px; }
+  .legend { font-size: 12px; gap: 12px; }
+  .heading { font-size: 22px; }
+  /* Heavier strokes scaled against the (cropped) viewBox. */
+  .arc      { stroke-width: 3.5; }
+  .arcGlow  { stroke-width: 9; }
+  .hi       { stroke-width: 1.4; }
+  .land     { stroke-width: 1.1; }
+  .countries { gap: 6px; }
+  .countries li { font-size: 12px; padding: 5px 10px; }
+  .statsStripWrap :global([class*="statNum"]) { font-size: 24px !important; }
+  .statsStripWrap :global([class*="statLabel"]) { font-size: 11px !important; letter-spacing: .08em !important; }
 }
 
-/* ------------- Laptop ------------- */
-
+/* ---------- Laptop (≥1,100): 6-col stats, roomier card ---------- */
 @media (min-width: 1100px) {
   .section { padding: 72px 40px 0; }
-  .card { border-radius: 24px; }
-  .head { padding: 28px 28px 14px; gap: 8px; }
-  .mapWrap { padding: 0 18px; }
-  .statsStripWrap {
-    display: block;
-    border-top: 1px solid var(--gold);
-    margin: 0 28px;
-    padding: 24px 0 28px;
+  .card { border-radius: 28px; padding: 34px 40px 28px; }
+  .head { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .legend { font-size: 13px; gap: 22px; }
+  .map { margin-top: 14px; }
+  .statsStripWrap { margin-top: 22px; padding-top: 22px; }
+  .statsStripWrap :global([class*="stats"]) {
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 12px !important;
   }
-  .phoneStats { display: none; }
-  /* Chip positioning — move chips a little further so they clear the
-     larger markers on wide viewports. */
-  .chip { margin-left: 14px; }
-}
-
-/* Light dot-matrix should scale down on very narrow viewports so the
-   land outline stays legible. */
-@media (max-width: 480px) {
-  .cityDot { r: 9; }
+  .statsStripWrap :global([class*="statNum"]) { font-size: 38px !important; }
+  .statsStripWrap :global([class*="statLabel"]) { font-size: 12px !important; letter-spacing: .1em !important; }
 }
