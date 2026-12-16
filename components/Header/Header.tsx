@@ -8,15 +8,14 @@ import { siteSettings } from "@/content/siteSettings";
 import styles from "./Header.module.css";
 
 // Which siteSettings.pages keys end up in the overflow "More" menu. Programme
-// families don't live here (they're inside the Programmes panel); Schedule
-// and Workshops are their own top-level items. Privacy and Terms stay in the
-// footer. Published flags are respected by the renderer.
-// Part 5 §8: "Roadmap" (points at /programmes — the Two-paths page)
-// sits first. "certificationPath" was second until 16 Dec; the page is
-// now unpublished and buildMore filters it out via `published`, but
-// the key is kept in the order so the day it comes back nothing else
-// has to change.
-const MORE_ORDER = ["roadmap", "certificationPath", "contact", "trainers", "therapists", "franchisees", "blog", "books"] as const;
+// families don't live here (they're inside the Programmes panel); Upcoming
+// Programs and Workshops are their own top-level items. Privacy and Terms
+// stay in the footer. Published flags are respected by the renderer.
+// "roadmap" dropped on 16 Dec — it pointed at /programmes which already
+// sits as the top-level "Programmes" item, so the More entry was a
+// duplicate. "certificationPath" stays in the ordering but is unpublished
+// and buildMore filters it out.
+const MORE_ORDER = ["certificationPath", "contact", "trainers", "therapists", "franchisees", "blog", "books"] as const;
 
 // Programmes panel: two columns of per-programme entries, each with a short
 // subtitle. The entries point at existing routes; a subtitle that references
