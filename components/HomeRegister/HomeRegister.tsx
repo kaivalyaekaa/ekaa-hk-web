@@ -17,7 +17,7 @@ export function HomeRegister() {
       <div className={styles.inner}>
         <p className={styles.eyebrow}>Register your interest</p>
         <h2 id="register-h" className={styles.heading}>
-          We&rsquo;ll be in touch when Hong Kong opens.
+          We&rsquo;ll be in touch when the next Hong Kong dates are announced.
         </h2>
         <div className={styles.formCard}>
           <InterestForm

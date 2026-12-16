@@ -22,7 +22,7 @@ export function HomeHero() {
       <div className={styles.bottomFade} aria-hidden="true" />
 
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>Now extending to Hong Kong</p>
+        <p className={styles.eyebrow}>EKAA in Hong Kong</p>
         <h1 id="home-h1" className={styles.title}>
           EKAA <span className={styles.titleItalic}>Hong Kong</span>
         </h1>

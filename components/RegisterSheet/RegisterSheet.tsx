@@ -147,13 +147,12 @@ export function RegisterSheet({ open, onClose, sourcePage }: Props) {
         </div>
         {status === "success" ? (
           <p className={styles.success} role="status" aria-live="polite">
-            Thank you &mdash; we&rsquo;ll be in touch when Hong Kong opens.
+            Thank you &mdash; we&rsquo;ll be in touch when the next Hong Kong dates are announced.
           </p>
         ) : (
           <>
             <p className={styles.intro}>
-              We&rsquo;ll write to you when the first Hong Kong dates are
-              announced. Takes 30 seconds.
+              We&rsquo;ll write to you as soon as the next Hong Kong programme is announced.
             </p>
             <form onSubmit={onSubmit} noValidate className={styles.form}>
               {/* Honeypot — same name/behaviour as InterestForm + ContactForm. */}

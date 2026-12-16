@@ -160,7 +160,7 @@ export default function AboutPage() {
         <section className={styles.ctaSection}>
           <h2 className={styles.ctaH2}>Bring EKAA&rsquo;s work to Hong Kong with us.</h2>
           <p className={styles.ctaLead}>
-            Register your interest and we will write to you when the first Hong Kong programmes are announced.
+            Register your interest and we will write to you as soon as the next Hong Kong programme is announced.
           </p>
           <Link href="/#register" data-open-register className={`btn--p3 ${styles.ctaBtn}`}>
             Register your interest
