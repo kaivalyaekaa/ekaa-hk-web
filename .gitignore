@@ -30,3 +30,15 @@ lighthouse/
 # Part 3 reference zip — the extracted docs/design-reference/ folder has the
 # same content; keeping the zip out of git stops it sitting in history forever.
 docs/design-reference.zip
+
+# Working directory for Puppeteer screenshot runs + throwaway Node scripts
+# used during verification. Nothing in here is source — the `tmp-shots/`
+# folder is recreated on demand and the `tmp-*.mjs` scripts are inlined
+# into the Bash tool commands that invoke them.
+tmp-shots/
+tmp-*.mjs
+
+# Full-page design-exports kicked out by the Puppeteer runs; these land in
+# docs/ when the brief asks for a shareable artefact. The committed copies
+# live in docs/design/*.html, not these rasters.
+docs/*.png
