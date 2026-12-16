@@ -24,7 +24,7 @@ export const siteSettings: SiteSettings = {
   },
 
   stats: {
-    country: 6,
+    country: 9,
     city: 27,
     center: 7,
     trainers: 70,
