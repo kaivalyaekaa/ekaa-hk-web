@@ -12,12 +12,12 @@ import { programmeFamilies } from "@/content/programmeFamilies";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Schedule",
+  title: "Upcoming Programs",
   description: "Upcoming EKAA programmes and workshops in Hong Kong.",
   alternates: { canonical: "/schedule" },
   openGraph: {
     url: "/schedule",
-    title: "Schedule",
+    title: "Upcoming Programs",
     description: "Upcoming EKAA programmes and workshops in Hong Kong.",
     images: ["/assets/media/og-image.jpg"],
   },
@@ -30,9 +30,9 @@ export default function SchedulePage() {
       <main id="main">
         <ScheduleBanners banners={eventBanners} />
         <section className={styles.hero} aria-labelledby="sched-h1">
-          <p className="eyebrow-p3">Schedule</p>
+          <p className="eyebrow-p3">Upcoming Programs</p>
           <h1 id="sched-h1" className={styles.title}>
-            Schedule
+            Upcoming Programs
           </h1>
         </section>
         <ScheduleView

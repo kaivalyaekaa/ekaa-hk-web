@@ -55,7 +55,7 @@ export const siteSettings: SiteSettings = {
     // longer point at it. The route file stays in place for the day
     // Kaivalya flips this back to true.
     certificationPath:{ href: "/roadmap",    label: "Certification path", group: "ekaa",      published: false },
-    schedule:      { href: "/schedule",     label: "Schedule",     group: "ekaa",      published: true  },
+    schedule:      { href: "/schedule",     label: "Upcoming Programs", group: "ekaa",  published: true  },
     contact:       { href: "/contact",      label: "Contact",      group: "ekaa",      published: true  },
 
     // Published only when real HK entries exist in the matching content

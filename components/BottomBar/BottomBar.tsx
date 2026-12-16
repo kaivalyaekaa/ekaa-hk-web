@@ -62,7 +62,7 @@ export function BottomBar() {
   const items: Item[] = [
     { key: "home", label: "Home", href: "/" },
     { key: "programmes", label: "Programmes", href: "/programmes" },
-    { key: "schedule", label: "Schedule", href: "/schedule" },
+    { key: "schedule", label: "Upcoming", href: "/schedule" },
     { key: "contact", label: "Contact us", href: "/contact" },
   ];
 

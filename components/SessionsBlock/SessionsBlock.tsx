@@ -92,7 +92,7 @@ export function SessionsBlock({
         <p className={styles.emptyLine}>
           Hong Kong dates will be announced soon. Leave your number below and
           we&rsquo;ll tell you when the next batch opens.{" "}
-          <Link href="/schedule" className={styles.fullSchedule}>Full schedule →</Link>
+          <Link href="/schedule" className={styles.fullSchedule}>All upcoming →</Link>
         </p>
       </section>
     );
@@ -172,7 +172,7 @@ export function SessionsBlock({
         <p className={styles.deskNote}>
           No date that suits you? Send us your details in the form above and
           we&rsquo;ll tell you when the next batch opens.{" "}
-          <Link href="/schedule" className={styles.fullSchedule}>Full schedule →</Link>
+          <Link href="/schedule" className={styles.fullSchedule}>All upcoming →</Link>
         </p>
       </div>
 
