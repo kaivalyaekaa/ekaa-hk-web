@@ -4,75 +4,36 @@ import { Footer } from "@/components/Footer/Footer";
 import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { LongTextBanner } from "@/components/LongTextBanner/LongTextBanner";
-import { LongTextPage, type TocEntry } from "@/components/LongTextPage/LongTextPage";
-import { legalPages, legalHoldingMessage } from "@/content/legalPages";
-import privacyStyles from "@/app/privacy/page.module.css";
+import { EmptyPageNotice } from "@/components/EmptyPageNotice/EmptyPageNotice";
 
-const doc = legalPages.terms;
-
+// INTERIM — pending EKAA legal text. Terms is unpublished (siteSettings
+// pages.terms.published = false), the Footer omits the link automatically,
+// and the route itself renders a calm EmptyPageNotice so any share / search
+// hit lands on a polite holding page rather than a 404.
 export const metadata: Metadata = {
-  title: doc.title,
-  description: doc.lead,
+  title: "Terms",
+  description: "EKAA Hong Kong terms and conditions.",
+  robots: { index: false, follow: true },
   alternates: { canonical: "/terms" },
-  robots: doc.approved ? undefined : { index: false, follow: true },
   openGraph: {
     url: "/terms",
-    title: doc.title,
-    description: doc.lead,
+    title: "Terms",
+    description: "EKAA Hong Kong terms and conditions.",
     images: ["/assets/media/og-image.jpg"],
   },
 };
 
 export default function TermsPage() {
-  const toc: TocEntry[] = doc.sections.map((s) => ({ id: s.id, title: s.title }));
-
-  if (!doc.approved) {
-    return (
-      <>
-        <Header />
-        <main id="main">
-          <LongTextBanner
-            eyebrow={doc.eyebrow}
-            title={doc.title}
-            breadcrumb={[{ label: "Home", href: "/" }, { label: "Terms" }]}
-          />
-          <div className={privacyStyles.holdingWrap}>
-            <p className={privacyStyles.holdingText}>{legalHoldingMessage}</p>
-          </div>
-        </main>
-        <Footer />
-        <BottomBar />
-        <WhatsAppFloat />
-      </>
-    );
-  }
-
   return (
     <>
       <Header />
       <main id="main">
         <LongTextBanner
-          eyebrow={doc.eyebrow}
-          title={doc.title}
-          lead={doc.lead}
-          lastUpdated={doc.lastUpdated}
+          eyebrow="Interim notice"
+          title="Terms"
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Terms" }]}
         />
-        <LongTextPage toc={toc} showPrint>
-          {doc.importantNotice && <p><strong>Important notice.</strong> {doc.importantNotice}</p>}
-          {doc.sections.map((s) => (
-            <section key={s.id} id={s.id}>
-              <h2>{s.title}</h2>
-              {s.paragraphs?.map((p, i) => (<p key={i}>{p}</p>))}
-              {s.bullets && (
-                <ul>
-                  {s.bullets.map((b) => (<li key={b}>{b}</li>))}
-                </ul>
-              )}
-            </section>
-          ))}
-          <p>{doc.contactLine}</p>
-        </LongTextPage>
+        <EmptyPageNotice message="Our terms and conditions are being prepared. If you have a specific question about registering for a programme, please contact EKAA Hong Kong." />
       </main>
       <Footer />
       <BottomBar />

@@ -72,7 +72,7 @@ export const siteSettings: SiteSettings = {
     books:         { href: "/books",        label: "Books",        group: "ekaa",      published: false },
 
     privacy:       { href: "/privacy",      label: "Privacy",      group: "legal",     published: true  },
-    terms:         { href: "/terms",        label: "Terms",        group: "legal",     published: true  },
+    terms:         { href: "/terms",        label: "Terms",        group: "legal",     published: false },
   },
 
   // Part 6 §1: optional line-art marks for the HEAL and INSIGHT blocks
