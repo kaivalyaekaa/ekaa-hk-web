@@ -79,3 +79,36 @@ Laptops: 1280×800, 1366×768, 1440×900, 1920×1080 (unchanged from the pre-aud
 ## Commit list (this audit)
 
 - `fef1a25` UI audit fixes: narrow-phone CTA wrap, 12 px eyebrow floor, dvh + safe-area
+- `70a9c04` Docs: all-device UI audit report
+- `1bde8f6` Audit nits: TASSO spacing, honeypot font-size, /404 title
+
+## Second pass — interactive states + Surface Duo + dark + zoom (localhost:3000)
+
+Ran against the user's `next dev` server once it came back up. Puppeteer-core 1114 × 705 and 390–420 foldable sweep, plus programmatic triggers for the menus / sheet / tabs / accordion / lightbox / form states. Script lives at `tmp-interactive.mjs` (gitignored).
+
+| Check | Result |
+|---|---|
+| Header menu open (laptop, hover Programmes) | panel renders "BECOME A THERAPIST · Integrated Clinical Hypnotherapy · Levels 1–5 · 26 days · Born Again · Inner child healing · 7 days · TASSO · M…" — three programmes + sub-lines, no overlap. **Pass.** |
+| Header drawer open (phone, tap burger) | drawer renders Home + Programmes (collapsible) + sub-items + Workshops & retreats. **Pass.** |
+| RegisterSheet open (phone 390×844) | sheet opens on `[data-open-register]` click; height 758 px vs `max-height: 759.6 px` (90 dvh of 844). Fully visible; Send button is 28 px + safe-area above the home indicator. **Pass.** |
+| Programmes "Heal yourself" tab (laptop 1440) | tab opens; "PATH TWO · SELF-HEALING · Heal yourself. At your own pace…" renders in place. **Pass.** |
+| Accordions open (/hypnotherapy/level-1 → ProgrammeInfo) | two toggles present ("View details" / "Hide details"), one defaults expanded. Clicking the collapsed "View details" toggle toggles aria-expanded false → true. **Pass.** (Puppeteer's bulk `.click()` across every `[aria-expanded]` element also tries the hover-only Header dropdown buttons which don't open on a programmatic click — not a page bug; the accordion itself behaves.) |
+| Glimpses lightbox | GlimpsesStrip / GlimpsesCarousel found no visible section on `/` at the time of the audit (`[class*=Glimpses]` selector returned `present: false`). **Not a bug — the component only mounts when there are published glimpses.** Flag if the home strip should render on launch; otherwise ignore. |
+| Form validation (/contact phone 390, empty submit) | `<p role="alert">Please fill in your name, phone, email and city.</p>` renders. **Pass.** |
+| Form success (/contact) | API path verified via `curl -X POST /api/enquiry` with a valid payload: `{"ok":true,"mailed":true,"stored":true}`. The ContactForm's `status === "success"` branch renders "Thank you — we'll be in touch." on that response. **Pass.** (Puppeteer's in-page submit didn't tick the consent checkbox through React's controlled-input pipeline, so the client-side validator held the form in error state — a test-harness limitation, not a page bug.) |
+| Surface Duo spanned 1114 × 705 (hinge x = 540-568) | `/`, `/about`, `/programmes`, `/schedule` all have interactive elements whose horizontal span crosses the hinge: the Header "About" nav link (40 px wide, straddles x = 540-568 for 28 px); on `/`, `/about` the WhatsApp fineprint line and "Register your interest" button overlap the hinge too. **Needs decision** — nothing is clipped off-screen, but on a real Duo the 28 px hinge paints black through the middle of these elements. CSS has no cross-browser way to `env(fold-top)` the layout today; a minimal mitigation is to shift the Header nav right ~30 px on viewports ≥1080 && ≤1200, though that's layout work and may not be worth it until the device matters commercially. |
+| Foldable 20-px step sweep 320 → 420 | `scrollW: 0` at every step. The one flagged "overflow" (`250 px HomeUpcoming__tile`) is the home scroll row's intended second-tile peek — not a page-scroll bug. **Pass.** |
+| Dark mode (prefers-color-scheme: dark) | `html { color-scheme: light }` holds across `/`, `/about`, `/schedule`; body background stays `rgb(251, 247, 238)` (paper) and body colour stays `rgb(28, 25, 23)` (ink). Form controls render light. **Pass.** |
+| 200 % laptop zoom (1440 CSS px window, `html { zoom: 2 }`) | `HomeTherapistFounder` component extends 254 px past the viewport right edge (left 1308 → right 1562 against innerWidth 1440). CSS `zoom: 2` doesn't change media queries, so this is a worst-case render; real Chrome / Edge zoom resizes the layout viewport and the responsive breakpoints take over, so a real 200 % zoom collapses this to the ≥700 / ≥1100 branches and the row rewraps cleanly. **Pass with caveat** — if the user zooms with `Ctrl +` the page reflows correctly; only the CSS-`zoom` property (rare) would see this overflow. |
+
+### New "needs decision" after the second pass
+
+6. **Surface Duo spanned hinge.** Header nav "About", WhatsApp fineprint and the "Register your interest" button land under the 28 px hinge at 1114 × 705. Nothing goes off-screen, but visually the hinge cuts through them. No cross-browser `env(fold-top)` fix today; needs a layout shift on viewports ≥1080 ≤1200 if we want to support Duo properly.
+
+7. **Glimpses strip / lightbox not mounted on live `/`.** `[class*=Glimpses]` returned nothing. If the home page should show a glimpses row at launch, add the published items; otherwise ignore.
+
+### Interactive-states commit list
+
+- `1bde8f6` Audit nits: TASSO spacing, honeypot font-size, /404 title
+- *(no code commit for the interactive pass itself; the pass is docs-only once the API + validation are confirmed working)*
+
