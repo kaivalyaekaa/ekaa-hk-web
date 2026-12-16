@@ -6,6 +6,7 @@ import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { HypnotherapyHero } from "@/components/HypnotherapyHero/HypnotherapyHero";
 import { HypnotherapyJourney } from "@/components/HypnotherapyJourney/HypnotherapyJourney";
+import { HypnotherapyNextStep } from "@/components/HypnotherapyNextStep/HypnotherapyNextStep";
 import { HealingNote } from "@/components/HealingNote/HealingNote";
 import { TestimonialStrip } from "@/components/TestimonialStrip/TestimonialStrip";
 import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
@@ -17,6 +18,7 @@ import {
 } from "@/lib/content";
 import { getUpcomingSessionsByProgrammeSlugs } from "@/lib/sessions";
 import { programmeId } from "@/lib/programmes";
+import { programmes as allProgrammes } from "@/content/programmes";
 
 const FAMILY_SLUG = "hypnotherapy" as const;
 const family = getFamily(FAMILY_SLUG);
@@ -46,8 +48,13 @@ export default function HypnotherapyPage() {
   // sessions on this page and confuse the enquiry API.
   const sessions = getUpcomingSessionsByProgrammeSlugs(programmes.map(programmeId));
 
+  // Born Again is the "Next step" after the five Hypnotherapy levels, so
+  // surface it in the enquiry dropdown too — slotted above "Not sure yet"
+  // and tagged with its full programmeId so enquiries land correctly.
+  const bornAgain = allProgrammes.find((p) => p.slug === "born-again");
   const dropdownOptions = [
     ...programmes.map((p) => ({ value: programmeId(p), label: p.fullName })),
+    ...(bornAgain ? [{ value: programmeId(bornAgain), label: bornAgain.fullName }] : []),
     { value: "", label: "Not sure yet" },
   ];
 
@@ -67,6 +74,8 @@ export default function HypnotherapyPage() {
       <main id="main">
         <HypnotherapyHero />
         <HypnotherapyJourney programmes={programmes} detailBase="/hypnotherapy" />
+
+        <HypnotherapyNextStep />
 
         {family.noteTitle && family.noteBody && (
           <HealingNote title={family.noteTitle} body={family.noteBody} />

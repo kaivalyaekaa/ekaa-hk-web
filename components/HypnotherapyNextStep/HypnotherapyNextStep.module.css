@@ -1,0 +1,101 @@
+/* Hypnotherapy — "Next step: Born Again" card. Same visual language
+   as the Born Again row on /programmes (phone-row list), scaled to
+   stand alone between HypnotherapyJourney and HealingNote. */
+
+.section {
+  max-width: 720px;
+  margin: 24px auto 0;
+  padding: 0 22px;
+  box-sizing: border-box;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--tint-plum) 0%, #fff 70%);
+  border: 1px solid var(--plum);
+  text-decoration: none;
+  color: var(--ink);
+  box-sizing: border-box;
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+}
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -12px rgba(92, 35, 102, .4);
+  color: var(--ink);
+}
+.card:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 2px;
+}
+
+.med {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--plum);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.kicker {
+  align-self: flex-start;
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-plum);
+  color: var(--plum);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--plum-deep);
+  line-height: 1.15;
+}
+
+.meta {
+  font-size: 13.5px;
+  color: var(--secondary-strong);
+}
+
+.chev {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (min-width: 1100px) {
+  .section { max-width: 920px; margin-top: 56px; padding: 0 40px; }
+  .card {
+    min-height: 92px;
+    padding: 20px 24px;
+    gap: 20px;
+    border-radius: 20px;
+  }
+  .med { width: 72px; height: 72px; }
+  .med svg { width: 34px; height: 34px; }
+  .title { font-size: 24px; }
+  .meta { font-size: 15px; }
+}
