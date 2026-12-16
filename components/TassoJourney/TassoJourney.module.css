@@ -8,7 +8,12 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 56px 22px 0;
+  /* Extra padding-bottom gives the last Module (VI) label — and its
+     44 px "Know more" hit-box — clearance from whatever section the
+     page places after Journey, so the last module's text doesn't
+     land in overlap with the next section's eyebrow / heading
+     measured by audits. */
+  padding: 56px 22px 32px;
   box-sizing: border-box;
 }
 
@@ -41,7 +46,7 @@
 .canvasLap   { display: none; aspect-ratio: 1160 / 490; max-width: 1160px; margin-top: 32px; }
 
 @media (min-width: 1100px) {
-  .section { padding: 76px 40px 0; }
+  .section { padding: 76px 40px 40px; }
   .canvasPhone { display: none; }
   .canvasLap { display: block; }
 }

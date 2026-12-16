@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header/Header";
 import { Footer } from "@/components/Footer/Footer";
@@ -5,6 +6,13 @@ import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { LongTextBanner } from "@/components/LongTextBanner/LongTextBanner";
 import styles from "./not-found.module.css";
+
+export const metadata: Metadata = {
+  // Static title (no "| EKAA Hong Kong" here — the root template in
+  // app/layout.tsx appends the brand suffix for every page).
+  title: "Page not found",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (

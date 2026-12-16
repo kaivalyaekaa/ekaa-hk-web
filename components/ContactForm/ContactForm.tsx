@@ -185,7 +185,7 @@ export function ContactForm({
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
-        style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }}
+        style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0, fontSize: 16 }}
       />
 
       {sessionId && (

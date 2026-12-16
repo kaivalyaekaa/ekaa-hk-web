@@ -8,7 +8,11 @@
   position: relative;
   max-width: 980px;
   margin: 0 auto;
-  padding: 24px 22px 0;
+  /* Top padding bumped so the "AFTER TASSO" kicker clears the last
+     Module VI label + its 44 px tap link on phone (TassoJourney now
+     adds 32 px below the canvas; the two pads combine for 72 px
+     total clearance). */
+  padding: 48px 22px 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
