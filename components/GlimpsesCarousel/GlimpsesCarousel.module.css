@@ -1,64 +1,86 @@
-/* Glimpses carousel — approved 14 Dec 2026.
-   Phone: edge-to-edge 4:3 swipe with dots.
-   Laptop (≥1,100): one 16:9 at a time, prev/next buttons, expand to
-   lightbox, dots. */
+/* Glimpses carousel.
+   Phone / tablet: head row (heading + counter), 16:9 photo with
+   overlaid prev / next buttons, slim progress bars, lead line.
+   Laptop (≥1,100): two columns. Left — label, heading
+   "Glimpses of EKAA" with "EKAA" italic plum, lead, round
+   prev/next buttons + counter. Right — 16:9 photo (24 px radius,
+   max 470 px tall) + thumbnail row under it, scrollable sideways. */
 
 .section {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 22px var(--gutter);
+  padding: 40px var(--gutter);
   box-sizing: border-box;
 }
 
-.head {
-  text-align: left;
+/* Layout wrapper — flex column on phone, 2-col grid on laptop. Phone
+   order is head → frame → progress → lead, achieved by
+   `display: contents` on `.lapLeft` / `.lapRight` so their children
+   participate in the outer flex order directly. */
+.lap {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid var(--gold);
-  margin-bottom: 14px;
+  gap: 14px;
+}
+.lapLeft, .lapRight { display: contents; }
+
+/* Head row: heading block + inline counter on phone. */
+.headTop {
+  order: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .eyebrow {
-  margin: 0;
+  margin: 0 0 6px;
   font-size: 12px;
-  letter-spacing: .14em;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--sail-deep);
 }
 
 .heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -.01em;
   color: var(--hull);
 }
+.headingItalic { font-style: italic; color: var(--plum); }
+
+.counterInline {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--hull);
+  font-variant-numeric: tabular-nums;
+}
 
 .lead {
-  margin: 0;
-  font-size: 14.5px;
+  order: 4;
+  margin: 10px 0 0;
+  font-size: 15.5px;
   line-height: 1.55;
   color: var(--secondary-strong);
 }
 
+.controls { display: none; }
+.counterLap { display: none; }
+
+/* ----- Frame + track + slides ----- */
+
 .frame {
+  order: 2;
   position: relative;
-  border-radius: 16px;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--paper);
-  border: 1px solid rgba(106, 29, 4, .12);
-  /* Keep the 16:9 photo from towering above the fold on wide laptops.
-     At 1240 px the carousel used to fill the column (1240 × 698) which
-     ran past typical laptop viewports. Cap at 960 px centred, still
-     16:9 → ~540 px tall. Phone / tablet keep their full-width treatment
-     (the section's gutter padding does the clamping below 1,100). */
-  max-width: 960px;
-  margin: 0 auto;
+  border: 1px solid rgba(106, 29, 4, .10);
+  margin-top: 10px;
 }
 
 .track {
@@ -77,16 +99,9 @@
   flex: none;
   width: 100%;
   scroll-snap-align: start;
-  /* 16:9 — the committed glimpses (glimpse-01..glimpse-11) are
-     1600 × 900 group photos. A 4:3 window cropped both ends.
-     `max-height: 70vh` so no photo ever takes more than the top
-     70 % of the viewport, however tall the aspect-ratio would be
-     at very narrow widths. */
   aspect-ratio: 16 / 9;
   max-height: 70dvh;
   overflow: hidden;
-  /* Cream (paper) background so a lazy-loading slide doesn't flash
-     white under the photo. */
   background: var(--paper);
 }
 
@@ -98,53 +113,66 @@
   background: var(--paper);
 }
 
-/* Prev/next + expand — laptop only. */
-.nav, .expand { display: none; }
+/* Phone-only prev/next buttons overlaid on the frame edges. */
+.framePhoneNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  border: 0;
+  color: var(--plum-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -8px rgba(28, 25, 23, .3);
+}
+.framePhoneNavPrev { left: 12px; }
+.framePhoneNavNext { right: 12px; }
 
-.dots {
+/* ----- Phone progress bars ----- */
+
+.progress {
+  order: 3;
   list-style: none;
   padding: 0;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   display: flex;
-  justify-content: center;
-  gap: 10px;
+  gap: 4px;
+  width: 100%;
 }
-.dot {
-  width: 10px; height: 10px;
+.progress > li { flex: 1; min-width: 0; }
+.progressBar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  min-height: 4px;
   border: 0;
-  border-radius: 50%;
-  background: rgba(106, 29, 4, .2);
-  cursor: pointer;
   padding: 0;
+  background: rgba(106, 29, 4, .15);
+  border-radius: 2px;
+  cursor: pointer;
   position: relative;
 }
-/* 44px hit around the 10px visual dot. */
-.dot::before {
+/* 44 px tap area around the 4 px bar via ::before so the thin bar is
+   still reachable. */
+.progressBar::before {
   content: "";
   position: absolute;
-  left: -17px; top: -17px;
-  width: 44px; height: 44px;
+  left: 0; right: 0; top: -20px; bottom: -20px;
 }
-.dotActive { background: var(--plum); }
+.progressBarActive { background: var(--plum); }
 
-/* "n / total" counter — shown instead of the 11 dots on narrow phones
-   (< 360 CSS px) where the dots run off the screen even with -17 px
-   insets around each 44 px hit area. */
-.counter {
-  display: none;
-  margin: 10px 0 0;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--secondary-strong);
-}
-@media (max-width: 359.98px) {
-  .dots { display: none; }
-  .counter { display: block; }
-}
+/* ----- Laptop-only thumbnails ----- */
 
-/* ------------- Lightbox ------------- */
+.thumbs { display: none; }
+.thumbImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ----- Lightbox (unchanged — still used for keyboard-arrow jump when
+   invoked programmatically; the expand UI button is removed per the
+   v3 spec but the component stays available). ----- */
 
 .lightbox {
   position: fixed;
@@ -158,7 +186,6 @@
   padding: 20px;
   box-sizing: border-box;
 }
-
 .lightboxClose {
   position: absolute;
   top: 16px; right: 16px;
@@ -172,18 +199,14 @@
   color: var(--ink);
   cursor: pointer;
 }
-
 .lightboxImg {
   width: auto;
   max-width: min(92vw, 1600px);
-  /* dvh so the lightbox image doesn't clip when the iOS URL bar
-     reappears mid-view. */
   max-height: 80dvh;
   height: auto;
   object-fit: contain;
   border-radius: 8px;
 }
-
 .lightboxNav {
   margin-top: 16px;
   display: flex;
@@ -208,40 +231,101 @@
   color: #fff;
 }
 
-/* ------------- Laptop breakpoint ------------- */
+/* ----- Laptop (≥ 1,100) ----- */
 
 @media (min-width: 1100px) {
-  .section { padding: 60px 40px; }
-  .head {
-    text-align: center;
+  .section { padding: 110px 40px 0; }
+
+  .lap {
+    display: grid;
+    /* minmax(0, …) prevents the photo's intrinsic 1,600 px width from
+       blowing out the right track (grid otherwise sizes to min-content
+       and overshoots the 1,240 container). */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 56px;
     align-items: center;
-    padding-bottom: 20px;
-    margin-bottom: 24px;
   }
-  .heading { font-size: clamp(28px, 4vw, 40px); }
-  .lead { font-size: 18px; max-width: 54ch; }
+  /* Restore flex-column within each column so children stack. */
+  .lapLeft, .lapRight {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  /* Phone-only counter next to the heading disappears on laptop. */
+  .counterInline { display: none; }
+  .framePhoneNav { display: none; }
+  .progress { display: none; }
 
-  .frame { border-radius: 20px; }
-  .slide { aspect-ratio: 16 / 9; }
+  /* Reset the phone `order` values so laptop follows DOM order:
+     left column — heading, lead, controls (top to bottom);
+     right column — photo, thumbnails. */
+  .headTop, .lead, .controls, .frame, .thumbs, .progress { order: 0; }
 
-  .nav, .expand {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px; height: 44px;
+  .eyebrow { font-size: 13px; margin-bottom: 10px; }
+  .heading { font-size: 46px; line-height: 1.1; }
+  .lead { font-size: 18px; max-width: 340px; margin: 0; }
+
+  /* Controls row: 48 px prev (outline) + next (filled) + counter. */
+  .controls { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .navCircle {
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: rgba(251, 247, 238, .92);
-    border: 1px solid rgba(106, 29, 4, .12);
-    color: var(--plum);
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    top: 50%;
-    transform: translateY(-50%);
+    border: 1.5px solid var(--plum);
   }
-  .navPrev { left: 12px; }
-  .navNext { right: 12px; }
-  .expand {
-    top: auto; bottom: 12px;
-    left: 50%; transform: translateX(-50%);
+  .navCirclePrev { background: #FFFFFF; color: var(--plum); }
+  .navCircleNext { background: var(--plum); color: #FFFFFF; border-color: var(--plum); }
+  .counterLap {
+    display: inline;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--hull);
+    margin-left: 6px;
+    font-variant-numeric: tabular-nums;
   }
+
+  /* Frame: 24 px radius, max-height 470 px (so a 16:9 at wide laptops
+     stays under the fold even with the hero). */
+  .frame { margin-top: 0; border-radius: 24px; }
+  .slide { max-height: 470px; }
+  .frame, .slide { background: #F4ECDF; }
+
+  /* Thumbnails row: 6 visible, overflow-x scroll; current bordered
+     plum, others 60 % opacity. */
+  .thumbs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 2px 4px;
+    scrollbar-width: thin;
+    scroll-snap-type: x mandatory;
+  }
+  .thumbs::-webkit-scrollbar { height: 6px; }
+  .thumbs::-webkit-scrollbar-thumb { background: rgba(106, 29, 4, .18); border-radius: 3px; }
+  .thumb {
+    flex: 0 0 auto;
+    width: 120px;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #F4ECDF;
+    cursor: pointer;
+    scroll-snap-align: start;
+    opacity: .6;
+    transition: opacity .18s ease-out, border-color .18s ease-out;
+  }
+  .thumb:hover { opacity: 1; }
+  .thumbActive {
+    border-color: var(--plum);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb { transition: none; }
 }

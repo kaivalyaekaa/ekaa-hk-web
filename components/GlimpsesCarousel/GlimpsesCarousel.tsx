@@ -158,104 +158,155 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
 
   const liveState = manual || hovering || focused ? "polite" : "off";
 
+  const counterText = `${String(index + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+
   return (
     <section
       ref={sectionRef}
       className={styles.section}
       aria-labelledby="glimpses-h"
     >
-      <div className={styles.head}>
-        <p className={styles.eyebrow}>EKAA moments</p>
-        <h2 id="glimpses-h" className={styles.heading}>Glimpses of EKAA</h2>
-        <p className={styles.lead}>
-          Explore the beautiful moments, workshops and transformative
-          journeys from our community.
-        </p>
-      </div>
+      <div className={styles.lap}>
+        <div className={styles.lapLeft}>
+          {/* Head: eyebrow + h2. On phone a counter floats to the right
+             of the heading; laptop keeps the counter in the controls
+             row below. */}
+          <div className={styles.headTop}>
+            <div>
+              <p className={styles.eyebrow}>EKAA moments</p>
+              <h2 id="glimpses-h" className={styles.heading}>
+                Glimpses of <em className={styles.headingItalic}>EKAA</em>
+              </h2>
+            </div>
+            <span className={styles.counterInline} aria-hidden="true">{counterText}</span>
+          </div>
 
-      <div
-        className={styles.frame}
-        onPointerEnter={() => setHovering(true)}
-        onPointerLeave={() => setHovering(false)}
-        onFocusCapture={() => setFocused(true)}
-        onBlurCapture={() => setFocused(false)}
-      >
-        <ul className={styles.track} ref={trackRef} aria-live={liveState}>
-          {items.map((g, i) => (
-            <li key={g.id} className={styles.slide} aria-hidden={i !== index ? "true" : undefined}>
-              {i === 0 ? (
-                <Image
-                  src={g.image}
-                  alt={g.alt}
-                  width={1600}
-                  height={900}
-                  sizes="(min-width: 1100px) 960px, 100vw"
-                  className={styles.img}
-                  priority
-                />
-              ) : (
-                <Image
-                  src={g.image}
-                  alt={g.alt}
-                  width={1600}
-                  height={900}
-                  sizes="(min-width: 1100px) 960px, 100vw"
-                  className={styles.img}
-                  loading={isEager(i) ? "eager" : "lazy"}
-                />
-              )}
-            </li>
-          ))}
-        </ul>
+          <p className={styles.lead}>
+            Explore the beautiful moments, workshops and transformative
+            journeys from our community.
+          </p>
 
-        <button
-          type="button"
-          ref={prevBtnRef}
-          className={`${styles.nav} ${styles.navPrev}`}
-          onClick={() => go(index - 1)}
-          aria-label="Previous photo"
-        >
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 6l-6 6 6 6" /></svg>
-        </button>
-        <button
-          type="button"
-          className={`${styles.nav} ${styles.navNext}`}
-          onClick={() => go(index + 1)}
-          aria-label="Next photo"
-        >
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
-        </button>
-        <button
-          type="button"
-          ref={expandBtnRef}
-          className={styles.expand}
-          onClick={() => { setLightbox(index); bumpManual(); }}
-          aria-label="Open full-screen"
-        >
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6" /></svg>
-        </button>
-      </div>
-
-      <ol className={styles.dots} aria-label="Photo navigation">
-        {items.map((_, i) => (
-          <li key={i}>
+          {/* Laptop-only controls row: prev / next 48 px circles + counter. */}
+          <div className={styles.controls}>
             <button
               type="button"
-              aria-label={`Photo ${i + 1} of ${items.length}`}
-              aria-current={i === index ? "true" : undefined}
-              className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
-              onClick={() => go(i)}
-            />
-          </li>
-        ))}
-      </ol>
-      {/* Narrow-phone fallback: 11 dots don't fit on a 320 px screen with
-         44 px tap space between them. CSS hides the dots and shows this
-         "n / total" counter below 360. The counter is aria-hidden because
-         the dots row above announces the same information to AT. */}
-      <p className={styles.counter} aria-hidden="true">
-        {index + 1} / {items.length}
-      </p>
+              ref={prevBtnRef}
+              className={`${styles.navCircle} ${styles.navCirclePrev}`}
+              onClick={() => go(index - 1)}
+              aria-label="Previous photo"
+            >
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button
+              type="button"
+              className={`${styles.navCircle} ${styles.navCircleNext}`}
+              onClick={() => go(index + 1)}
+              aria-label="Next photo"
+            >
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+            <span className={styles.counterLap} aria-hidden="true">{counterText}</span>
+          </div>
+        </div>
+
+        <div className={styles.lapRight}>
+          <div
+            className={styles.frame}
+            onPointerEnter={() => setHovering(true)}
+            onPointerLeave={() => setHovering(false)}
+            onFocusCapture={() => setFocused(true)}
+            onBlurCapture={() => setFocused(false)}
+          >
+            <ul className={styles.track} ref={trackRef} aria-live={liveState}>
+              {items.map((g, i) => (
+                <li key={g.id} className={styles.slide} aria-hidden={i !== index ? "true" : undefined}>
+                  {i === 0 ? (
+                    <Image
+                      src={g.image}
+                      alt={g.alt}
+                      width={1600}
+                      height={900}
+                      sizes="(min-width: 1100px) 60vw, 100vw"
+                      className={styles.img}
+                      priority
+                    />
+                  ) : (
+                    <Image
+                      src={g.image}
+                      alt={g.alt}
+                      width={1600}
+                      height={900}
+                      sizes="(min-width: 1100px) 60vw, 100vw"
+                      className={styles.img}
+                      loading={isEager(i) ? "eager" : "lazy"}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            {/* Phone-only prev / next buttons overlaid on the frame edges.
+               Hidden ≥ 1,100 — laptop uses the circle buttons in the
+               controls row above. */}
+            <button
+              type="button"
+              className={`${styles.framePhoneNav} ${styles.framePhoneNavPrev}`}
+              onClick={() => go(index - 1)}
+              aria-label="Previous photo"
+            >
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button
+              type="button"
+              className={`${styles.framePhoneNav} ${styles.framePhoneNavNext}`}
+              onClick={() => go(index + 1)}
+              aria-label="Next photo"
+            >
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+
+          {/* Phone: slim progress bars under the photo, one per photo.
+             Hidden on laptop. */}
+          <ol className={styles.progress} aria-label="Photo navigation">
+            {items.map((_, i) => (
+              <li key={i}>
+                <button
+                  type="button"
+                  aria-label={`Photo ${i + 1} of ${items.length}`}
+                  aria-current={i === index ? "true" : undefined}
+                  className={`${styles.progressBar} ${i === index ? styles.progressBarActive : ""}`}
+                  onClick={() => go(i)}
+                />
+              </li>
+            ))}
+          </ol>
+
+          {/* Laptop: scrollable thumbnail row. Hidden on phone. */}
+          <div className={styles.thumbs} aria-label="Photo thumbnails">
+            {items.map((g, i) => (
+              <button
+                key={g.id}
+                type="button"
+                className={`${styles.thumb} ${i === index ? styles.thumbActive : ""}`}
+                onClick={() => go(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-current={i === index ? "true" : undefined}
+              >
+                <Image
+                  src={g.image}
+                  alt=""
+                  width={320}
+                  height={180}
+                  sizes="120px"
+                  className={styles.thumbImg}
+                  loading="lazy"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {lightbox !== null && (
         <Lightbox
