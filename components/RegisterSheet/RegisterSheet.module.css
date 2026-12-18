@@ -196,3 +196,15 @@
   color: var(--plum);
   text-decoration: none;
 }
+
+/* Laptop reduced-motion: the 1,100+ block above overrides the phone
+   animation with `sheet-dialog-in`, so the earlier
+   `(prefers-reduced-motion: reduce)` rule no longer reaches it. Repeat
+   the kill here so laptop users with reduced motion get a still dialog
+   (no fade, no translate-in). Must sit at the very END of the file so
+   source order wins; a media-and-media rule would have the same
+   specificity as the earlier reduced-motion rule and lose to a later
+   `.sheet { animation: … }` without this trailing override. */
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .sheet { animation: none; }
+}

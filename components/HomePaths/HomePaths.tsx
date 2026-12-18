@@ -77,7 +77,7 @@ export function HomePaths() {
               <li className={styles.chip}>Workshops</li>
               <li className={styles.chip}>Retreats</li>
             </ul>
-            <Link href="/programmes#path-two" className={`btn--p3 ${styles.cardCta}`}>Explore personal growth →</Link>
+            <Link href="/programmes#path-two" className={`btn--p3-out ${styles.cardCta}`}>Explore personal growth →</Link>
           </article>
         </div>
 

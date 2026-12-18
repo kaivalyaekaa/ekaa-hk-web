@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
 import type { Glimpse } from "@/lib/types";
 import styles from "./GlimpsesCarousel.module.css";
@@ -10,8 +9,9 @@ import styles from "./GlimpsesCarousel.module.css";
 //
 // Layout: one 16:9 photo at a time inside a capped frame (max 960 CSS
 // px on laptop so the photo doesn't tower above the fold; full-width on
-// phone / tablet). Prev/next buttons, expand to full-screen lightbox,
-// dots underneath, swipe on touch, narrow-phone "n / total" counter.
+// phone / tablet). Prev/next buttons on the frame edges (phone) or a
+// circle-pair in the controls row (laptop), progress bars under the
+// photo (phone) or a scrollable thumb row (laptop), swipe on touch.
 //
 // Autoplay: advances every 5 s on every width. Pauses on pointer hover,
 // keyboard focus, 10 s after any manual interaction (swipe / dot /
@@ -51,7 +51,6 @@ function useReduceMotion(): boolean {
 function CarouselInner({ items }: { items: Glimpse[] }) {
   const reduceMotion = useReduceMotion();
   const [index, setIndex] = useState(0);
-  const [lightbox, setLightbox] = useState<number | null>(null);
   // `manual` turns true on user interaction; a timer flips it back to
   // false after 10 s so autoplay resumes. `hovering` / `focused` are
   // sticky pointer / focus flags.
@@ -62,8 +61,6 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
   const [tabVisible, setTabVisible] = useState(true);
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
-  const prevBtnRef = useRef<HTMLButtonElement>(null);
-  const expandBtnRef = useRef<HTMLButtonElement>(null);
   const manualTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const bumpManual = useCallback(() => {
@@ -133,7 +130,6 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
   // Autoplay loop.
   useEffect(() => {
     if (reduceMotion) return;
-    if (lightbox !== null) return;
     if (manual || hovering || focused || !inView || !tabVisible) return;
     const t = setInterval(() => {
       // Compute next index, update state, then scroll the track.
@@ -142,7 +138,7 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
       scrollToIndex(n);
     }, AUTOPLAY_MS);
     return () => clearInterval(t);
-  }, [reduceMotion, lightbox, manual, hovering, focused, inView, tabVisible, items.length, index, scrollToIndex]);
+  }, [reduceMotion, manual, hovering, focused, inView, tabVisible, items.length, index, scrollToIndex]);
 
   // Eager-load the current slide and its immediate neighbours; the rest
   // stay lazy. Window of 3 travels with the index, so a swipe to the
@@ -190,7 +186,6 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
           <div className={styles.controls}>
             <button
               type="button"
-              ref={prevBtnRef}
               className={`${styles.navCircle} ${styles.navCirclePrev}`}
               onClick={() => go(index - 1)}
               aria-label="Previous photo"
@@ -307,95 +302,6 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
           </div>
         </div>
       </div>
-
-      {lightbox !== null && (
-        <Lightbox
-          items={items}
-          index={lightbox}
-          onClose={() => {
-            setLightbox(null);
-            setTimeout(() => expandBtnRef.current?.focus(), 30);
-          }}
-          onChange={(i) => setLightbox(i)}
-        />
-      )}
     </section>
-  );
-}
-
-function Lightbox({
-  items,
-  index,
-  onClose,
-  onChange,
-}: {
-  items: Glimpse[];
-  index: number;
-  onClose: () => void;
-  onChange: (i: number) => void;
-}) {
-  const [mounted, setMounted] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const t = setTimeout(() => closeRef.current?.focus(), 30);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.preventDefault(); onClose(); return; }
-      if (e.key === "ArrowRight") { onChange((index + 1) % items.length); return; }
-      if (e.key === "ArrowLeft") { onChange((index - 1 + items.length) % items.length); return; }
-      if (e.key !== "Tab") return;
-      // Minimal trap — only the close button and the arrows live inside.
-      e.preventDefault();
-      closeRef.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [index, items.length, onChange, onClose]);
-
-  if (!mounted) return null;
-
-  const g = items[index];
-  return createPortal(
-    <div
-      className={styles.lightbox}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Photo full-screen"
-    >
-      <button
-        type="button"
-        className={styles.lightboxClose}
-        onClick={onClose}
-        ref={closeRef}
-        aria-label="Close"
-      >
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </button>
-      <Image
-        src={g.image}
-        alt={g.alt}
-        width={2400}
-        height={1350}
-        sizes="100vw"
-        className={styles.lightboxImg}
-      />
-      <div className={styles.lightboxNav}>
-        <button type="button" onClick={() => onChange((index - 1 + items.length) % items.length)} aria-label="Previous photo" className={styles.lightboxArrow}>
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 6l-6 6 6 6" /></svg>
-        </button>
-        <span className={styles.lightboxCount}>{index + 1} / {items.length}</span>
-        <button type="button" onClick={() => onChange((index + 1) % items.length)} aria-label="Next photo" className={styles.lightboxArrow}>
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
-        </button>
-      </div>
-    </div>,
-    document.body
   );
 }

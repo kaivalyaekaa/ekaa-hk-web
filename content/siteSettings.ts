@@ -94,6 +94,18 @@ export const siteSettings: SiteSettings = {
   // "News Magazine" card renders only while this is set. Update title,
   // url and coverImage each month; leave pastUrl unset until an archive
   // page exists.
+  //
+  // How to update INSIGHT each month
+  //  1. Drop the new PDF and cover JPG into public/assets/media/, named
+  //     `insight-YYYY-MM.pdf` and `insight-cover-YYYY-MM.jpg`.
+  //  2. Update the four fields below: `title` to
+  //     "INSIGHT — <Month Year>" (e.g. "INSIGHT — January 2027"),
+  //     `url` to the new PDF path, `coverImage` to the new cover path,
+  //     and replace the three `highlights` strings with the new issue's
+  //     feature titles (plain text, British spelling, em-dash between
+  //     title and byline/kind).
+  //  3. The home page's "In this issue · <Month>" label is derived from
+  //     `title` automatically — no further edits needed.
   insightIssue: {
     title: "INSIGHT — December 2026",
     url: "/assets/media/insight-2026-12.pdf",
