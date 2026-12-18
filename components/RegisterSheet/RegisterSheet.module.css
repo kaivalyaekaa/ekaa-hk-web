@@ -1,4 +1,9 @@
-/* Register bottom sheet — docs/design/register-sheet-phone.html. */
+/* Register sheet.
+   Phone / tablet (<1,100): bottom sheet per docs/design/register-sheet-phone.html.
+   Laptop (≥1,100): centred dialog (max-width 560 px, rounded, dimmed
+   backdrop, Escape and backdrop-click close, focus trap + return).
+   The component + provider are shared across both — only the CSS
+   placement differs. */
 
 .root {
   position: fixed;
@@ -38,8 +43,34 @@
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
+@keyframes sheet-dialog-in {
+  from { opacity: 0; transform: translate(-50%, -48%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
 @media (prefers-reduced-motion: reduce) {
   .sheet { animation: none; }
+}
+
+/* ----- Laptop dialog mode ----- */
+
+@media (min-width: 1100px) {
+  .sheet {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100dvh - 48px);
+    border-radius: 20px;
+    padding: 24px 32px 28px;
+    box-shadow: 0 30px 60px -12px rgba(28, 25, 23, .3);
+    animation: sheet-dialog-in 200ms cubic-bezier(.2, .8, .2, 1);
+    transform-origin: center;
+  }
+  /* Drag handle looks out of place in a centred dialog. */
+  .handle { display: none; }
 }
 
 .handle {

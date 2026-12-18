@@ -1,210 +1,197 @@
-/* Home — Looking for a therapist + Founder (approved 14 Dec 2026).
-   Laptop: two cards side by side, left rose, right plum with a 220px
-   gold-ringed portrait on the left. Phone: two half-width tiles,
-   56px portrait, play badge small. */
+/* Home — Therapist + Register (v3 wording, 18 Dec 2026).
+   Two cards on every size — phone stacks them, tablet + laptop
+   place them side by side at equal heights. Founder tile is an
+   optional third card that drops below the row when a videoUrl
+   is configured; hidden otherwise. */
 
 .section {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 14px var(--gutter) 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  padding: 40px var(--gutter) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-/* Heal-only mode: the founder tile is suppressed (no video URL), so the
-   therapist card spans the whole row instead of leaving a dead half.
-   Laptop override is in the ≥1,100 block below — the base `.section`
-   is 2-col at every width, so a single-column rule has to repeat
-   inside each breakpoint. */
-.sectionHealOnly { grid-template-columns: 1fr; }
-.sectionHealOnly .cardTherapist { min-height: 170px; }
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
-/* ----- left card ----- */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
 
 .cardTherapist {
-  position: relative;
-  overflow: hidden;
-  padding: 16px;
-  border-radius: 16px;
-  background: linear-gradient(160deg, var(--rose-tint) 0%, var(--paper) 70%);
-  border: 1px solid rgba(211, 108, 103, .35);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: flex-start;
-  box-sizing: border-box;
-  min-height: 150px;
-  color: var(--ink);
-  text-decoration: none;
+  background: var(--tint-rose);
+  border: 1px solid rgba(211, 108, 103, .25);
+}
+.cardRegister {
+  background: #FFFFFF;
+  border: 1px solid rgba(201, 168, 120, .55);
 }
 
-.phoneIcon { display: block; }
-.heartArt { display: none; position: absolute; right: -40px; bottom: -40px; width: 260px; height: 260px; opacity: .35; }
-
-.eyebrow {
+.label {
   margin: 0;
+  position: relative;
   font-size: 12px;
-  letter-spacing: .14em;
+  font-weight: 700;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  font-weight: 600;
   color: var(--sail-deep);
 }
-.eyebrowGold { color: var(--gold-deep); }
 
-.cardTitle {
-  margin: 6px 0 0;
+.heading {
+  margin: 0;
+  position: relative;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 26px;
+  line-height: 1.15;
   color: var(--hull);
-  line-height: 1.2;
 }
 
-.cardLead {
+.text {
   margin: 0;
-  font-size: 13px;
+  position: relative;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: var(--secondary-strong);
-  line-height: 1.45;
+  max-width: 44ch;
 }
-.cardLeadShort { display: block; }
-.cardLeadLong { display: none; }
-.founderLeadLaptop { display: none; }
 
 .cta {
-  margin-top: auto;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--plum);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  position: relative;
+  align-self: flex-start;
+  margin-top: 4px;
 }
-.ctaPrimary {}
 
-/* ----- right card ----- */
+.fineprint {
+  margin: 10px 0 0;
+  position: relative;
+  font-size: 14px;
+  color: var(--secondary);
+}
+.waLink {
+  color: var(--plum);
+  font-weight: 600;
+  text-decoration: none;
+}
+.waLink:hover { color: var(--plum-deep); }
+
+/* Phone/tablet hide the big heart line-art; laptop shows it. */
+.heartArt { display: none; }
+
+/* ----- Founder tile (hidden unless videoUrl is set) ----- */
 
 .cardFounder {
-  position: relative;
-  padding: 16px;
-  border-radius: 16px;
-  background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%);
-  border: 1px solid rgba(184, 146, 90, .45);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: flex-start;
-  box-sizing: border-box;
-  min-height: 150px;
+  background: var(--tint-plum);
+  border: 1px solid rgba(110, 45, 121, .2);
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
 }
 
-.portrait {
+.founderPortrait {
+  flex: none;
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--gold);
-  box-shadow: 0 0 0 4px rgba(201, 168, 120, .18);
+  border: 2px solid var(--gold);
+  background: #FFFFFF;
   padding: 0;
-  background: none;
   cursor: pointer;
 }
-.portrait[disabled] { cursor: default; }
-.portraitImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.founderPortraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .playBadge {
   position: absolute;
-  left: 50%; top: 50%;
-  width: 22px; height: 22px;
-  margin: -11px 0 0 -11px;
+  right: 4px;
+  bottom: 4px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: rgba(251, 247, 238, .92);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 10px rgba(74, 22, 74, .3);
 }
-.playBadge svg { width: 10px; height: 10px; }
 
 .founderBody {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  width: 100%;
+  gap: 8px;
 }
-
 .watchLink {
-  margin-top: auto;
+  align-self: flex-start;
   background: none;
   border: 0;
-  padding: 0;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 10px 0;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--plum);
   cursor: pointer;
-  text-align: left;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
 }
-.watchLink[disabled] { cursor: default; opacity: .6; }
+.watchLink:hover { color: var(--plum-deep); }
 
-/* ------------- Laptop/desktop: two cards wider, portrait 220px ------------- */
+/* ----- Tablet + laptop: two-card row ----- */
+
+@media (min-width: 700px) {
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .card { height: 100%; padding: 36px 36px; gap: 14px; }
+  .heading { font-size: 30px; }
+  .cardFounder {
+    flex-direction: row;
+    padding: 28px 32px;
+  }
+  .founderPortrait { width: 160px; height: 160px; }
+}
+
+/* ----- Laptop ----- */
 
 @media (min-width: 1100px) {
-  .section {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-    padding: 90px 40px;
+  .section { padding: 110px 40px 120px; gap: 24px; }
+  .row { gap: 24px; }
+  .card { padding: 42px 42px 44px; gap: 14px; }
+  .heading { font-size: 36px; }
+  .text { font-size: 17px; max-width: 420px; }
+  .fineprint { font-size: 15px; }
+
+  .heartArt {
+    display: block;
+    position: absolute;
+    right: -24px;
+    bottom: -30px;
+    pointer-events: none;
   }
-  /* Heal-only mode on laptop: one full-width card, and the 90 px top
-     padding shrinks to the 56 px that the rest of the home sections
-     use (HomeHealInsight, HomeStarts, …). */
-  .sectionHealOnly {
-    grid-template-columns: 1fr;
-    padding: 56px 40px;
-  }
-  .cardTherapist {
-    padding: 40px 36px;
-    border-radius: 24px;
-    gap: 14px;
-    min-height: auto;
-  }
-  .phoneIcon { display: none; }
-  .heartArt { display: block; }
-  .eyebrow { font-size: 12px; }
-  .cardTitle { font-size: clamp(28px, 3vw, 34px); margin: 0; }
-  .cardLead { font-size: 17px; max-width: 36ch; line-height: 1.55; color: var(--secondary-strong); }
-  .cardLeadShort { display: none; }
-  .cardLeadLong { display: block; }
-  .founderLeadLaptop { display: block; }
-  .cta {
-    margin-top: 8px;
-    min-height: 48px;
-    padding: 0 26px;
-    background: var(--plum);
-    color: #fff;
-    border-radius: var(--radius-pill);
-    font-size: 16px;
-  }
-  .cta:hover { background: var(--plum-deep); color: #fff; }
 
   .cardFounder {
-    padding: 32px;
-    border-radius: 24px;
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 26px;
+    padding: 36px 44px;
+    gap: 34px;
     align-items: center;
-    min-height: auto;
   }
-  .portrait {
-    width: 220px;
-    height: 220px;
-    box-shadow: 0 0 0 10px rgba(201, 168, 120, .18), 0 16px 40px rgba(74, 22, 74, .14);
-  }
-  .playBadge { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
-  .playBadge svg { width: 22px; height: 22px; }
-  .watchLink { font-size: 16px; }
+  .founderPortrait { width: 220px; height: 220px; }
+  .playBadge { width: 54px; height: 54px; right: 10px; bottom: 10px; }
 }

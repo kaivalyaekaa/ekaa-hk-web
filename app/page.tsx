@@ -10,7 +10,6 @@ import { GlimpsesCarousel } from "@/components/GlimpsesCarousel/GlimpsesCarousel
 import { HomeUpcoming } from "@/components/HomeUpcoming/HomeUpcoming";
 import { glimpses } from "@/content/glimpses";
 import { HomeTherapistFounder } from "@/components/HomeTherapistFounder/HomeTherapistFounder";
-import { HomeRegister } from "@/components/HomeRegister/HomeRegister";
 import { siteSettings } from "@/content/siteSettings";
 
 export const metadata: Metadata = {
@@ -63,8 +62,13 @@ export default function Home() {
         <GlimpsesCarousel glimpses={glimpses} />
         <HomeMap stats={siteSettings.stats} />
         <HomeUpcoming insightIssue={siteSettings.insightIssue} />
+        {/* HomeTherapistFounder is now the Therapist + Register row —
+           the right card is the Register-your-interest card, so the
+           separate HomeRegister section is gone. All "Keep me informed"
+           buttons carry `data-open-register` and RegisterSheet (via
+           RegisterSheetProvider) opens as a bottom sheet below 1,100
+           and as a centred dialog from 1,100 up. */}
         <HomeTherapistFounder videoUrl={siteSettings.founderVideoUrl} />
-        <HomeRegister />
       </main>
       <Footer />
       <BottomBar />

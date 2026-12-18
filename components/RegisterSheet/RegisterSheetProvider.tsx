@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { RegisterSheet } from "./RegisterSheet";
 
 // Mounted once in app/layout.tsx. Intercepts clicks on any element
-// marked `data-open-register` and opens the sheet on phone/tablet
-// (<1,100px). On laptop it lets the native link go (href="#register"),
-// so the page scrolls to the inline form instead. Reduced-motion is
-// delegated to the sheet's own CSS — we just open/close the state.
+// marked `data-open-register` and opens the sheet at every width.
+// Phone / tablet (<1,100): renders as a bottom sheet. Laptop (≥1,100):
+// renders as a centred dialog — same component, media-queried CSS.
+// Reduced-motion is delegated to the sheet's own CSS; we only own
+// open / close state and the focus-return ref.
 export function RegisterSheetProvider() {
   const [open, setOpen] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -18,8 +19,6 @@ export function RegisterSheetProvider() {
       if (!target) return;
       const trigger = target.closest<HTMLElement>("[data-open-register]");
       if (!trigger) return;
-      // Laptop: ignore, let the anchor scroll to the inline form.
-      if (window.matchMedia("(min-width: 1100px)").matches) return;
       e.preventDefault();
       openerRef.current = trigger;
       setOpen(true);
