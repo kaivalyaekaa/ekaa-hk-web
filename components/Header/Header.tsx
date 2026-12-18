@@ -316,7 +316,10 @@ export function Header() {
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
               </svg>
-              Upcoming Programs
+              {/* Below 420 CSS-px the pill reads "Upcoming" (CSS hides the
+                 " Programs" span) so the header stays balanced on narrow
+                 phones. ≥420 keeps the full label. */}
+              Upcoming<span className={styles.scheduleMobileSuffix}> Programs</span>
             </Link>
           )}
           <a

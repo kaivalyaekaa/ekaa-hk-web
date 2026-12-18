@@ -60,14 +60,17 @@
 .snap {
   display: flex;
   gap: 16px;
-  padding: 10px 16px 14px;
+  padding: 10px var(--gutter) 14px;
   margin: 0 auto;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
   -webkit-overflow-scrolling: touch;
   max-width: 720px;
   box-sizing: border-box;
+  scrollbar-width: none;
 }
+.snap::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
 .tile {
   flex: none;
@@ -86,7 +89,7 @@
 .tileRegister {
   width: 250px;
   padding: 16px;
-  background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%);
+  background: #fff;
 }
 .tileHead {
   font-family: var(--font-display);
@@ -109,9 +112,13 @@
 .tileMag {
   width: 250px;
   padding: 14px;
-  flex-direction: row;
+  /* row-reverse so the cover image sits on the right-hand side of the
+     tile — when the 2nd tile peeks past the right edge of the snap row
+     the visitor sees the image area, not a chopped headline. */
+  flex-direction: row-reverse;
   gap: 12px;
   align-items: center;
+  background: #fff;
 }
 .tileMagCover {
   width: 84px; height: 109px;
@@ -134,6 +141,22 @@
   align-items: center;
   text-align: center;
   background: #F4ECDF;
+}
+
+/* ------------- Tablet (700-1099): two-column grid, no scroll ------------- */
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .snap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .snap > :nth-child(n+3) { display: none; }
+  .tileRegister,
+  .tileMag { width: auto; }
+  .tileMag { align-items: stretch; }
 }
 
 /* ------------- Laptop: two-column ------------- */

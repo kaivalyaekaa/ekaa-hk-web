@@ -13,13 +13,17 @@ import styles from "./HomeTherapistFounder.module.css";
 // our founder" on the right with the 220px gold-ringed portrait + play
 // button. Phone: two half-width tiles of the same content, 56px portrait
 // circle. Video opens the existing VideoPopup when a URL is configured.
+//
+// When `videoUrl` is empty the founder tile is suppressed completely —
+// no disabled Watch-the-video button, no disabled portrait button. The
+// Heal tile spans the row via `.sectionHealOnly` grid override.
 export function HomeTherapistFounder({ videoUrl }: { videoUrl?: string }) {
   const therapistsPublished = isPagePublished("therapists");
   const [videoOpen, setVideoOpen] = useState(false);
   const canPlay = Boolean(videoUrl);
   return (
-    <section className={styles.section} aria-labelledby="therap-h">
-      <h2 id="therap-h" className="sr-only">Find a therapist and watch a word from our founder</h2>
+    <section className={`${styles.section} ${!canPlay ? styles.sectionHealOnly : ""}`} aria-labelledby="therap-h">
+      <h2 id="therap-h" className="sr-only">{canPlay ? "Find a therapist and watch a word from our founder" : "Find a therapist"}</h2>
 
       <article className={styles.cardTherapist}>
         {/* faint heart line-drawing bottom-right, laptop only */}
@@ -50,42 +54,42 @@ export function HomeTherapistFounder({ videoUrl }: { videoUrl?: string }) {
         </Link>
       </article>
 
-      <article className={styles.cardFounder}>
-        <button
-          type="button"
-          className={styles.portrait}
-          onClick={() => canPlay && setVideoOpen(true)}
-          disabled={!canPlay}
-          aria-label="Play the welcome video"
-        >
-          <Image
-            src="/assets/media/yuvraj-kapadia-600.webp"
-            alt=""
-            width={600}
-            height={600}
-            sizes="(min-width: 1100px) 220px, 56px"
-            className={styles.portraitImg}
-          />
-          <span aria-hidden="true" className={styles.playBadge}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#6E2D79" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-          </span>
-        </button>
-        <div className={styles.founderBody}>
-          <p className={`${styles.eyebrow} ${styles.eyebrowGold}`}>Welcome to EKAA</p>
-          <h3 className={styles.cardTitle}>A word from our founder</h3>
-          <p className={`${styles.cardLead} ${styles.founderLeadLaptop}`}>
-            Yuvraj Kapadia, Founder-Director, on what EKAA brings to Hong Kong.
-          </p>
+      {canPlay && (
+        <article className={styles.cardFounder}>
           <button
             type="button"
-            className={styles.watchLink}
-            onClick={() => canPlay && setVideoOpen(true)}
-            disabled={!canPlay}
+            className={styles.portrait}
+            onClick={() => setVideoOpen(true)}
+            aria-label="Play the welcome video"
           >
-            Watch the video →
+            <Image
+              src="/assets/media/yuvraj-kapadia-600.webp"
+              alt=""
+              width={600}
+              height={600}
+              sizes="(min-width: 1100px) 220px, 56px"
+              className={styles.portraitImg}
+            />
+            <span aria-hidden="true" className={styles.playBadge}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#6E2D79" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            </span>
           </button>
-        </div>
-      </article>
+          <div className={styles.founderBody}>
+            <p className={`${styles.eyebrow} ${styles.eyebrowGold}`}>Welcome to EKAA</p>
+            <h3 className={styles.cardTitle}>A word from our founder</h3>
+            <p className={`${styles.cardLead} ${styles.founderLeadLaptop}`}>
+              Yuvraj Kapadia, Founder-Director, on what EKAA brings to Hong Kong.
+            </p>
+            <button
+              type="button"
+              className={styles.watchLink}
+              onClick={() => setVideoOpen(true)}
+            >
+              Watch the video →
+            </button>
+          </div>
+        </article>
+      )}
 
       {canPlay && (
         <VideoPopup

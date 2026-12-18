@@ -26,10 +26,13 @@ type Props = { stats: Stats };
 // `arc` strokes draw in once, staggered 250 ms; `tr` is a small
 // white/plum circle that travels along each route in a 3.6 s loop.
 //
-// Phone (<1,100): same card, viewBox cropped to "560 150 420 230"
-// so India → Hong Kong fills the width; chips drawn only for India,
-// Hong Kong, Singapore, UAE and China; strokes ×1.6; the country
-// pill row wraps; stats 3×2.
+// Phone (<1,100): same whole-world viewBox so all nine country dots
+// stay visible. The chips row is reduced to Hong Kong only — the
+// country pill list under the map already names all nine, so the
+// chips would just crowd the map. Marker radii are scaled up on
+// phone so the dots render at least 8 px on a 360 px screen (the
+// SVG stretches the viewBox 870 → ~328 CSS, so a raw r = 6.5 would
+// paint as 4.9 px; r = 11 lands at ~8 px).
 //
 // Reduced motion: every element rendered in its final state, no
 // animation. Count-up still runs.
@@ -62,15 +65,15 @@ type ChipSpec = {
 // so the text sits a consistent distance from each marker (chips rendered
 // as SVG so they share the map's transform).
 const CHIPS: ChipSpec[] = [
-  { key: "India",     label: "India",     x: 675.0, y: 291.7, w: 57, phone: true },
+  { key: "India",     label: "India",     x: 675.0, y: 291.7, w: 57 },
   { key: "USA",       label: "USA",       x: 212.2, y: 177.3, w: 42 },
-  { key: "UAE",       label: "UAE",       x: 598.1, y: 225.2, w: 42, phone: true },
-  { key: "China",     label: "China",     x: 837.1, y: 176.3, w: 57, phone: true },
+  { key: "UAE",       label: "UAE",       x: 598.1, y: 225.2, w: 42 },
+  { key: "China",     label: "China",     x: 837.1, y: 176.3, w: 57 },
   { key: "Hong Kong", label: "Hong Kong", x: 836.8, y: 252.1, w: 87, phone: true, darkFill: true },
   { key: "Nigeria",   label: "Nigeria",   x: 473.5, y: 325.8, w: 72 },
   { key: "Colombia",  label: "Colombia",  x: 253.6, y: 330.8, w: 79 },
   { key: "Iran",      label: "Iran",      x: 587.9, y: 187.2, w: 50 },
-  { key: "Singapore", label: "Singapore", x: 805.9, y: 326.2, w: 87, phone: true },
+  { key: "Singapore", label: "Singapore", x: 805.9, y: 326.2, w: 87 },
 ];
 
 // Quadratic Bézier control points lifted upward per the spec's
@@ -176,7 +179,14 @@ export function HomeMap({ stats }: Props) {
   const markers = worldMap.markers as Record<string, { x: number; y: number }>;
   const highlighted = worldMap.highlighted as Record<string, string>;
   const india = markers[INDIA_KEY];
-  const viewBox = phone ? "560 150 420 230" : worldMap.viewBox;
+  // Whole-world viewBox at every width — the earlier phone crop
+  // ("560 150 420 230") hid five of the nine countries.
+  const viewBox = worldMap.viewBox;
+  // Marker radii — bumped on phone so the smallest dot reads ≥ 8 px
+  // on a 360 px screen (328 CSS wide → viewBox scale ≈ 0.377).
+  const rPlum = phone ? 11 : 6.5;
+  const rHk   = phone ? 13 : 8;
+  const rHalo = phone ? 24 : 18;
 
   return (
     <section
@@ -293,14 +303,14 @@ export function HomeMap({ stats }: Props) {
                 const isHk = name === "Hong Kong";
                 return (
                   <g key={`cen-${name}`} className={styles.cen} style={{ animationDelay: `${0.20 + i * 0.10}s` }}>
-                    <circle cx={m.x} cy={m.y} r="18" fill="#D36C67" opacity=".22" />
+                    <circle cx={m.x} cy={m.y} r={rHalo} fill="#D36C67" opacity=".22" />
                     <circle
                       cx={m.x}
                       cy={m.y}
-                      r={isHk ? 8 : 6.5}
+                      r={isHk ? rHk : rPlum}
                       fill={isHk ? "#4A164A" : "#6E2D79"}
                       stroke="#fff"
-                      strokeWidth="2.4"
+                      strokeWidth={phone ? 3.2 : 2.4}
                     />
                   </g>
                 );

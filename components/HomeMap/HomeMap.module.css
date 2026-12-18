@@ -7,6 +7,13 @@
   padding: 14px var(--gutter) 0;
 }
 
+/* Tablet (700-1099): sit in the same centred 720 px column as the
+   other home sections, so the map card doesn't bleed to the tablet
+   edges while /home, /register etc. are capped. */
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .section { max-width: 720px; }
+}
+
 .card {
   position: relative;
   border-radius: 20px;
@@ -181,18 +188,20 @@
   .pulse { animation: none !important; display: none; }
 }
 
-/* ---------- Phone (<1,100): heavier strokes, cropped viewBox ---------- */
+/* ---------- Phone + tablet (<1,100): whole-world viewBox, only the
+   Hong Kong chip, slightly heavier strokes on the static world. ---- */
 @media (max-width: 1099.98px) {
-  .section { padding: 14px 16px 0; }
   .card { border-radius: 16px; padding: 16px 16px 14px; }
   .head { gap: 8px; }
   .legend { font-size: 12px; gap: 12px; }
   .heading { font-size: 22px; }
-  /* Heavier strokes scaled against the (cropped) viewBox. */
-  .arc      { stroke-width: 3.5; }
-  .arcGlow  { stroke-width: 9; }
-  .hi       { stroke-width: 1.4; }
-  .land     { stroke-width: 1.1; }
+  /* Modest stroke bump so land + highlighted countries read on a
+     ~360 CSS-px wide SVG. Arcs stay thin so they don't overpower
+     the countries. */
+  .arc      { stroke-width: 2.6; }
+  .arcGlow  { stroke-width: 7; }
+  .hi       { stroke-width: 1.1; }
+  .land     { stroke-width: .9; }
   .countries { gap: 6px; }
   .countries li { font-size: 12px; padding: 5px 10px; }
   .statsStripWrap :global([class*="statNum"]) { font-size: 24px !important; }
