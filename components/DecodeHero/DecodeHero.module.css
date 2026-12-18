@@ -5,6 +5,9 @@
   padding: 26px var(--gutter) 0;
   box-sizing: border-box;
   text-align: center;
+  /* Mandala + arch background art is 300 px min and bleeds past the
+     content column on 280 phones. Clip to keep body `overflow-x` clean. */
+  overflow-x: clip;
 }
 
 /* Arched rose border matching decode-laptop.html's hero (stroke rose,

@@ -94,13 +94,14 @@ Ran against `localhost:3000` after the A-I commits landed. 12 routes × 33 viewp
 |---|---|
 | `f67a8dc` | A. One page gutter token (`--gutter` 16 / 22 / 40) |
 | `971679a` | B. Home: whole-world map, Upcoming row gutter, heal-only layout, narrow-phone "Upcoming" pill |
-| *(pending)* | C. Glimpses — 11 photos, 16:9 on phone, counter, lazy-load |
+| `7cdab48` | C. Glimpses — 11 photos, 16:9 on phone, counter, lazy-load |
 | `68c5dde` | D. /programmes, WhatsApp buttons, /about, /schedule, detail heroes |
 | `1a94ba2` | D12 follow-up: /schedule interest form in the Home Register card style |
 | `8da1865` | H. One layout switch point: Header + BottomBar + body reserve all at 1100 |
 | `e03e2c9` | H follow-up: WhatsAppFloat + Footer breakpoints to 1100 too |
-| *(pending)* | I. AfterBornAgain shared component (replaces HypnotherapyNextStep) |
-| *(this commit)* | E. Final sweep nits (/workshops disc + /schedule search input) + audit doc |
+| `c5633b8` | I. AfterBornAgain shared component (replaces HypnotherapyNextStep) |
+| `0b97e8d` | E. Final sweep nits (/workshops disc + /schedule search input) + audit doc |
+| *(this commit)* | E follow-up: /schedule 44 px day pills + /hypnotherapy, /decode, /tasso hero clip at 280 |
 
 ### Clean routes (33 / 33 devices)
 
