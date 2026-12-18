@@ -1,17 +1,15 @@
 /* Home — Two paths.
-   Phone/tablet: two 72px tap rows, no mandala, no section heading.
-   Laptop (≥1100px): two cards + rotating mandala + flow thread.
-   docs/design/home-phone.html + docs/design/home-laptop.html #paths */
+   Phone / tablet: two 72 px tap rows, no mandala, no section heading.
+   Laptop (≥1,100): one white card with a gold hairline and soft shadow,
+   pulled up -96 px over the hero; a centred head + two tinted cards +
+   a micro-notice under them. */
 
-/* ------------- Phone/tablet base ------------- */
+/* ------------- Phone / tablet base ------------- */
 
 .section {
   position: relative;
   background: var(--paper);
 }
-
-/* Mandala hidden on phone; it is a laptop-only accent. */
-.mandala { display: none; }
 
 .inner {
   position: relative;
@@ -52,11 +50,11 @@
   color: var(--secondary-strong);
 }
 
-/* Cards are laptop-only. Hide on phone so the page doesn't carry an
-   empty slot below the rows. */
+/* Cards + footnote are laptop-only. */
 .cards { display: none; }
+.footnote { display: none; }
 
-/* ------------- Phone/tablet rows ------------- */
+/* ------------- Phone / tablet rows ------------- */
 
 .rows {
   width: 100%;
@@ -122,152 +120,178 @@
   align-items: center;
 }
 
-/* ------------- Laptop-only cards + mandala + flow thread ------------- */
-
-.thread { position: absolute; left: 0; right: 0; top: 56px; width: 100%; height: 60px; }
-.thread path {
-  stroke-dasharray: 6 8;
-  animation: paths-flow 3s linear infinite;
-}
-@keyframes paths-flow { to { stroke-dashoffset: -56; } }
-@media (prefers-reduced-motion: reduce) {
-  .thread path { animation: none; }
-  .mandala { animation: none; }
-}
-
-.card {
-  position: relative;
-  /* Step 2: card padding 36/34 → 28/28 (uniform). */
-  padding: 28px 28px;
-  border-radius: 24px;
-  border: 1px solid rgba(184, 146, 90, .45);
-  box-shadow: 0 24px 50px rgba(74, 22, 74, .08);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-items: flex-start;
-  box-sizing: border-box;
-  text-align: left;
-}
-.cardGold { background: linear-gradient(160deg, var(--tint-plum) 0%, var(--paper) 70%); }
-.cardRose { background: linear-gradient(160deg, var(--rose-tint) 0%, var(--paper) 70%); border-color: rgba(211, 108, 103, .4); }
-
-.numeral {
-  position: absolute;
-  right: 28px; top: 14px;
-  font-family: var(--font-display);
-  /* Step 2: numeral 96 → 72. */
-  font-size: 72px;
-  line-height: 1;
-  color: rgba(110, 45, 121, .08);
-}
-.numeralRose { color: rgba(211, 108, 103, .1); }
-
-.medallion {
-  /* Step 2: 112 → 88, ring 8 → 6 to keep proportions. */
-  width: 88px; height: 88px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid var(--gold);
-  box-shadow: 0 0 0 6px rgba(201, 168, 120, .18), 0 10px 24px rgba(74, 22, 74, .12);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.medallion svg { width: 38px; height: 38px; }
-.medallionRose {
-  border-color: #D36C67;
-  box-shadow: 0 0 0 8px rgba(211, 108, 103, .14), 0 12px 30px rgba(168, 75, 69, .12);
-}
-
-.kicker {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--sail-deep);
-}
-.kickerGold { color: var(--gold-deep); }
-
-.cardTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  /* Step 2: title 32 → 28. */
-  font-size: 28px;
-  font-weight: 500;
-  color: var(--plum-deep);
-}
-
-.cardLead {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--secondary-strong);
-}
-
-.chips {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chip {
-  font-size: 14px;
-  font-weight: 500;
-  padding: 7px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, .75);
-  border: 1px solid rgba(184, 146, 90, .45);
-  color: var(--ink);
-}
-
-/* ------------- Laptop breakpoint flip ------------- */
+/* ------------- Laptop (≥1,100) — card + two tinted cards ------------- */
 
 @media (min-width: 1100px) {
   .section {
-    overflow: hidden;
-    background: linear-gradient(180deg, var(--paper) 0%, #F6EDF1 100%);
+    position: relative;
+    background: var(--paper);
   }
-  .mandala {
-    display: block;
-    position: absolute;
-    left: 50%; top: 50%;
-    /* Step 2 (16 Dec): mandala 760 → 600, section padding 96 → 72,
-       to match the rest of the scale-down. */
-    width: 600px;
-    height: 600px;
-    margin: -300px 0 0 -300px;
-    opacity: .14;
-    animation: paths-spin 120s linear infinite;
-    transform-origin: 50% 50%;
-    pointer-events: none;
-  }
-  @keyframes paths-spin { to { transform: rotate(360deg); } }
   .inner {
+    /* Pull the whole block -96 px up over the bottom of the hero
+       (HomeHero reserves 150 px of bottom padding for this). */
     max-width: 1240px;
-    padding: 72px 40px;
-    gap: 32px;
-    align-items: center;
-    text-align: center;
+    margin: -96px auto 0;
+    padding: 0 40px;
+    background: #FFFFFF;
+    border: 1px solid rgba(201, 168, 120, .55);
+    border-radius: 28px;
+    box-shadow: 0 30px 60px -40px rgba(74, 22, 74, .35);
+    gap: 28px;
   }
+  /* Guard against the base `max-width: 720px` dropping the card to
+     720 px when the breakpoint flips — the card always spans the
+     1,240 px inner column on laptop. */
+  .inner { padding-top: 40px; padding-bottom: 40px; }
+
+  .rows { display: none; }
+
   .head {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    max-width: 640px;
+    gap: 8px;
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
   }
-  .rows { display: none; }
+  .eyebrow { font-size: 13px; letter-spacing: .24em; }
+  .heading { font-size: 38px; line-height: 1.15; }
+  .lead { font-size: 17px; color: var(--secondary-strong); }
+
   .cards {
-    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: 22px;
     width: 100%;
     text-align: left;
   }
-  .heading { font-size: clamp(28px, 5vw, 40px); }
-  .lead { font-size: 18px; }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 34px 32px;
+    border-radius: 22px;
+    border: 1px solid rgba(201, 168, 120, .55);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    box-sizing: border-box;
+  }
+  .cardGold { background: #FBF6EE; }
+  .cardRose { background: #F6EDF1; border-color: rgba(211, 108, 103, .28); }
+
+  .numeral {
+    position: absolute;
+    right: 26px; top: 10px;
+    font-family: var(--font-display);
+    font-size: 96px;
+    line-height: 1;
+    color: rgba(201, 168, 120, .28);
+    pointer-events: none;
+  }
+  .numeralRose { color: rgba(211, 108, 103, .18); }
+
+  .medallion {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1.5px solid var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+  }
+  .medallion svg { width: 28px; height: 28px; }
+  .medallionRose { border-color: #D36C67; }
+
+  .kicker {
+    position: relative;
+    margin: 18px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--sail-deep);
+  }
+  .kickerGold { color: #8A6A3A; }
+
+  .cardTitle {
+    position: relative;
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--plum-deep);
+  }
+  .cardGold .cardTitle { color: var(--plum-deep); }
+  .cardRose .cardTitle { color: var(--hull); }
+
+  .cardLead {
+    position: relative;
+    margin: 10px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--secondary-strong);
+    max-width: 440px;
+  }
+
+  .chips {
+    position: relative;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--gold-light);
+    color: var(--plum-deep);
+  }
+  .cardRose .chip {
+    border-color: rgba(211, 108, 103, .35);
+    color: var(--hull);
+  }
+
+  .cardCta {
+    position: relative;
+    margin-top: auto;
+    align-self: flex-start;
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: 16px;
+  }
+  .card { min-height: 440px; }
+
+  .footnote {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(201, 168, 120, .4);
+    margin-top: 6px;
+  }
+  .footnote p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--secondary-strong);
+  }
+  .footnoteLink {
+    color: var(--plum);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 4px 2px;
+    display: inline-block;
+  }
+  .footnoteLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 3px; }
 }

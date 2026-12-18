@@ -1,18 +1,21 @@
 import Link from "next/link";
+import { isPagePublished } from "@/lib/content";
 import styles from "./HomePaths.module.css";
 
-// Approved 14 Dec 2026 home two-paths section — docs/design/home-laptop.html
-// #paths and docs/design/home-phone.html two 72px rows. Cream→rose gradient
-// band, a slow-rotating gold mandala behind, a dashed "flow" thread between
-// the two cards, two cards with a large faint numeral, 112px ringed
-// medallion, kicker, title, lead, chip row, and a CTA.
+// Home — Two paths.
 //
-// Phone and tablet collapse to two 72px tap ROWS that link to the
-// programme landings. No numerals, no chips, no flow line — the row is
-// the medallion + title + a one-line meta + a chevron.
+// Phone / tablet (<1,100): the existing two 72 px tap rows are kept
+// exactly as they were; only the title wording inside each row
+// changes to match the laptop card titles.
+// Laptop (≥1,100): rebuilt per docs/design/home-v3-laptop.html —
+// one white card with a gold hairline, 28 px radius and soft shadow,
+// pulled up -96 px so it sits over the bottom of the hero. A centred
+// head above two cards side by side (gold-tint + rose-tint, big
+// faint numeral top-right, 64 px white medallion, kicker, title,
+// description, three chips, a solid plum CTA). Below the two cards,
+// a centred micro-notice: "No prior experience …" and a
+// "Looking for personal therapeutic support? … Find a therapist →".
 
-// Line-art icon sources are taken verbatim from the design HTML so the
-// stroke weights match the brief without re-tracing them.
 const IconSpiral = () => (
   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6E2D79" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
     <path d="M12 12c0-1.1.9-2 2-2a3 3 0 0 1 0 6 5 5 0 0 1-5-5 7 7 0 0 1 7-7 9 9 0 0 1 9 9" />
@@ -25,35 +28,14 @@ const IconHeartLeaf = () => (
   </svg>
 );
 
-// 24 outer + 12 inner petals, same shape as components/ui/Mandala, but
-// inlined here because the section wants it absolutely positioned +
-// specifically sized + 120s rotation (Mandala's wrapper uses 180s).
-function GoldMandala() {
-  const OUTER = "M0 -62 C 7 -73.9, 7 -85.8, 0 -96 C -7 -85.8, -7 -73.9, 0 -62Z";
-  const outer: number[] = [];
-  for (let a = 0; a < 360; a += 30) outer.push(a);
-  return (
-    <svg aria-hidden="true" viewBox="-104 -104 208 208" className={styles.mandala}>
-      <g fill="none" stroke="#B8925A" strokeWidth=".5">
-        <circle r="100" />
-        <circle r="96" strokeDasharray=".6 3.2" />
-        <circle r="62" />
-        <circle r="36" strokeDasharray="1 2" />
-        {outer.map((a) => (
-          <path key={a} transform={`rotate(${a})`} d={OUTER} />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
 export function HomePaths() {
+  const therapistsHref = isPagePublished("therapists") ? "/therapists" : "/contact";
+
   return (
     <section className={styles.section} aria-labelledby="paths-h">
-      <GoldMandala />
       <div className={styles.inner}>
         <div className={styles.head}>
-          <p className={styles.eyebrow}>Two ways in</p>
+          <p className={styles.eyebrow}>Personal &amp; professional growth</p>
           <h2 id="paths-h" className={styles.heading}>Where would you like to begin?</h2>
           <p className={styles.lead}>
             One path trains and certifies you as a therapist. The other is
@@ -62,55 +44,62 @@ export function HomePaths() {
         </div>
 
         <div className={styles.cards}>
-          <svg aria-hidden="true" viewBox="0 0 1160 60" preserveAspectRatio="none" className={styles.thread}>
-            <path d="M80 30 C 300 30, 380 56, 580 30 S 900 4, 1080 30" fill="none" stroke="#C9A878" strokeWidth="2" />
-          </svg>
-
           <article className={`${styles.card} ${styles.cardGold}`}>
             <span aria-hidden="true" className={styles.numeral}>01</span>
             <span aria-hidden="true" className={`${styles.medallion} ${styles.medallionGold}`}><IconSpiral /></span>
-            <p className={`${styles.kicker} ${styles.kickerGold}`}>Path one · Certification</p>
-            <h3 className={styles.cardTitle}>Become a therapist</h3>
+            <p className={`${styles.kicker} ${styles.kickerGold}`}>Path one · Professional training</p>
+            <h3 className={styles.cardTitle}>Become a hypnotherapist</h3>
             <p className={styles.cardLead}>
-              Train and certify with EKAA&rsquo;s international programmes.
-              Start with Integrated Clinical Hypnotherapy.
+              Explore the human mind and develop practical therapeutic
+              skills through EKAA&rsquo;s clinical hypnotherapy training
+              and professional certification programmes in Hong Kong.
             </p>
             <ul className={styles.chips}>
-              <li className={styles.chip}>Hypnotherapy · Levels 1–5</li>
+              <li className={styles.chip}>Hypnotherapy · Levels 1&ndash;5</li>
               <li className={styles.chip}>Born Again</li>
-              <li className={styles.chip}>TASSO · Post Graduate Diploma</li>
+              <li className={styles.chip}>TASSO Regression Therapy</li>
             </ul>
-            <Link href="/hypnotherapy" className="btn--p3">Start with Hypnotherapy →</Link>
+            <Link href="/hypnotherapy" className={`btn--p3 ${styles.cardCta}`}>Explore hypnotherapy training →</Link>
           </article>
 
           <article className={`${styles.card} ${styles.cardRose}`}>
             <span aria-hidden="true" className={`${styles.numeral} ${styles.numeralRose}`}>02</span>
             <span aria-hidden="true" className={`${styles.medallion} ${styles.medallionRose}`}><IconHeartLeaf /></span>
-            <p className={styles.kicker}>Path two · Self-healing</p>
-            <h3 className={styles.cardTitle}>Heal yourself</h3>
+            <p className={styles.kicker}>Path two · Personal development</p>
+            <h3 className={styles.cardTitle}>Understand yourself better</h3>
             <p className={styles.cardLead}>
-              Learn the science of the subconscious for your own healing.
-              No certification, no pressure.
+              Discover how subconscious patterns influence your emotions,
+              behaviour and relationships through experiential workshops
+              and personal development programmes in Hong Kong.
             </p>
             <ul className={styles.chips}>
               <li className={styles.chip}>DECODE</li>
               <li className={styles.chip}>Workshops</li>
               <li className={styles.chip}>Retreats</li>
             </ul>
-            <Link href="/decode" className="btn--p3-out">Explore DECODE →</Link>
+            <Link href="/programmes#path-two" className={`btn--p3 ${styles.cardCta}`}>Explore personal growth →</Link>
           </article>
         </div>
 
-        {/* Phone/tablet: two 72px tap rows. Deep-link into /programmes
-            path-one / path-two anchors — the phone /programmes page
-            (step 3) scrolls to those sections. */}
+        {/* Laptop-only micro-notice under the two cards. */}
+        <div className={styles.footnote}>
+          <p>No prior experience in hypnotherapy is required to begin our introductory programmes.</p>
+          <p>
+            Looking for personal therapeutic support? Connect with an
+            EKAA-trained hypnotherapist.{" "}
+            <Link href={therapistsHref} className={styles.footnoteLink}>Find a therapist →</Link>
+          </p>
+        </div>
+
+        {/* Phone / tablet: the two 72 px tap rows are untouched; only
+            the row titles change to match the laptop card titles. */}
         <ul className={styles.rows} aria-label="Two paths">
           <li>
             <Link href="/programmes#path-one" className={`${styles.row} ${styles.rowGold}`}>
               <span aria-hidden="true" className={`${styles.rowMed} ${styles.rowMedGold}`}><IconSpiral /></span>
               <span className={styles.rowText}>
-                <b className={styles.rowTitle}>Become a therapist</b>
-                <span className={styles.rowMeta}>Hypnotherapy L1–5 · Born Again · TASSO</span>
+                <b className={styles.rowTitle}>Become a hypnotherapist</b>
+                <span className={styles.rowMeta}>Hypnotherapy L1&ndash;5 · Born Again · TASSO</span>
               </span>
               <span aria-hidden="true" className={styles.chevron}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8925A" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
@@ -121,7 +110,7 @@ export function HomePaths() {
             <Link href="/programmes#path-two" className={`${styles.row} ${styles.rowRose}`}>
               <span aria-hidden="true" className={`${styles.rowMed} ${styles.rowMedRose}`}><IconHeartLeaf /></span>
               <span className={styles.rowText}>
-                <b className={styles.rowTitle}>Heal yourself</b>
+                <b className={styles.rowTitle}>Understand yourself better</b>
                 <span className={styles.rowMeta}>DECODE · Workshops · Retreats</span>
               </span>
               <span aria-hidden="true" className={styles.chevron}>
