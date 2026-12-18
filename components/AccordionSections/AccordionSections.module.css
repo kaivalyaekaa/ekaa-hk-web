@@ -1,7 +1,7 @@
 .wrap {
   max-width: 760px;
   margin: 24px auto 0;
-  padding: 0 22px;
+  padding: 0 var(--gutter);
   display: flex;
   flex-direction: column;
   gap: 16px;

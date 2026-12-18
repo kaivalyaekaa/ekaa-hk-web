@@ -8,7 +8,7 @@
   position: relative;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 26px 22px 0;
+  padding: 26px var(--gutter) 0;
   box-sizing: border-box;
   text-align: center;
 }

@@ -1,7 +1,7 @@
 .section {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 56px 22px 0;
+  padding: 56px var(--gutter) 0;
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;

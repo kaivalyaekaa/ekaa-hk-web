@@ -46,6 +46,12 @@
   --container-inner: 1240px;
   --container-phone: 720px;
 
+  /* One page gutter token. Every section's horizontal padding should use
+     var(--gutter) so the site has a single side margin instead of the
+     old 16/20/22/33 px mix. 16 below 600, 22 from 600, 40 on laptop
+     where sections already use var(--container-inner). */
+  --gutter: 16px;
+
   --header-logo-h-phone: 40px;
   --header-logo-h-desk:  62px;
   --bottombar-h:         68px;
@@ -73,6 +79,12 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+
+/* Promote --gutter at the 600 and 1100 breakpoints. Keeping the token
+   on :root plus overriding at :root { @media ... } matches the way the
+   existing design tokens scale. */
+@media (min-width: 600px)  { :root { --gutter: 22px; } }
+@media (min-width: 1100px) { :root { --gutter: 40px; } }
 
 /* phone/tablet: reserve space for the fixed bottom tab bar + home indicator */
 @media (max-width: 1023.98px) {
