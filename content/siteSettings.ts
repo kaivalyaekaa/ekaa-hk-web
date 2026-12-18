@@ -99,9 +99,9 @@ export const siteSettings: SiteSettings = {
     url: "/assets/media/insight-2026-12.pdf",
     coverImage: "/assets/media/insight-cover-2026-12.jpg",
     highlights: [
-      "The Mirror Effect — article by Yuvraj Kapadia",
-      "The Labyrinth — experiential workshop",
-      "Behind the Walls of Emotional Disconnection — a hypnotherapy case",
+      "The Mirror Effect — by Yuvraj Kapadia",
+      "The Labyrinth — an experiential workshop",
+      "Behind the Walls of Emotional Disconnection — a hypnotherapy case study",
     ],
   },
 };
