@@ -79,7 +79,11 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
                 height={900}
                 sizes="(min-width: 1100px) 1240px, 100vw"
                 className={styles.img}
+                // Only the first slide is eager + priority. Every other
+                // photo lazy-loads so a visitor landing on home doesn't
+                // pull all 11 group shots over the wire up front.
                 priority={i === 0}
+                loading={i === 0 ? "eager" : "lazy"}
               />
             </li>
           ))}
@@ -126,6 +130,13 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
           </li>
         ))}
       </ol>
+      {/* Narrow-phone fallback: 11 dots don't fit on a 320 px screen with
+         44 px tap space between them. CSS hides the dots and shows this
+         "n / total" counter below 360. The counter is aria-hidden because
+         the dots row above announces the same information to AT. */}
+      <p className={styles.counter} aria-hidden="true">
+        {index + 1} / {items.length}
+      </p>
 
       {lightbox !== null && (
         <Lightbox

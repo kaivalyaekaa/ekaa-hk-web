@@ -6,7 +6,7 @@
 .section {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 22px 16px;
+  padding: 22px var(--gutter);
   box-sizing: border-box;
 }
 
@@ -70,7 +70,9 @@
   flex: none;
   width: 100%;
   scroll-snap-align: start;
-  aspect-ratio: 4 / 3;
+  /* 16:9 — the committed glimpses (glimpse-01..glimpse-11) are
+     1600 × 900 group photos. A 4:3 window cropped both ends. */
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
@@ -109,6 +111,23 @@
   width: 44px; height: 44px;
 }
 .dotActive { background: var(--plum); }
+
+/* "n / total" counter — shown instead of the 11 dots on narrow phones
+   (< 360 CSS px) where the dots run off the screen even with -17 px
+   insets around each 44 px hit area. */
+.counter {
+  display: none;
+  margin: 10px 0 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--secondary-strong);
+}
+@media (max-width: 359.98px) {
+  .dots { display: none; }
+  .counter { display: block; }
+}
 
 /* ------------- Lightbox ------------- */
 
