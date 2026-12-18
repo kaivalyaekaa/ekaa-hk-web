@@ -332,12 +332,14 @@ export function ScheduleView({ sessions, programmes, programmeFamilies }: Props)
           </p>
         </section>
         <section id="interest-form" className={styles.formWrap}>
-          <InterestForm
-            sourcePage="/schedule"
-            heading="Tell us what you're interested in"
-            dropdown={{ label: "Which programme?", options: dropdownOptions }}
-            withMessage
-          />
+          <div className={styles.formCard}>
+            <InterestForm
+              sourcePage="/schedule"
+              heading="Tell us what you're interested in"
+              dropdown={{ label: "Which programme?", options: dropdownOptions }}
+              withMessage
+            />
+          </div>
         </section>
       </>
     );
@@ -597,12 +599,14 @@ export function ScheduleView({ sessions, programmes, programmeFamilies }: Props)
             {whatsappLabel()}
           </a>
         </div>
-        <InterestForm
-          sourcePage="/schedule"
-          heading="Tell us what you're interested in"
-          dropdown={{ label: "Which programme?", options: dropdownOptions }}
-          withMessage
-        />
+        <div className={styles.formCard}>
+          <InterestForm
+            sourcePage="/schedule"
+            heading="Tell us what you're interested in"
+            dropdown={{ label: "Which programme?", options: dropdownOptions }}
+            withMessage
+          />
+        </div>
       </section>
     </>
   );

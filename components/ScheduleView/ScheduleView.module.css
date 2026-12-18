@@ -418,11 +418,21 @@
 /* ------------- Bottom form section ----------------------------------- */
 
 .formWrap {
+  /* Match the home Register card style: white 90 %, gold-hairline
+     border, 20 px radius, roomy padding, sits in the standard gutter. */
   max-width: 1040px;
-  /* Was 56 px — the 44 px empty state h2 sits directly above the form,
-     so a 56 px gap felt like a different page. */
   margin: 20px auto 0;
   padding: 0 var(--gutter);
+}
+.formCard {
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid rgba(106, 29, 4, .12);
+  border-radius: 20px;
+  padding: 20px 20px;
+  box-sizing: border-box;
+}
+@media (min-width: 700px) {
+  .formCard { padding: 28px 32px; }
 }
 
 .formIntro { margin-bottom: 24px; }
