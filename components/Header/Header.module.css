@@ -114,9 +114,13 @@
   text-decoration: none;
 }
 
-/* -------------------------------- Laptop / desktop (≥ 1024) layout */
+/* -------------------------------- Laptop / desktop (≥ 1100) layout
+   Was ≥ 1024. Raised to 1100 so Header, BottomBar and the home
+   sections (HomeMap, HomePaths, HomeStarts, …) all switch to their
+   laptop treatments at the same width — a page never reads as half
+   laptop / half tablet. */
 
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .inner {
     height: auto;
     padding: 14px 40px;

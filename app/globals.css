@@ -87,7 +87,7 @@ body {
 @media (min-width: 1100px) { :root { --gutter: 40px; } }
 
 /* phone/tablet: reserve space for the fixed bottom tab bar + home indicator */
-@media (max-width: 1023.98px) {
+@media (max-width: 1099.98px) {
   body {
     padding-bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px) + 22px);
   }

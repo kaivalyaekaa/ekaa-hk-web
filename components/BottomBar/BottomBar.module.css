@@ -32,6 +32,6 @@
 
 .itemActive { color: var(--plum); }
 
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .bar { display: none; }
 }
