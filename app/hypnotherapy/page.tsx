@@ -6,7 +6,7 @@ import { BottomBar } from "@/components/BottomBar/BottomBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { HypnotherapyHero } from "@/components/HypnotherapyHero/HypnotherapyHero";
 import { HypnotherapyJourney } from "@/components/HypnotherapyJourney/HypnotherapyJourney";
-import { HypnotherapyNextStep } from "@/components/HypnotherapyNextStep/HypnotherapyNextStep";
+import { AfterBornAgain } from "@/components/AfterBornAgain/AfterBornAgain";
 import { HealingNote } from "@/components/HealingNote/HealingNote";
 import { TestimonialStrip } from "@/components/TestimonialStrip/TestimonialStrip";
 import { SessionsBlock } from "@/components/SessionsBlock/SessionsBlock";
@@ -75,7 +75,7 @@ export default function HypnotherapyPage() {
         <HypnotherapyHero />
         <HypnotherapyJourney programmes={programmes} detailBase="/hypnotherapy" />
 
-        <HypnotherapyNextStep />
+        <AfterBornAgain kicker="After Hypnotherapy" />
 
         {family.noteTitle && family.noteBody && (
           <HealingNote title={family.noteTitle} body={family.noteBody} />
