@@ -74,9 +74,6 @@ export function HypnotherapyHero() {
         </a>
       </div>
 
-      <p className={styles.keywords}>
-        Hypnotherapy course in Hong Kong · Clinical hypnotherapy training · Regression therapy · Inner child healing
-      </p>
     </section>
   );
 }

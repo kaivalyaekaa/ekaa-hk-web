@@ -1,7 +1,7 @@
 .hero {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 24px 22px 0;
+  padding: 24px var(--gutter) 0;
 }
 
 .title {
@@ -15,6 +15,6 @@
 }
 
 @media (min-width: 1024px) {
-  .hero { padding: 40px 40px 0; }
+  .hero { padding: 40px var(--gutter) 0; }
   .title { font-size: 52px; }
 }

@@ -419,8 +419,10 @@
 
 .formWrap {
   max-width: 1040px;
-  margin: 56px auto 0;
-  padding: 0 22px;
+  /* Was 56 px — the 44 px empty state h2 sits directly above the form,
+     so a 56 px gap felt like a different page. */
+  margin: 20px auto 0;
+  padding: 0 var(--gutter);
 }
 
 .formIntro { margin-bottom: 24px; }
@@ -442,20 +444,24 @@
 .waBtn { display: inline-flex; }
 
 .emptyWrap {
-  max-width: 720px;
-  margin: 24px auto 0;
-  padding: 0 22px;
-  text-align: center;
+  /* Left-aligned so the h2 and lead line up under the "Upcoming
+     Programs" h1 — centred text here read as a different section. */
+  max-width: 1400px;
+  margin: 16px auto 0;
+  padding: 0 var(--gutter);
+  text-align: left;
 }
 .emptyHead {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 24px;
   color: var(--hull);
 }
 .emptyLine {
-  margin: 12px auto 0;
-  max-width: 48ch;
+  /* `auto` margins would re-centre inside a 48 ch max-width; drop them
+     so the paragraph starts at the gutter too. */
+  margin: 10px 0 0;
+  max-width: 60ch;
   font-size: 16px;
   line-height: 1.55;
   color: var(--secondary-strong);
@@ -531,7 +537,7 @@
 
   .formWrap {
     max-width: 1400px;
-    padding: 0 40px;
+    padding: 0 var(--gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 460px;
     gap: 80px;

@@ -74,9 +74,6 @@ export function DecodeHero() {
         </a>
       </div>
 
-      <p className={styles.keywords}>
-        DECODE course in Hong Kong · Subconscious reprogramming · Theory of Mind · Self-hypnosis · Emotional management
-      </p>
     </section>
   );
 }

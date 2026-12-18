@@ -123,7 +123,7 @@ export function RoadmapPaths() {
         <div className={styles.heroOverlay} aria-hidden="true" />
         <div className={styles.heroBottomFade} aria-hidden="true" />
         <div className={styles.heroInner}>
-          <p className={styles.heroEyebrow}><span aria-hidden="true" className={styles.eyebrowLine} />Your roadmap</p>
+          <p className={styles.heroEyebrow}><span aria-hidden="true" className={styles.eyebrowLine} />Programmes</p>
           <h1 id="roadmap-h" className={styles.heroTitle}>
             Two paths.<br />
             <span className={styles.heroTitleItalic}>Choose yours.</span>

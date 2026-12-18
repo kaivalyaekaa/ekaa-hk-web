@@ -30,7 +30,6 @@ export default function SchedulePage() {
       <main id="main">
         <ScheduleBanners banners={eventBanners} />
         <section className={styles.hero} aria-labelledby="sched-h1">
-          <p className="eyebrow-p3">Upcoming Programs</p>
           <h1 id="sched-h1" className={styles.title}>
             Upcoming Programs
           </h1>

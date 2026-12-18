@@ -71,9 +71,6 @@ export function TassoHero() {
         </a>
       </div>
 
-      <p className={styles.keywords}>
-        Transpersonal regression therapy · TASSO International · Past life regression · Karmic patterns · Soul work
-      </p>
     </section>
   );
 }

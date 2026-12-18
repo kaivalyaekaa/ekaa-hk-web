@@ -22,7 +22,10 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 24px;
+  /* One step smaller than the h1 (30 px on phone, scales up at
+     ≥1,100) so the second heading doesn't compete with "About EKAA"
+     for prominence. */
+  font-size: 22px;
   line-height: 1.15;
   letter-spacing: -.01em;
   color: var(--hull);
@@ -31,7 +34,11 @@
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  height: 220px;
+  /* 220 → 180 phone: the empty band of banner image above the title
+     was eating a quarter of the viewport before the first paragraph
+     landed. Laptop ≥1100 keeps its original min-height via the media
+     query further down. */
+  height: 180px;
   overflow: hidden;
   background: var(--paper);
 }

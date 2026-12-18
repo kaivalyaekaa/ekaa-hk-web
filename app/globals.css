@@ -268,28 +268,34 @@ img, video, svg { display: block; max-width: 100%; height: auto; }
 .btn--p3-sm { min-height: 50px; padding: 0 22px; font-size: 15.5px; }
 
 .btn--p3-wa {
+  /* 17 Dec: WhatsApp pill repainted in the site's plum-outline style
+     so it matches the rest of the button system. The bright green
+     (#25D366) read as a payment / third-party stamp; this version
+     reads as "plum outline with a WhatsApp icon" like the detail
+     page CTAs already do. Label is allowed to wrap below 360 via
+     the shared narrow-phone rule further down. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 56px;
-  padding: 0 28px;
+  padding: 0 32px;
   border-radius: var(--radius-pill);
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.15;
-  white-space: nowrap;
+  text-align: center;
   text-decoration: none;
-  background: var(--whatsapp);
-  /* §4: white on #25D366 was 1.98:1. --ink #1C1917 on #25D366 is
-     8.78:1. */
-  color: var(--ink);
+  cursor: pointer;
+  background: #FFFFFF;
+  color: var(--plum);
+  border: 1.5px solid var(--plum);
   max-width: 100%;
   box-sizing: border-box;
-  box-shadow: 0 14px 28px -14px rgba(37, 211, 102, .55);
-  transition: transform .18s ease-out;
+  box-shadow: 0 14px 24px -18px rgba(92, 35, 102, .45), inset 0 1px 0 rgba(255, 255, 255, .9);
+  transition: transform .18s ease-out, background .18s ease-out;
 }
-.btn--p3-wa:hover { color: var(--ink); transform: translateY(-1px); }
+.btn--p3-wa:hover { background: var(--tint-plum); color: var(--plum); transform: translateY(-1px); }
 .btn--p3-wa:active { transform: translateY(1px); }
 
 /* Narrow phones (<360 CSS px): long button labels (e.g. "Chat on
