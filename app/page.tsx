@@ -15,32 +15,34 @@ import { siteSettings } from "@/content/siteSettings";
 
 export const metadata: Metadata = {
   // Absolute so the layout template doesn't append " | EKAA Hong Kong".
-  title: { absolute: "EKAA Hong Kong — Hypnotherapy, DECODE, TASSO and workshops" },
+  title: {
+    absolute:
+      "EKAA Hong Kong | Clinical Hypnotherapy Training & Personal Development",
+  },
   description:
-    "Integrated Clinical Hypnotherapy, DECODE, TASSO and experiential workshops, now in Hong Kong. Register your interest and our team will follow up.",
+    "Clinical hypnotherapy training, regression therapy and personal development workshops in Hong Kong from EKAA, an international institute. Register your interest.",
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",
-    title: "EKAA Hong Kong",
+    title:
+      "EKAA Hong Kong | Clinical Hypnotherapy Training & Personal Development",
     description:
-      "Integrated Clinical Hypnotherapy, DECODE, TASSO and experiential workshops, now in Hong Kong.",
+      "Clinical hypnotherapy training, regression therapy and personal development workshops in Hong Kong from EKAA, an international institute. Register your interest.",
     images: ["/assets/media/og-image.jpg"],
   },
 };
 
-// Home rebuild — approved 14 Dec 2026 per docs/design/home-laptop.html
-// + docs/design/home-phone.html. Section order:
-//   1. Hero — unchanged banner layout; CTAs now Register / Explore
-//   2. Two paths — cream→rose gradient band, mandala + flow thread, two
-//      certification / self-healing cards (laptop), two tap rows (phone)
-//   3. EKAA around the world — map + pulse rings + StatsStrip
-//   4. Upcoming Programs + News Magazine — two-col / phone snap row
-//   5. Looking for a therapist + founder — two-col / two half-tiles
-//   6. Register your interest — inline centred form card (laptop); phone
-//      shows a tile that opens the RegisterSheet (step 4)
-// Retired from Home: HomeStarts, WelcomeFounder, HomeHealInsight,
-// GlimpsesStrip, TestimonialStrip (components kept, they'll come back
-// to Home when photos / testimonials exist).
+// Home — approved 18 Dec 2026 per docs/design/home-v3-laptop.html
+// + docs/design/home-v3-phone.html. Section order on every size:
+//   1. Hero
+//   2. Two paths
+//   3. Glimpses of EKAA
+//   4. World (map + stats)
+//   5. Upcoming & news
+//   6. Therapist + Register
+// Below 1,100 the Header, Hero and the two path tap rows keep their
+// prior markup / CSS — only the wording inside existing elements is
+// updated. From Glimpses down the phone layout follows home-v3-phone.
 export default function Home() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -57,11 +59,9 @@ export default function Home() {
       <main id="main">
         <HomeHero />
         <HomePaths />
-        <HomeMap stats={siteSettings.stats} />
-        {/* Step 6 (14 Dec rebuild): carousel renders only when at least
-           3 entries exist in content/glimpses.ts — otherwise it returns
-           null and the section is absent. */}
+        {/* Glimpses sits above the map on phone, tablet and laptop. */}
         <GlimpsesCarousel glimpses={glimpses} />
+        <HomeMap stats={siteSettings.stats} />
         <HomeUpcoming insightIssue={siteSettings.insightIssue} />
         <HomeTherapistFounder videoUrl={siteSettings.founderVideoUrl} />
         <HomeRegister />
