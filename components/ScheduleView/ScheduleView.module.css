@@ -43,6 +43,9 @@
   color: var(--plum);
 }
 .searchInput {
+  /* 16px minimum: iOS Safari zooms into any <input> rendered below 16, so
+     every page-level input (ContactForm, InterestForm, this search) stays
+     at ≥16 across the site. */
   width: 100%;
   height: 48px;
   box-sizing: border-box;
@@ -51,7 +54,7 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, .7);
   font: inherit;
-  font-size: 15.5px;
+  font-size: 16px;
   color: var(--ink);
 }
 .searchInput:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }

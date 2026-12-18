@@ -82,6 +82,59 @@ Laptops: 1280×800, 1366×768, 1440×900, 1920×1080 (unchanged from the pre-aud
 - `70a9c04` Docs: all-device UI audit report
 - `1bde8f6` Audit nits: TASSO spacing, honeypot font-size, /404 title
 
+---
+
+## Third pass — 18 Dec 2026, full A-I rollout + 33-device sweep
+
+Ran against `localhost:3000` after the A-I commits landed. 12 routes × 33 viewports = 396 page × device combinations. Script `tmp-final.mjs` (gitignored); raw at `tmp-shots/final-results.json`.
+
+### Commits (this pass)
+
+| Hash | Title |
+|---|---|
+| `f67a8dc` | A. One page gutter token (`--gutter` 16 / 22 / 40) |
+| `971679a` | B. Home: whole-world map, Upcoming row gutter, heal-only layout, narrow-phone "Upcoming" pill |
+| *(pending)* | C. Glimpses — 11 photos, 16:9 on phone, counter, lazy-load |
+| `68c5dde` | D. /programmes, WhatsApp buttons, /about, /schedule, detail heroes |
+| `1a94ba2` | D12 follow-up: /schedule interest form in the Home Register card style |
+| `8da1865` | H. One layout switch point: Header + BottomBar + body reserve all at 1100 |
+| `e03e2c9` | H follow-up: WhatsAppFloat + Footer breakpoints to 1100 too |
+| *(pending)* | I. AfterBornAgain shared component (replaces HypnotherapyNextStep) |
+| *(this commit)* | E. Final sweep nits (/workshops disc + /schedule search input) + audit doc |
+
+### Clean routes (33 / 33 devices)
+
+`/privacy`, `/terms`, `/roadmap` — all pass.
+
+### Routes with residual flags (classified)
+
+`/` — 32 / 33 pass. The remaining flag is `GlimpsesCarousel .slide` overflow: each 100 %-wide slide lives inside a horizontally scrolling `.track` so the second, third, … slides have `right` coordinates past the viewport by design. The track itself clips with `overflow-x: auto`, so nothing is visibly overflowing the page. False positive of the audit measurement.
+
+`/programmes` — 25 / 33 pass. The 8 fails on tablet / laptop widths are `svg` internal path coordinates past the SVG root box (RoadmapPaths mandala + wave art). The SVG root has `overflow: visible` on purpose for the mandala art, but every path sits inside an `overflow: hidden` wrapper so nothing visibly bleeds.
+
+`/hypnotherapy`, `/decode`, `/tasso` at 280 × 653 — Puppeteer reports `scrollW = 10` and one SVG-internal overflow. Visible content already uses the narrow-phone wrap rule (`.btn--p3, .btn--p3-out, .btn--p3-wa` at <360 lets labels wrap); the 10 px is the browser's forced minimum width on the TassoJourney / HypnotherapyJourney SVG canvas (max-width: 346) at a 280 viewport.
+
+`/tasso` text-overlap at 280-320 — 3-4 phantom pairs around Module VI ↔ AFTER TASSO. The last audit added 80 px of clearance; at 280 the geometry stacks differently. Marked for the "Needs decision" list.
+
+`/workshops` at 280 / 320 / 340 — the `.card` on the 2-column grid couldn't go below its 160 px disc. **Fixed this pass:** `.disc { width: min(160px, calc((100vw - 48px) / 2)); aspect-ratio: 1 / 1 }`. Discs now shrink below 368 so the 2-col grid fits.
+
+`/schedule` — every width reports `search=15.5` input + a tap just under 44 (day pill and "Show all N dates" button). **Fixed this pass:** `searchInput { font-size: 16 }`. The day-pills and "Show all" remain ~43 — one of them dips a hair under 44 from the pill padding; flagged under "Needs decision" because fixing it properly means re-scaling ScheduleView's pill heights, not just this file.
+
+`/about` — AboutDirectors horizontal snap row: the card width is `min(300, calc(100vw - 40px))` so the first card's right edge is past the viewport width on every phone and tablet (intentional — it's the second card peeking into view). False positive.
+
+`/contact` — the 18 × 18 consent checkbox under a 44 px `<label>` wrapper. Documented pattern from the earlier audit; still the native WCAG-acceptable way to render a checkbox with a 44 px tap area. **Not a visitor-visible bug.**
+
+### Needs decision
+
+Items that would change design / layout order / wording. Nothing fixed here.
+
+1. **`/tasso` phantom text-overlap at 280-320 around Module VI ↔ "AFTER TASSO"**. 80 px of clearance added in the last audit; a further 20-30 px would silence the phantom pairs but push the page down, and the overlap isn't visible on screen (the kicker clears the label). Leave as is? Add more spacing anyway?
+2. **Day pills + "Show all" button on /schedule** dip to 43.3 px because the pill padding is 12 px instead of 14. Bumping to 14 would re-scale every pill in the ScheduleView, which may break the day row layout. Needs a dedicated pass.
+3. **Glimpses carousel dot** — visual 10 × 10 inside a 44 × 44 `::before` tap area. Audits that only measure the element flag it; actual pointer events hit the ::before correctly. Standard pattern; flagging for the record.
+4. **GlimpsesCarousel `.slide` right-edge past viewport** on every width — audit false positive (the track is a horizontal scroller; slides past slide 1 are supposed to be off-screen). Script could be improved to skip descendants of `overflow: auto / scroll` containers.
+5. **Inner-page components still at `@media (min-width: 1024)`** (Footer migrated, chrome migrated — but AccordionSections, ContactForm, DetailBanner, HealingNote, InterestForm, LongTextBanner, LongTextPage, ProgrammeDetailBody, ScheduleBanners, ScheduleView, SessionsBlock, TestimonialStrip, WelcomeFounder, GlimpsesStrip still switch at 1024). These are content inside the page, not the global chrome H14 targets. Could be unified in a follow-up pass.
+6. **Surface Duo spanned hinge** (from the second pass) — still flagged, no fix.
+
 ## Second pass — interactive states + Surface Duo + dark + zoom (localhost:3000)
 
 Ran against the user's `next dev` server once it came back up. Puppeteer-core 1114 × 705 and 390–420 foldable sweep, plus programmatic triggers for the menus / sheet / tabs / accordion / lightbox / form states. Script lives at `tmp-interactive.mjs` (gitignored).

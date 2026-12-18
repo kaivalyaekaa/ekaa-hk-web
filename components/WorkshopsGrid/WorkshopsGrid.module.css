@@ -6,7 +6,7 @@
 .wrap {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 44px 22px 0;
+  padding: 44px var(--gutter) 0;
 }
 
 .grid {
@@ -53,10 +53,13 @@
 
 .disc {
   position: relative;
-  /* Part 7 follow-up: discs at 88-104px read as empty balls. 160px gives
-     the mandala room to be legible and the disc its own presence. */
-  width: 160px;
-  height: 160px;
+  /* Part 7 follow-up: discs at 88-104 px read as empty balls. 160 px gives
+     the mandala room to be legible and the disc its own presence.
+     Capped at (viewport − 48 px) / 2 so a 2-col grid on 280 or 320 phones
+     doesn't push the card past the viewport. */
+  width: min(160px, calc((100vw - 48px) / 2));
+  aspect-ratio: 1 / 1;
+  height: auto;
   border-radius: 50%;
   overflow: hidden;
   display: grid;
