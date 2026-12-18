@@ -13,7 +13,10 @@
 }
 
 /* Heal-only mode: the founder tile is suppressed (no video URL), so the
-   therapist card spans the whole row instead of leaving a dead half. */
+   therapist card spans the whole row instead of leaving a dead half.
+   Laptop override is in the ≥1,100 block below — the base `.section`
+   is 2-col at every width, so a single-column rule has to repeat
+   inside each breakpoint. */
 .sectionHealOnly { grid-template-columns: 1fr; }
 .sectionHealOnly .cardTherapist { min-height: 170px; }
 
@@ -154,6 +157,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px;
     padding: 90px 40px;
+  }
+  /* Heal-only mode on laptop: one full-width card, and the 90 px top
+     padding shrinks to the 56 px that the rest of the home sections
+     use (HomeHealInsight, HomeStarts, …). */
+  .sectionHealOnly {
+    grid-template-columns: 1fr;
+    padding: 56px 40px;
   }
   .cardTherapist {
     padding: 40px 36px;

@@ -50,8 +50,15 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid rgba(106, 29, 4, .12);
+  /* Keep the 16:9 photo from towering above the fold on wide laptops.
+     At 1240 px the carousel used to fill the column (1240 × 698) which
+     ran past typical laptop viewports. Cap at 960 px centred, still
+     16:9 → ~540 px tall. Phone / tablet keep their full-width treatment
+     (the section's gutter padding does the clamping below 1,100). */
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 .track {
@@ -71,9 +78,16 @@
   width: 100%;
   scroll-snap-align: start;
   /* 16:9 — the committed glimpses (glimpse-01..glimpse-11) are
-     1600 × 900 group photos. A 4:3 window cropped both ends. */
+     1600 × 900 group photos. A 4:3 window cropped both ends.
+     `max-height: 70vh` so no photo ever takes more than the top
+     70 % of the viewport, however tall the aspect-ratio would be
+     at very narrow widths. */
   aspect-ratio: 16 / 9;
+  max-height: 70dvh;
   overflow: hidden;
+  /* Cream (paper) background so a lazy-loading slide doesn't flash
+     white under the photo. */
+  background: var(--paper);
 }
 
 .img {
@@ -81,6 +95,7 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  background: var(--paper);
 }
 
 /* Prev/next + expand — laptop only. */

@@ -6,13 +6,29 @@ import Image from "next/image";
 import type { Glimpse } from "@/lib/types";
 import styles from "./GlimpsesCarousel.module.css";
 
-// Approved 14 Dec 2026 — "Glimpses of EKAA" photo carousel.
-// Laptop: one full-width 16:9 photo at a time, prev/next round buttons
-// on the sides, expand button that opens a full-screen lightbox (Escape
-// closes, focus trap), dots underneath, swipe on touch.
-// Phone: edge-to-edge 4:3, swipe + dots, no expand.
-// Renders only when there are at least 3 published entries; empty or
-// short list hides the whole section — no placeholder.
+// "Glimpses of EKAA" photo carousel.
+//
+// Layout: one 16:9 photo at a time inside a capped frame (max 960 CSS
+// px on laptop so the photo doesn't tower above the fold; full-width on
+// phone / tablet). Prev/next buttons, expand to full-screen lightbox,
+// dots underneath, swipe on touch, narrow-phone "n / total" counter.
+//
+// Autoplay: advances every 5 s on every width. Pauses on pointer hover,
+// keyboard focus, 10 s after any manual interaction (swipe / dot /
+// arrow), when the section scrolls off-screen, and when the browser tab
+// is hidden. Hard-disabled under `prefers-reduced-motion`. While
+// autoplaying the track carries `aria-live="off"`; manual navigation
+// switches it to `"polite"` so screen readers only announce the active
+// photo on explicit user action.
+//
+// Slide changes scroll the track element itself (`scrollTo` with
+// `left: slide.offsetLeft - track.offsetLeft`) rather than
+// `scrollIntoView`, which would scroll the page vertically when the
+// carousel is only partly on screen — the page would jerk every 5 s
+// during autoplay.
+
+const AUTOPLAY_MS = 5000;
+const MANUAL_PAUSE_MS = 10000;
 
 export function GlimpsesCarousel({ glimpses }: { glimpses: Glimpse[] }) {
   const sorted = [...glimpses].sort((a, b) => a.order - b.order);
@@ -20,24 +36,63 @@ export function GlimpsesCarousel({ glimpses }: { glimpses: Glimpse[] }) {
   return <CarouselInner items={sorted} />;
 }
 
+function useReduceMotion(): boolean {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduce(mq.matches);
+    const onChange = () => setReduce(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+  return reduce;
+}
+
 function CarouselInner({ items }: { items: Glimpse[] }) {
+  const reduceMotion = useReduceMotion();
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  // `manual` turns true on user interaction; a timer flips it back to
+  // false after 10 s so autoplay resumes. `hovering` / `focused` are
+  // sticky pointer / focus flags.
+  const [manual, setManual] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const prevBtnRef = useRef<HTMLButtonElement>(null);
   const expandBtnRef = useRef<HTMLButtonElement>(null);
+  const manualTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const go = useCallback((i: number) => {
+  const bumpManual = useCallback(() => {
+    setManual(true);
+    if (manualTimerRef.current) clearTimeout(manualTimerRef.current);
+    manualTimerRef.current = setTimeout(() => setManual(false), MANUAL_PAUSE_MS);
+  }, []);
+
+  // Scroll the track to a slide by index. Horizontal only — never
+  // triggers a page scroll.
+  const scrollToIndex = useCallback((n: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slide = track.children[n] as HTMLElement | undefined;
+    if (!slide) return;
+    const left = slide.offsetLeft - track.offsetLeft;
+    track.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
+  }, [reduceMotion]);
+
+  const go = useCallback((i: number, isManual = true) => {
     const n = (i + items.length) % items.length;
     setIndex(n);
-    const track = trackRef.current;
-    if (track) {
-      const slide = track.children[n] as HTMLElement | undefined;
-      slide?.scrollIntoView({ block: "nearest", inline: "start", behavior: "smooth" });
-    }
-  }, [items.length]);
+    scrollToIndex(n);
+    if (isManual) bumpManual();
+  }, [items.length, scrollToIndex, bumpManual]);
 
-  // Keep `index` in sync with scroll position on touch swipes.
+  // Track scroll -> index (also fires on autoplay scrollTo). The native
+  // scroll event doesn't count as a manual interaction; it's just the
+  // follow-up to a `go` call.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -50,15 +105,65 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
         setIndex(Math.min(items.length - 1, Math.max(0, i)));
       });
     };
+    // Any native pointer start on the track is a swipe start.
+    const onPointerDown = () => { bumpManual(); };
     track.addEventListener("scroll", onScroll, { passive: true });
+    track.addEventListener("pointerdown", onPointerDown, { passive: true });
     return () => {
       track.removeEventListener("scroll", onScroll);
+      track.removeEventListener("pointerdown", onPointerDown);
       cancelAnimationFrame(raf);
     };
-  }, [items.length]);
+  }, [items.length, bumpManual]);
+
+  // IntersectionObserver for inView, plus visibilitychange for the tab.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => { for (const entry of entries) setInView(entry.isIntersecting); },
+      { threshold: 0.2 }
+    );
+    obs.observe(el);
+    const onVis = () => setTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => { obs.disconnect(); document.removeEventListener("visibilitychange", onVis); };
+  }, []);
+
+  // Autoplay loop.
+  useEffect(() => {
+    if (reduceMotion) return;
+    if (lightbox !== null) return;
+    if (manual || hovering || focused || !inView || !tabVisible) return;
+    const t = setInterval(() => {
+      // Compute next index, update state, then scroll the track.
+      const n = (index + 1) % items.length;
+      setIndex(n);
+      scrollToIndex(n);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(t);
+  }, [reduceMotion, lightbox, manual, hovering, focused, inView, tabVisible, items.length, index, scrollToIndex]);
+
+  // Eager-load the current slide and its immediate neighbours; the rest
+  // stay lazy. Window of 3 travels with the index, so a swipe to the
+  // next photo never lands on a lazy-pending white box.
+  const isEager = useCallback(
+    (i: number) => {
+      const prev = (index - 1 + items.length) % items.length;
+      const next = (index + 1) % items.length;
+      return i === index || i === prev || i === next;
+    },
+    [index, items.length]
+  );
+
+  const liveState = manual || hovering || focused ? "polite" : "off";
 
   return (
-    <section className={styles.section} aria-labelledby="glimpses-h">
+    <section
+      ref={sectionRef}
+      className={styles.section}
+      aria-labelledby="glimpses-h"
+    >
       <div className={styles.head}>
         <p className={styles.eyebrow}>EKAA moments</p>
         <h2 id="glimpses-h" className={styles.heading}>Glimpses of EKAA</h2>
@@ -68,23 +173,37 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
         </p>
       </div>
 
-      <div className={styles.frame}>
-        <ul className={styles.track} ref={trackRef} aria-live="polite">
+      <div
+        className={styles.frame}
+        onPointerEnter={() => setHovering(true)}
+        onPointerLeave={() => setHovering(false)}
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={() => setFocused(false)}
+      >
+        <ul className={styles.track} ref={trackRef} aria-live={liveState}>
           {items.map((g, i) => (
             <li key={g.id} className={styles.slide} aria-hidden={i !== index ? "true" : undefined}>
-              <Image
-                src={g.image}
-                alt={g.alt}
-                width={1600}
-                height={900}
-                sizes="(min-width: 1100px) 1240px, 100vw"
-                className={styles.img}
-                // Only the first slide is eager + priority. Every other
-                // photo lazy-loads so a visitor landing on home doesn't
-                // pull all 11 group shots over the wire up front.
-                priority={i === 0}
-                loading={i === 0 ? "eager" : "lazy"}
-              />
+              {i === 0 ? (
+                <Image
+                  src={g.image}
+                  alt={g.alt}
+                  width={1600}
+                  height={900}
+                  sizes="(min-width: 1100px) 960px, 100vw"
+                  className={styles.img}
+                  priority
+                />
+              ) : (
+                <Image
+                  src={g.image}
+                  alt={g.alt}
+                  width={1600}
+                  height={900}
+                  sizes="(min-width: 1100px) 960px, 100vw"
+                  className={styles.img}
+                  loading={isEager(i) ? "eager" : "lazy"}
+                />
+              )}
             </li>
           ))}
         </ul>
@@ -110,7 +229,7 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
           type="button"
           ref={expandBtnRef}
           className={styles.expand}
-          onClick={() => setLightbox(index)}
+          onClick={() => { setLightbox(index); bumpManual(); }}
           aria-label="Open full-screen"
         >
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6" /></svg>

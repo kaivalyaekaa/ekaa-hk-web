@@ -58,19 +58,19 @@
 }
 
 .snap {
+  /* Phone (<700): vertical stack, full-width cards in the standard
+     gutter, 12 px gap. Nothing chopped at the edge. The 3rd "Past
+     issues" tile is hidden below 700 — it duplicates the mag card's
+     "Past issues →" link and would just add a 120 px empty block. */
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
   padding: 10px var(--gutter) 14px;
   margin: 0 auto;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  -webkit-overflow-scrolling: touch;
   max-width: 720px;
   box-sizing: border-box;
-  scrollbar-width: none;
 }
-.snap::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.snap > .tilePast { display: none; }
 
 .tile {
   flex: none;
@@ -87,7 +87,9 @@
 }
 
 .tileRegister {
-  width: 250px;
+  /* Phone stacks full-width; 700-1099 switches to the 1fr grid cell
+     below; 1,100+ keeps its original two-column layout untouched. */
+  width: 100%;
   padding: 16px;
   background: #fff;
 }
@@ -110,11 +112,10 @@
 }
 
 .tileMag {
-  width: 250px;
+  width: 100%;
   padding: 14px;
-  /* row-reverse so the cover image sits on the right-hand side of the
-     tile — when the 2nd tile peeks past the right edge of the snap row
-     the visitor sees the image area, not a chopped headline. */
+  /* Cover sits on the right so the magazine title + "Read this issue"
+     reads first (phone stack) or the cover peeks last (tablet grid). */
   flex-direction: row-reverse;
   gap: 12px;
   align-items: center;
