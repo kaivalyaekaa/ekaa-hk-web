@@ -13,12 +13,12 @@ type Row = { key: string; label: string; value: number };
 
 function buildRows(stats: Stats): Row[] {
   return [
-    { key: "country", label: "Countries", value: stats.country },
+    { key: "country", label: "Countries & regions", value: stats.country },
     { key: "city", label: "Cities", value: stats.city },
     { key: "center", label: "Centres", value: stats.center },
     { key: "trainers", label: "Trainers", value: stats.trainers },
     { key: "therapists", label: "Therapists", value: stats.therapists },
-    { key: "users", label: "Users", value: stats.users },
+    { key: "users", label: "Registered users", value: stats.users },
   ].filter((r): r is Row => typeof r.value === "number");
 }
 
