@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Lora, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { RegisterSheetProvider } from "@/components/RegisterSheet/RegisterSheetProvider";
+import { SiteNotice } from "@/components/SiteNotice/SiteNotice";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -58,6 +59,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-HK" className={`${lora.variable} ${sourceSans.variable}`}>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
+        {/* Site-wide maintenance notice. Sits in the normal flow above
+           the sticky Header so it scrolls away with the page as soon
+           as the visitor moves past it. */}
+        <SiteNotice />
         {children}
         {/* Step 4 (14 Dec rebuild): intercepts [data-open-register]
            clicks on phone/tablet and opens the bottom sheet. On laptop

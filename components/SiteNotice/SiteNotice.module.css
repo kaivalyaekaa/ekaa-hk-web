@@ -1,0 +1,42 @@
+/* Site-wide maintenance strip. Sits above the sticky Header in the
+   document flow so it scrolls away with the page; never sticky or
+   fixed. Full-width, centred text, wraps to two lines on narrow
+   phones without introducing horizontal scroll. */
+
+.notice {
+  width: 100%;
+  background: var(--tint-plum);
+  border-bottom: 1px solid rgba(110, 45, 121, .15);
+  padding: 8px var(--gutter);
+  box-sizing: border-box;
+}
+
+.text {
+  margin: 0;
+  text-align: center;
+  color: var(--plum-deep);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.link {
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.link:hover { color: var(--plum-deep); }
+
+/* Phone: enlarge only the hit area. Padding on an inline element grows
+   the tappable rectangle without changing the line box, so the strip
+   height stays 2-3 × 18 px plus the container padding (~50-70 px).
+   Negative margins cancel the horizontal shift so adjacent text keeps
+   its position; the vertical shift is the deliberate hit-area expansion
+   and is harmless because the strip itself is the top of the page. */
+@media (max-width: 699.98px) {
+  .link {
+    display: inline;
+    padding: 14px 6px;
+    margin: -14px -6px;
+  }
+}
