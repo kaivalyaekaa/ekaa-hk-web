@@ -27,13 +27,15 @@
 }
 .link:hover { color: var(--plum-deep); }
 
-/* Phone: enlarge only the hit area. Padding on an inline element grows
-   the tappable rectangle without changing the line box, so the strip
-   height stays 2-3 × 18 px plus the container padding (~50-70 px).
-   Negative margins cancel the horizontal shift so adjacent text keeps
-   its position; the vertical shift is the deliberate hit-area expansion
-   and is harmless because the strip itself is the top of the page. */
-@media (max-width: 699.98px) {
+/* Phone + tablet (< 1,100): enlarge only the hit area. Padding on an
+   inline element grows the tappable rectangle without changing the line
+   box, so the strip height stays 2-3 × 18 px plus the container
+   padding (~35-70 px, depending on how many lines the sentence wraps
+   onto). Negative margins cancel the horizontal shift so adjacent
+   text keeps its position; the vertical shift is the deliberate
+   hit-area expansion and is harmless at the top of the page. Tablets
+   get it too because touch input is the primary mode on iPads. */
+@media (max-width: 1099.98px) {
   .link {
     display: inline;
     padding: 14px 6px;
