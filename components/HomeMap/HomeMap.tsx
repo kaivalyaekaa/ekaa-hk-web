@@ -9,22 +9,25 @@ import styles from "./HomeMap.module.css";
 
 type Props = { stats: Stats };
 
-// Home — EKAA around the world (v3 wording, 18 Dec 2026).
+// Home — EKAA around the world.
 //
-// White card. Laptop (≥1,100): left column — label, h2
-// "Different cultures. *One human mind.*", sub-line, nine chips
-// (Hong Kong filled deep plum). Right column — the whole-world
-// map (viewBox 90 95 870 340) with dots for the nine countries
-// and regions, Hong Kong highlighted with a soft ring, no in-map
-// text labels. Under both, a gold hairline, six stats in one row,
-// then a centred closing line + plum pill "Discover the EKAA
-// journey →" to /about. Phone: same card, stacked order.
+// All sizes: full-width lilac band, no card. Laptop (≥1,100): left
+// column — eyebrow, h2 46 px, sub-line, nine chips. Right column —
+// the whole-world map with dots for the nine countries and regions,
+// Hong Kong highlighted. Under both, a gold hairline above and below
+// six stats in one row (52 px numbers), then a centred closing line
+// + solid plum button.
+// Tablet (700-1,099): same text/map grid in a 720 column with pills
+// wrapping under the heading; six stats in one row; outline button
+// at natural width.
+// Phone (<700): h2 → sideways-scrolling pills → map → 3×2 stats →
+// full-width outline button.
 //
-// Autoplay / arcs / travelling lights preserved from the earlier
-// map build; the in-map chip group is removed per the v3 spec.
-//
-// `Mainland China` replaces plain `China` everywhere in this
-// section — pill text, aria labels, alt text.
+// The map's land loses its drop shadow and switches to a lilac-tinted
+// fill (#E3D2E6 with white .7 px borders) that reads on the band.
+// Highlighted countries, arcs, markers, pulses and the count-up are
+// unchanged. `Mainland China` is the pill label; marker and
+// highlighted-country keys stay `China`.
 
 const INDIA_KEY = "India";
 const PHASE = 2400;
@@ -53,9 +56,6 @@ const CONTROLS: Record<string, [number, number]> = {
   "Colombia":  [498.4, 213.8],
 };
 
-// Display label used in the chip row. Marker + highlighted-country
-// keys inside world-map-v2.json stay `China`; only the visible
-// text swaps to `Mainland China`.
 const COUNTRIES: Array<{ key: string; label: string }> = [
   { key: "India", label: "India" },
   { key: "USA", label: "USA" },
@@ -163,11 +163,12 @@ export function HomeMap({ stats }: Props) {
       className={`${styles.section} ${animate ? styles.animate : ""}`}
       aria-labelledby="world-h"
     >
-      <div className={styles.card}>
-        {/* Top block: text column + map column (laptop two-col, phone stack). */}
+      <div className={styles.inner}>
+        {/* Top block: text column + map column (laptop/tablet two-col,
+           phone stacks text above map). */}
         <div className={styles.top}>
           <div className={styles.text}>
-            <p className={`eyebrow-p3 ${styles.eyebrow}`}>EKAA around the world</p>
+            <p className={styles.eyebrow}>EKAA around the world</p>
             <h2 id="world-h" className={styles.heading}>
               Different cultures.{" "}
               <em className={styles.headingItalic}>One human mind.</em>
@@ -201,9 +202,6 @@ export function HomeMap({ stats }: Props) {
                   <stop offset="0" stopColor="#D9A6C4" />
                   <stop offset="1" stopColor="#B98BB8" />
                 </linearGradient>
-                <filter id="hm-soft" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#6A1D04" floodOpacity=".12" />
-                </filter>
                 <filter id="hm-blur"><feGaussianBlur stdDeviation="2.5" /></filter>
                 <radialGradient id="hm-halo">
                   <stop offset="0" stopColor="#D36C67" stopOpacity=".38" />
@@ -211,10 +209,8 @@ export function HomeMap({ stats }: Props) {
                 </radialGradient>
               </defs>
 
-              {/* Land */}
-              <g filter="url(#hm-soft)">
-                <path className={styles.land} d={worldMap.land} />
-              </g>
+              {/* Land — flat on the lilac band, no drop shadow. */}
+              <path className={styles.land} d={worldMap.land} />
 
               {/* Highlighted countries fill */}
               {Object.entries(highlighted).map(([name, d]) => (
@@ -227,8 +223,7 @@ export function HomeMap({ stats }: Props) {
                 return <circle key={`halo-${name}`} cx={m.x} cy={m.y} r={big ? 72 : 48} fill="url(#hm-halo)" />;
               })}
 
-              {/* Dashed arcs from India to each other marker — drawn in on
-                 .animate (reduced motion keeps them static dashed). */}
+              {/* Dashed arcs from India to each other marker. */}
               <g>
                 {ROUTE_TARGETS.map((name) => {
                   const t = markers[name];
@@ -273,8 +268,7 @@ export function HomeMap({ stats }: Props) {
                 </g>
               )}
 
-              {/* Markers. Hong Kong keeps its soft ring (two concentric
-                 circles) on top of the standard plum centre. */}
+              {/* Markers. Hong Kong keeps its soft ring on top. */}
               <g>
                 {Object.entries(markers).map(([name, m], i) => {
                   const isHk = name === "Hong Kong";
@@ -305,7 +299,7 @@ export function HomeMap({ stats }: Props) {
                 })}
               </g>
 
-              {/* Pulses: Hong Kong + India only (hidden under reduced motion). */}
+              {/* Pulses: Hong Kong + India only. */}
               {!reduceMotion && (
                 <g>
                   <circle className={styles.pulse} cx={markers["Hong Kong"].x} cy={markers["Hong Kong"].y} r="16" />
@@ -316,18 +310,18 @@ export function HomeMap({ stats }: Props) {
           </div>
         </div>
 
-        {/* Stats under a gold hairline. */}
+        {/* Stats — hairline above (and below on laptop). */}
         <div className={styles.statsStripWrap}>
           <StatsStrip stats={stats} values={statsValues} />
         </div>
 
-        {/* Closing line + CTA. */}
+        {/* Closing line (laptop only) + CTA. */}
         <div className={styles.closing}>
           <p className={styles.closingLine}>
             Begin your learning journey in Hong Kong. Become part of a
             global community.
           </p>
-          <Link href="/about" className={`btn--p3 ${styles.closingCta}`}>
+          <Link href="/about" className={styles.closingCta}>
             Discover the EKAA journey →
           </Link>
         </div>
