@@ -1,95 +1,94 @@
 /* Glimpses carousel.
-   Phone / tablet: head row (heading + counter), 16:9 photo with
-   overlaid prev / next buttons, slim progress bars, lead line.
-   Laptop (≥1,100): two columns. Left — label, heading
-   "Glimpses of EKAA" with "EKAA" italic plum, lead, round
-   prev/next buttons + counter. Right — 16:9 photo (24 px radius,
-   max 470 px tall) + thumbnail row under it, scrollable sideways. */
+   Phone / tablet (<1,100): heading + "01 / 11" counter on one line,
+   then a full-bleed swipe strip where the next photo peeks in.
+   Slides are min(334px, 86vw) on phone and 318 px on tablet. The
+   first photo lines up with the heading; an end spacer lets the last
+   photo also snap to start. Progress bars inside the column.
+   Laptop (≥1,100): left column — eyebrow, h2 48 px, lead, circle
+   prev/next + counter. Right column — a single 22 px-radius photo
+   frame sitting on a lilac backdrop (::before) with a thumbnail row
+   16 px below on the backdrop. */
+
+/* ---- Section + layout ---- */
 
 .section {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 40px var(--gutter);
-  box-sizing: border-box;
+  padding-top: 22px;
 }
 
-/* Layout wrapper — flex column on phone, 2-col grid on laptop. Phone
-   order is head → frame → progress → lead, achieved by
-   `display: contents` on `.lapLeft` / `.lapRight` so their children
-   participate in the outer flex order directly. */
 .lap {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
 }
-.lapLeft, .lapRight { display: contents; }
+/* Below 1,100 left and right columns let their children participate
+   in the outer flex-column order directly. */
+.left, .right { display: contents; }
 
-/* Head row: heading block + inline counter on phone. */
-.headTop {
-  order: 1;
+/* ---- Head row (phone/tablet: h2 + inline counter) ---- */
+
+.headRow {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
+
+.headText { min-width: 0; }
 
 .eyebrow {
   margin: 0 0 6px;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: .24em;
   text-transform: uppercase;
-  font-weight: 700;
   color: var(--sail-deep);
 }
 
 .heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.16;
   letter-spacing: -.01em;
   color: var(--hull);
+  text-wrap: balance;
 }
 .headingItalic { font-style: italic; color: var(--plum); }
 
-.counterInline {
+.counter {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 17px;
   color: var(--hull);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.lead {
-  order: 4;
-  margin: 10px 0 0;
-  font-size: 15.5px;
-  line-height: 1.55;
-  color: var(--secondary-strong);
-}
+.lead { }
 
-.controls { display: none; }
-.counterLap { display: none; }
+.controls { }
+.navCircle { }
+.counterLap { }
 
-/* ----- Frame + track + slides ----- */
+/* ---- Frame + track ---- */
 
 .frame {
-  order: 2;
   position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--paper);
-  border: 1px solid rgba(106, 29, 4, .10);
-  margin-top: 10px;
 }
 
 .track {
+  margin: 16px 0 0;
+  padding: 0 max(var(--gutter), calc((100vw - 720px) / 2 + var(--gutter)));
   list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
+  gap: 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-left: max(var(--gutter), calc((100vw - 720px) / 2 + var(--gutter)));
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -97,48 +96,35 @@
 
 .slide {
   flex: none;
-  width: 100%;
-  scroll-snap-align: start;
+  width: min(334px, 86vw);
   aspect-ratio: 16 / 9;
-  max-height: 70dvh;
-  overflow: hidden;
-  background: var(--paper);
+  scroll-snap-align: start;
 }
 
 .img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  border-radius: 20px;
+  box-shadow: 0 18px 30px -22px rgba(74, 22, 74, .5);
   background: var(--paper);
 }
 
-/* Phone-only prev/next buttons overlaid on the frame edges. */
-.framePhoneNav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .92);
-  border: 0;
-  color: var(--plum-deep);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 10px 20px -8px rgba(28, 25, 23, .3);
+.endSpacer {
+  flex: none;
+  /* Enough room so the last slide can snap to the left padding. */
+  width: calc(100vw - min(334px, 86vw) - 2 * var(--gutter));
 }
-.framePhoneNavPrev { left: 12px; }
-.framePhoneNavNext { right: 12px; }
 
-/* ----- Phone progress bars ----- */
+/* ---- Progress bars (phone + tablet) ---- */
 
 .progress {
-  order: 3;
+  max-width: 720px;
+  margin: 14px auto 0;
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
   list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
   display: flex;
   gap: 4px;
   width: 100%;
@@ -156,8 +142,7 @@
   cursor: pointer;
   position: relative;
 }
-/* 44 px tap area around the 4 px bar via ::before so the thin bar is
-   still reachable. */
+/* 44 px tap area around the 4 px bar via ::before. */
 .progressBar::before {
   content: "";
   position: absolute;
@@ -165,47 +150,64 @@
 }
 .progressBarActive { background: var(--plum); }
 
-/* ----- Laptop-only thumbnails ----- */
+/* ---- Thumbnails (laptop only) ---- */
 
-.thumbs { display: none; }
+.thumbs { }
 .thumbImg { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* ----- Laptop (≥ 1,100) ----- */
+/* ---- Tablet (700-1,099) ---- */
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .section { padding-top: 30px; }
+  .heading { font-size: 30px; }
+  .slide { width: 318px; }
+  .endSpacer {
+    width: calc(100vw - 318px - 2 * max(var(--gutter), calc((100vw - 720px) / 2 + var(--gutter))));
+  }
+}
+
+/* ---- Laptop (≥ 1,100) ---- */
 
 @media (min-width: 1100px) {
-  .section { padding: 110px 40px 0; }
-
+  .section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 96px 40px 0;
+    box-sizing: border-box;
+  }
   .lap {
     display: grid;
-    /* minmax(0, …) prevents the photo's intrinsic 1,600 px width from
-       blowing out the right track (grid otherwise sizes to min-content
-       and overshoots the 1,240 container). */
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: 56px;
+    grid-template-columns: 380px 1fr;
+    gap: 64px;
     align-items: center;
   }
-  /* Restore flex-column within each column so children stack. */
-  .lapLeft, .lapRight {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  .left, .right { display: flex; flex-direction: column; }
+
+  /* Left column — eyebrow, h2 48 px, lead, controls. */
+  .headRow {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: block;
   }
-  /* Phone-only counter next to the heading disappears on laptop. */
-  .counterInline { display: none; }
-  .framePhoneNav { display: none; }
-  .progress { display: none; }
+  .heading { font-size: 48px; line-height: 1.1; }
+  .counter { display: none; }
 
-  /* Reset the phone `order` values so laptop follows DOM order:
-     left column — heading, lead, controls (top to bottom);
-     right column — photo, thumbnails. */
-  .headTop, .lead, .controls, .frame, .thumbs, .progress { order: 0; }
+  .lead {
+    display: block;
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--secondary-strong);
+    max-width: 34ch;
+  }
 
-  .eyebrow { font-size: 13px; margin-bottom: 10px; }
-  .heading { font-size: 46px; line-height: 1.1; }
-  .lead { font-size: 18px; max-width: 340px; margin: 0; }
-
-  /* Controls row: 48 px prev (outline) + next (filled) + counter. */
-  .controls { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+  }
   .navCircle {
     width: 48px;
     height: 48px;
@@ -226,35 +228,63 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Frame: 24 px radius, max-height 470 px (so a 16:9 at wide laptops
-     stays under the fold even with the hero). */
-  .frame { margin-top: 0; border-radius: 24px; }
-  .slide { max-height: 470px; }
-  .frame, .slide { background: #F4ECDF; }
-
-  /* Thumbnails row: 6 visible, overflow-x scroll; current bordered
-     plum, others 60 % opacity. */
-  .thumbs {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 0 2px 4px;
-    scrollbar-width: thin;
-    scroll-snap-type: x mandatory;
+  /* Right column — lilac backdrop (::before), photo frame, thumbs. */
+  .right {
+    position: relative;
+    padding: 0 0 24px 24px;
+    display: block;
   }
-  .thumbs::-webkit-scrollbar { height: 6px; }
-  .thumbs::-webkit-scrollbar-thumb { background: rgba(106, 29, 4, .18); border-radius: 3px; }
-  .thumb {
-    flex: 0 0 auto;
-    width: 120px;
-    aspect-ratio: 16 / 9;
+  .right::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 28px;
+    right: 28px;
+    bottom: 0;
+    background: var(--tint-plum);
+    border-radius: 28px;
+    pointer-events: none;
+  }
+
+  /* Frame + track: one slide at a time filling the frame; the ref's
+     shadow and radius move onto the frame rather than each slide's
+     image. */
+  .frame { position: relative; z-index: 1; }
+  .track {
+    margin: 0;
     padding: 0;
+    scroll-padding-left: 0;
+    gap: 0;
+  }
+  .slide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 470px;
+  }
+  .img {
+    border-radius: 22px;
+    box-shadow: 0 30px 50px -30px rgba(74, 22, 74, .45);
+  }
+  .endSpacer { display: none; }
+
+  .progress { display: none; }
+
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .thumb {
+    padding: 0;
+    aspect-ratio: 16 / 9;
     border: 2px solid transparent;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    background: #F4ECDF;
+    background: var(--card);
     cursor: pointer;
-    scroll-snap-align: start;
     opacity: .6;
     transition: opacity .18s ease-out, border-color .18s ease-out;
   }
@@ -267,4 +297,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .thumb { transition: none; }
+}
+
+/* ---- Hidden below 1,100 (END of file, no !important) ---- */
+
+@media (max-width: 1099.98px) {
+  .eyebrow { display: none; }
+  .lead { display: none; }
+  .controls { display: none; }
+  .thumbs { display: none; }
 }

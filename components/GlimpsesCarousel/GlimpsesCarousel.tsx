@@ -7,25 +7,21 @@ import styles from "./GlimpsesCarousel.module.css";
 
 // "Glimpses of EKAA" photo carousel.
 //
-// Layout: one 16:9 photo at a time inside a capped frame (max 960 CSS
-// px on laptop so the photo doesn't tower above the fold; full-width on
-// phone / tablet). Prev/next buttons on the frame edges (phone) or a
-// circle-pair in the controls row (laptop), progress bars under the
-// photo (phone) or a scrollable thumb row (laptop), swipe on touch.
+// Phone / tablet (<1,100): a full-bleed swipe strip where the next
+// photo peeks in. Slides are min(334px, 86vw) on phone and 318 px on
+// tablet, scroll-snap-align: start, with the first photo lined up
+// with the heading. An end spacer lets the LAST photo also snap to
+// start — otherwise the counter would top out before 11/11.
+// Laptop (≥1,100): one photo at a time inside a 22 px-radius frame
+// sitting on a lilac backdrop (::before on the right column). A left
+// column holds the eyebrow, h2 48 px, lead and the circle controls.
 //
-// Autoplay: advances every 5 s on every width. Pauses on pointer hover,
-// keyboard focus, 10 s after any manual interaction (swipe / dot /
-// arrow), when the section scrolls off-screen, and when the browser tab
-// is hidden. Hard-disabled under `prefers-reduced-motion`. While
-// autoplaying the track carries `aria-live="off"`; manual navigation
-// switches it to `"polite"` so screen readers only announce the active
-// photo on explicit user action.
-//
-// Slide changes scroll the track element itself (`scrollTo` with
-// `left: slide.offsetLeft - track.offsetLeft`) rather than
-// `scrollIntoView`, which would scroll the page vertically when the
-// carousel is only partly on screen — the page would jerk every 5 s
-// during autoplay.
+// Autoplay: advances every 5 s on every width. Pauses on pointer
+// hover, keyboard focus, for 10 s after any manual interaction (swipe
+// / dot / arrow), when the section scrolls off-screen, and when the
+// browser tab is hidden. Hard-disabled under prefers-reduced-motion.
+// Slide changes scroll the track element itself (`scrollTo`) rather
+// than `scrollIntoView`, which would scroll the page vertically.
 
 const AUTOPLAY_MS = 5000;
 const MANUAL_PAUSE_MS = 10000;
@@ -51,9 +47,6 @@ function useReduceMotion(): boolean {
 function CarouselInner({ items }: { items: Glimpse[] }) {
   const reduceMotion = useReduceMotion();
   const [index, setIndex] = useState(0);
-  // `manual` turns true on user interaction; a timer flips it back to
-  // false after 10 s so autoplay resumes. `hovering` / `focused` are
-  // sticky pointer / focus flags.
   const [manual, setManual] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -69,16 +62,25 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
     manualTimerRef.current = setTimeout(() => setManual(false), MANUAL_PAUSE_MS);
   }, []);
 
-  // Scroll the track to a slide by index. Horizontal only — never
-  // triggers a page scroll.
+  // Slide elements excluding the end spacer.
+  const getSlides = useCallback((): HTMLElement[] => {
+    const track = trackRef.current;
+    if (!track) return [];
+    return Array.from(track.querySelectorAll<HTMLElement>("[data-slide]"));
+  }, []);
+
+  // Scroll the track so slide N lands on the strip's left padding
+  // (which is where the first slide sits at scrollLeft 0). Horizontal
+  // scroll only — never scrolls the page.
   const scrollToIndex = useCallback((n: number) => {
     const track = trackRef.current;
-    if (!track) return;
-    const slide = track.children[n] as HTMLElement | undefined;
-    if (!slide) return;
-    const left = slide.offsetLeft - track.offsetLeft;
+    const slides = getSlides();
+    const slide = slides[n];
+    const first = slides[0];
+    if (!track || !slide || !first) return;
+    const left = slide.offsetLeft - first.offsetLeft;
     track.scrollTo({ left, behavior: reduceMotion ? "auto" : "smooth" });
-  }, [reduceMotion]);
+  }, [reduceMotion, getSlides]);
 
   const go = useCallback((i: number, isManual = true) => {
     const n = (i + items.length) % items.length;
@@ -87,9 +89,9 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
     if (isManual) bumpManual();
   }, [items.length, scrollToIndex, bumpManual]);
 
-  // Track scroll -> index (also fires on autoplay scrollTo). The native
-  // scroll event doesn't count as a manual interaction; it's just the
-  // follow-up to a `go` call.
+  // Track scroll -> index. Pick the slide whose left edge is nearest
+  // the current scroll position (not scrollLeft/clientWidth). Works
+  // on laptop too, where slide width equals the track width.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -97,12 +99,19 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const w = track.clientWidth;
-        const i = Math.round(track.scrollLeft / Math.max(1, w));
-        setIndex(Math.min(items.length - 1, Math.max(0, i)));
+        const slides = getSlides();
+        if (slides.length === 0) return;
+        const base = slides[0].offsetLeft;
+        const target = track.scrollLeft;
+        let best = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < slides.length; i++) {
+          const d = Math.abs(slides[i].offsetLeft - base - target);
+          if (d < bestDist) { bestDist = d; best = i; }
+        }
+        setIndex(best);
       });
     };
-    // Any native pointer start on the track is a swipe start.
     const onPointerDown = () => { bumpManual(); };
     track.addEventListener("scroll", onScroll, { passive: true });
     track.addEventListener("pointerdown", onPointerDown, { passive: true });
@@ -111,7 +120,7 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
       track.removeEventListener("pointerdown", onPointerDown);
       cancelAnimationFrame(raf);
     };
-  }, [items.length, bumpManual]);
+  }, [bumpManual, getSlides]);
 
   // IntersectionObserver for inView, plus visibilitychange for the tab.
   useEffect(() => {
@@ -132,7 +141,6 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
     if (reduceMotion) return;
     if (manual || hovering || focused || !inView || !tabVisible) return;
     const t = setInterval(() => {
-      // Compute next index, update state, then scroll the track.
       const n = (index + 1) % items.length;
       setIndex(n);
       scrollToIndex(n);
@@ -140,9 +148,7 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
     return () => clearInterval(t);
   }, [reduceMotion, manual, hovering, focused, inView, tabVisible, items.length, index, scrollToIndex]);
 
-  // Eager-load the current slide and its immediate neighbours; the rest
-  // stay lazy. Window of 3 travels with the index, so a swipe to the
-  // next photo never lands on a lazy-pending white box.
+  // Eager-load the current slide and its immediate neighbours.
   const isEager = useCallback(
     (i: number) => {
       const prev = (index - 1 + items.length) % items.length;
@@ -153,7 +159,6 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
   );
 
   const liveState = manual || hovering || focused ? "polite" : "off";
-
   const counterText = `${String(index + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
 
   return (
@@ -163,18 +168,15 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
       aria-labelledby="glimpses-h"
     >
       <div className={styles.lap}>
-        <div className={styles.lapLeft}>
-          {/* Head: eyebrow + h2. On phone a counter floats to the right
-             of the heading; laptop keeps the counter in the controls
-             row below. */}
-          <div className={styles.headTop}>
-            <div>
+        <div className={styles.left}>
+          <div className={styles.headRow}>
+            <div className={styles.headText}>
               <p className={styles.eyebrow}>EKAA moments</p>
               <h2 id="glimpses-h" className={styles.heading}>
                 Glimpses of <em className={styles.headingItalic}>EKAA</em>
               </h2>
             </div>
-            <span className={styles.counterInline} aria-hidden="true">{counterText}</span>
+            <span className={styles.counter} aria-hidden="true">{counterText}</span>
           </div>
 
           <p className={styles.lead}>
@@ -182,7 +184,6 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
             journeys from our community.
           </p>
 
-          {/* Laptop-only controls row: prev / next 48 px circles + counter. */}
           <div className={styles.controls}>
             <button
               type="button"
@@ -204,17 +205,22 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
           </div>
         </div>
 
-        <div className={styles.lapRight}>
-          <div
-            className={styles.frame}
-            onPointerEnter={() => setHovering(true)}
-            onPointerLeave={() => setHovering(false)}
-            onFocusCapture={() => setFocused(true)}
-            onBlurCapture={() => setFocused(false)}
-          >
+        <div
+          className={styles.right}
+          onPointerEnter={() => setHovering(true)}
+          onPointerLeave={() => setHovering(false)}
+          onFocusCapture={() => setFocused(true)}
+          onBlurCapture={() => setFocused(false)}
+        >
+          <div className={styles.frame}>
             <ul className={styles.track} ref={trackRef} aria-live={liveState}>
               {items.map((g, i) => (
-                <li key={g.id} className={styles.slide} aria-hidden={i !== index ? "true" : undefined}>
+                <li
+                  key={g.id}
+                  data-slide
+                  className={styles.slide}
+                  aria-hidden={i !== index ? "true" : undefined}
+                >
                   {i === 0 ? (
                     <Image
                       src={g.image}
@@ -238,31 +244,13 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
                   )}
                 </li>
               ))}
+              {/* End spacer so the LAST photo can snap to start on the
+                 swipe strip. Hidden on laptop (one slide = one track). */}
+              <li aria-hidden="true" className={styles.endSpacer} />
             </ul>
-
-            {/* Phone-only prev / next buttons overlaid on the frame edges.
-               Hidden ≥ 1,100 — laptop uses the circle buttons in the
-               controls row above. */}
-            <button
-              type="button"
-              className={`${styles.framePhoneNav} ${styles.framePhoneNavPrev}`}
-              onClick={() => go(index - 1)}
-              aria-label="Previous photo"
-            >
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 6l-6 6 6 6" /></svg>
-            </button>
-            <button
-              type="button"
-              className={`${styles.framePhoneNav} ${styles.framePhoneNavNext}`}
-              onClick={() => go(index + 1)}
-              aria-label="Next photo"
-            >
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
-            </button>
           </div>
 
-          {/* Phone: slim progress bars under the photo, one per photo.
-             Hidden on laptop. */}
+          {/* Phone + tablet: slim progress bars inside the column. */}
           <ol className={styles.progress} aria-label="Photo navigation">
             {items.map((_, i) => (
               <li key={i}>
@@ -277,7 +265,7 @@ function CarouselInner({ items }: { items: Glimpse[] }) {
             ))}
           </ol>
 
-          {/* Laptop: scrollable thumbnail row. Hidden on phone. */}
+          {/* Laptop: scrollable thumbnail row. */}
           <div className={styles.thumbs} aria-label="Photo thumbnails">
             {items.map((g, i) => (
               <button
