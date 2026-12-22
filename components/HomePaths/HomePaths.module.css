@@ -1,98 +1,103 @@
 /* Home — Two paths.
-   Phone / tablet: two 72 px tap rows, no mandala, no section heading.
-   Laptop (≥1,100): one white card with a gold hairline and soft shadow,
-   pulled up -96 px over the hero; a centred head + two tinted cards +
-   a micro-notice under them. */
+   Phone / tablet: rose soft-band, h2 only, two open tap rows (54 px
+   white medallion + 23 px Lora title + 40 px plum arrow disc).
+   Phone keeps a hairline between the rows; tablet puts them side
+   by side with a 36 px column gap.
+   Laptop (≥1,100): rose band, centred head, two open columns
+   divided by a gold hairline — numeral 01/02 in normal flow, kicker,
+   title 34 px, lead, chips, CTA. Micro-notice below. */
 
-/* ------------- Phone / tablet base ------------- */
+/* ---- Band ---- */
 
 .section {
   position: relative;
-  background: var(--paper);
+  background: linear-gradient(
+    180deg,
+    var(--paper) 0%,
+    var(--tint-rose) 16%,
+    var(--tint-rose) 84%,
+    var(--paper) 100%
+  );
+  margin-top: 34px;
+  padding: 34px 0 22px;
 }
 
 .inner {
-  position: relative;
   max-width: 720px;
   margin: 0 auto;
-  padding: 14px var(--gutter) 0;
+  padding: 0 var(--gutter);
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
-.head { display: none; }
+/* ---- Head (phone shows only the h2) ---- */
+
+.head { }
 
 .eyebrow {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: .14em;
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  font-weight: 600;
   color: var(--sail-deep);
 }
 
 .heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: 24px;
   font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -.02em;
+  line-height: 1.16;
+  letter-spacing: -.01em;
   color: var(--hull);
+  text-wrap: balance;
 }
 
 .lead {
-  margin: 0;
-  font-size: 18px;
+  margin: 12px 0 0;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--secondary-strong);
 }
 
-/* Cards + footnote are laptop-only. */
-.cards { display: none; }
-.footnote { display: none; }
-
-/* ------------- Phone / tablet rows ------------- */
+/* ---- Rows (phone + tablet) ---- */
 
 .rows {
-  width: 100%;
-  margin: 0;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+}
+
+/* Phone hairline between the two rows. */
+.rows > li + li {
+  border-top: 1px solid rgba(110, 45, 121, .16);
 }
 
 .row {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 72px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: #fff;
-  border: 1px solid rgba(106, 29, 4, .12);
+  min-height: 84px;
+  padding: 14px 0;
   text-decoration: none;
   color: var(--ink);
   box-sizing: border-box;
 }
-.rowGold { border-color: var(--gold); }
-.rowRose { border-color: #D36C67; }
 
 .rowMed {
   flex: none;
-  width: 48px; height: 48px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 16px -10px rgba(74, 22, 74, .4);
 }
-.rowMed svg { width: 24px; height: 24px; }
-.rowMedGold { background: var(--tint-plum); border: 1px solid var(--gold); }
-.rowMedRose { background: var(--rose-tint); border: 1px solid #D36C67; }
+.rowMedGold { color: var(--plum); }
+.rowMedRose { color: var(--sail-deep); }
 
 .rowText {
   flex: 1;
@@ -104,194 +109,174 @@
 .rowTitle {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 23px;
+  line-height: 1.18;
   color: var(--plum-deep);
-  line-height: 1.2;
 }
 .rowMeta {
   font-size: 13.5px;
   color: var(--secondary-strong);
 }
 
-.chevron {
+.arrow {
   flex: none;
-  width: 20px; height: 20px;
-  display: inline-flex;
-  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--plum);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
 }
 
-/* ------------- Laptop (≥1,100) — card + two tinted cards ------------- */
+/* ---- Laptop-only columns + footnote (hidden under 1,100 at EOF) ---- */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.numeral {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: .8;
+  color: rgba(201, 168, 120, .55);
+  margin-bottom: 22px;
+  pointer-events: none;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+.cardTitle {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--hull);
+  text-wrap: balance;
+}
+
+.cardLead {
+  margin: 14px 0 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--secondary-strong);
+  max-width: 46ch;
+}
+
+.chips {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-light);
+  background: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plum-deep);
+}
+
+.cardCta {
+  margin-top: 26px;
+  align-self: flex-start;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+
+.footnote {
+  margin-top: 48px;
+  border-top: 1px solid rgba(201, 168, 120, .6);
+  padding-top: 22px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--secondary-strong);
+}
+.footnote p { margin: 0; }
+.footnote p + p { margin-top: 6px; }
+.footnoteLink {
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: none;
+}
+.footnoteLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Tablet (700-1,099): two side-by-side rows, no hairline ---- */
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .section { margin-top: 42px; }
+  .heading { font-size: 26px; }
+  .rows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
+  }
+  .rows > li + li { border-top: 0; }
+}
+
+/* ---- Laptop (≥ 1,100) ---- */
 
 @media (min-width: 1100px) {
   .section {
-    position: relative;
-    background: var(--paper);
+    margin-top: 0;
+    padding: 96px 0 84px;
   }
   .inner {
-    /* Pull the whole block -96 px up over the bottom of the hero
-       (HomeHero reserves 150 px of bottom padding for this). */
     max-width: 1240px;
-    margin: -96px auto 0;
     padding: 0 40px;
-    background: #FFFFFF;
-    border: 1px solid rgba(201, 168, 120, .55);
-    border-radius: 28px;
-    box-shadow: 0 30px 60px -40px rgba(74, 22, 74, .35);
-    gap: 28px;
   }
-  /* Guard against the base `max-width: 720px` dropping the card to
-     720 px when the breakpoint flips — the card always spans the
-     1,240 px inner column on laptop. */
-  .inner { padding-top: 40px; padding-bottom: 40px; }
-
-  .rows { display: none; }
 
   .head {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-width: 620px;
+    text-align: center;
+    max-width: 860px;
     margin: 0 auto;
-    text-align: center;
+    padding-bottom: 56px;
   }
-  .eyebrow { font-size: 13px; letter-spacing: .24em; }
-  .heading { font-size: 38px; line-height: 1.15; }
-  .lead { font-size: 17px; color: var(--secondary-strong); }
-
-  .cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    width: 100%;
-    text-align: left;
+  .heading {
+    font-size: 46px;
+    line-height: 1.1;
+  }
+  .lead {
+    margin: 12px auto 0;
+    max-width: 640px;
   }
 
-  .card {
-    position: relative;
-    overflow: hidden;
-    padding: 34px 34px 32px;
-    border-radius: 22px;
-    border: 1px solid rgba(201, 168, 120, .55);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    align-items: flex-start;
-    box-sizing: border-box;
-  }
-  .cardGold { background: #FBF6EE; }
-  .cardRose { background: #F6EDF1; border-color: rgba(211, 108, 103, .28); }
-
-  .numeral {
-    position: absolute;
-    right: 26px; top: 10px;
-    font-family: var(--font-display);
-    font-size: 96px;
-    line-height: 1;
-    color: rgba(201, 168, 120, .28);
-    pointer-events: none;
-  }
-  .numeralRose { color: rgba(211, 108, 103, .18); }
-
-  .medallion {
-    position: relative;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: #FFFFFF;
-    border: 1.5px solid var(--gold);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: none;
-  }
-  .medallion svg { width: 28px; height: 28px; }
-  .medallionRose { border-color: #D36C67; }
-
-  .kicker {
-    position: relative;
-    margin: 18px 0 0;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: var(--sail-deep);
-  }
-  .kickerGold { color: #8A6A3A; }
-
-  .cardTitle {
-    position: relative;
-    margin: 6px 0 0;
-    font-family: var(--font-display);
-    font-size: 32px;
-    font-weight: 500;
-    line-height: 1.15;
-    color: var(--plum-deep);
-  }
-  .cardGold .cardTitle { color: var(--plum-deep); }
-  .cardRose .cardTitle { color: var(--hull); }
-
-  .cardLead {
-    position: relative;
-    margin: 10px 0 0;
-    font-size: 17px;
-    line-height: 1.55;
-    color: var(--secondary-strong);
-    max-width: 440px;
+  .card:first-child { padding-right: 56px; }
+  .card:last-child {
+    padding-left: 56px;
+    border-left: 1px solid rgba(110, 45, 121, .18);
   }
 
-  .chips {
-    position: relative;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .chip {
-    font-size: 14px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    background: #FFFFFF;
-    border: 1px solid var(--gold-light);
-    color: var(--plum-deep);
-  }
-  .cardRose .chip {
-    border-color: rgba(211, 108, 103, .35);
-    color: var(--hull);
-  }
+  .rows { display: none; }
+}
 
-  .cardCta {
-    position: relative;
-    margin-top: auto;
-    align-self: flex-start;
-    min-height: 52px;
-    padding: 0 26px;
-    font-size: 16px;
-  }
-  .card { min-height: 440px; }
+/* ---- Hidden below 1,100 (END of file, no !important) ---- */
 
-  .footnote {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    text-align: center;
-    padding-top: 10px;
-    border-top: 1px solid rgba(201, 168, 120, .4);
-    margin-top: 6px;
-  }
-  .footnote p {
-    margin: 0;
-    font-size: 15px;
-    color: var(--secondary-strong);
-  }
-  .footnoteLink {
-    color: var(--plum);
-    font-weight: 600;
-    text-decoration: none;
-    padding: 4px 2px;
-    display: inline-block;
-  }
-  .footnoteLink:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1099.98px) {
+  .eyebrow { display: none; }
+  .lead { display: none; }
+  .rowMeta { display: none; }
+  .cards { display: none; }
+  .footnote { display: none; }
 }
