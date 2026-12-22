@@ -1,51 +1,59 @@
-/* Home hero — phone (<1,100 px) is a 300 px banner-and-text block
-   unchanged from the earlier build; laptop (≥1,100 px) follows
-   docs/design/home-v3-laptop.html — text column on the left over a
-   right-anchored banner that fills ~68 % of the hero, 76 px h1,
-   Lora tagline, Source Sans lead, Keep me informed + Explore
-   programmes, bottom padding reserving room for the paths card that
-   pulls -96 px up into the hero. */
+/* Home hero.
+   Phone (<700): full-width banner inside an `.art` wrapper, with a
+   soft fade over the bottom 26 % to the paper band. The text block
+   flows under the art, pulled up 18 px. h1 clamp(36,11.4vw,46),
+   Lora italic tagline, full-width "Keep me informed" button.
+   Tablet (700-1,099): same layout, in the 720 column. Button sits
+   at its natural width; h1 is 56 px.
+   Laptop (≥1,100): the art wrapper fills the hero (absolute; inset:0)
+   and the text column sits over the paper-tinted left ~30 %. Bottom
+   padding is now just air above the rose band — the paths card no
+   longer pulls up over the hero. */
 
 .hero {
   position: relative;
+  background: var(--paper);
+}
+
+/* Art wrapper — phone/tablet: full width, fixed height (svh-shortened
+   on short screens, see the @supports block below). Laptop: fills
+   the hero via the laptop-only rule at the bottom. */
+.art {
+  position: relative;
+  width: 100%;
   height: 300px;
   overflow: hidden;
-  display: flex;
-  align-items: flex-end;
 }
+.banner { object-fit: cover; object-position: 97% 65%; }
 
-.banner { object-fit: cover; object-position: 70% center; }
-
-.overlay {
+/* Phone/tablet fade over the bottom 26 % of the art only, to blend
+   the photo into the paper band above the heading. */
+.overlay { display: none; }
+.bottomFade {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(251, 247, 238, .2) 0%,
-    rgba(251, 247, 238, .92) 55%,
-    var(--paper) 100%
-  );
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 0%, var(--paper) 100%);
+  pointer-events: none;
 }
-
-.bottomFade { display: none; }
 
 .inner {
   position: relative;
-  width: 100%;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 var(--gutter) 18px;
+  max-width: 720px;
+  margin: -18px auto 0;
+  padding: 0 var(--gutter);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .eyebrow {
   margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .14em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .24em;
   text-transform: uppercase;
   color: var(--sail-deep);
 }
@@ -53,64 +61,108 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 34px;
+  font-size: clamp(36px, 11.4vw, 46px);
   font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -.02em;
+  line-height: 1.04;
+  letter-spacing: -.01em;
   color: var(--hull);
+  white-space: nowrap;
 }
 .titleItalic { font-style: italic; color: var(--plum); }
 
-.lead {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--secondary-strong);
+.tagline {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--plum);
 }
-.leadShort { display: block; }
-.leadLong { display: none; }
 
-/* Laptop-only Lora tagline between the h1 and the lead. Hidden on
-   phone / tablet so the short "The mind is where change begins."
-   lead line is the only version visible there. */
-.tagline { display: none; }
+.lead {
+  margin: 12px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--secondary-strong);
+  max-width: 470px;
+}
 
 .actions {
-  margin-top: 4px;
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
   align-items: center;
 }
 
-.secondaryCta { display: none; }
-
-/* ------------- Tablet (768–1,099): match phone layout, max-width 720 ---- */
-
-@media (min-width: 768px) and (max-width: 1099.98px) {
-  .hero { height: 340px; }
-  .inner { max-width: 720px; padding: 0 var(--gutter) 22px; }
+/* Phone: full-width primary CTA, capped at 420 px. */
+.primaryCta {
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  min-height: 56px;
 }
 
-/* ------------- Laptop (≥1,100): home-v3-laptop.html hero ------- */
+/* ------------- Tablet (700-1,099) ------------- */
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .art { height: 360px; }
+  .banner { object-position: 100% 65%; }
+  .title { font-size: 56px; }
+  .tagline { font-size: 22px; }
+  /* Natural-width button on tablet. */
+  .primaryCta {
+    display: inline-flex;
+    width: auto;
+    max-width: none;
+    padding: 0 44px;
+  }
+}
+
+/* ------------- Short-screen art (phone + tablet) ------------- */
+
+/* Shrink the art so the whole "Keep me informed" button sits above the
+   fixed bottom tab bar on first paint: iPhone Duo closed 382×580 and
+   open 951×585, iPhone SE, small Androids. Using svh (not a max-height
+   media query) keeps the page still while the browser bars collapse
+   on scroll. 344/356 px = everything else on the first screen —
+   notice, header, heading, tagline, button, tab bar + a little air. */
+@supports (height: 100svh) {
+  @media (max-width: 699.98px) {
+    .art { height: clamp(120px, calc(100svh - 344px), 300px); }
+  }
+  @media (min-width: 700px) and (max-width: 1099.98px) {
+    .art { height: clamp(120px, calc(100svh - 356px), 360px); }
+  }
+}
+
+/* ------------- Laptop (≥1,100) ------------- */
 
 @media (min-width: 1100px) {
   .hero {
-    height: auto;
     min-height: 620px;
-    align-items: flex-start;
-    background: var(--paper);
   }
-  /* Right-anchored artwork that fills 68 % of the hero. The overlay
-     leaves the left column on paper so the text sits over a calm
-     cream background, then fades the banner's left edge. */
+  /* Art fills the hero; the text column sits over the paper-tinted
+     left column via the overlay gradient. */
+  .art {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  /* Right-anchored artwork over 68 % of the hero. `fill` makes the
+     image position:absolute, inset:0; break the inset so the banner
+     can be narrower than the hero and hug the right edge. */
   .banner {
     object-position: right center;
-    width: 68% !important;
-    left: auto !important;
+    width: 68%;
+    left: auto;
     right: 0;
   }
   .overlay {
+    display: block;
+    position: absolute;
+    inset: 0;
     background: linear-gradient(
       90deg,
       var(--paper) 0%,
@@ -118,46 +170,55 @@
       rgba(251, 247, 238, .5) 36%,
       rgba(251, 247, 238, 0) 44%
     );
+    pointer-events: none;
   }
-  /* Bottom padding reserves room for the paths card that is pulled
-     -96 px up into the hero (section 2). 150 px bottom = ~96 px
-     overlap + 54 px breathing room under the hero text. */
+  .bottomFade { display: none; }
+
+  /* 150 px bottom is now just air above the rose band — the paths
+     section no longer pulls up over the hero. */
   .inner {
-    padding: 96px 40px 150px;
-    gap: 0;
-    align-items: flex-start;
     max-width: 1240px;
+    margin: 0 auto;
+    padding: 96px 40px 150px;
+    align-items: flex-start;
   }
-  .eyebrow {
-    margin-bottom: 18px;
-    font-size: 13px;
-    letter-spacing: .24em;
-  }
+  .eyebrow { margin-bottom: 18px; }
   .title {
     font-size: 76px;
     line-height: 1.02;
-    letter-spacing: -.01em;
+    white-space: normal;
     max-width: 560px;
   }
-  .lead {
-    margin: 22px 0 0;
-    max-width: 470px;
-    font-size: 20px;
-    line-height: 1.55;
-  }
-  .leadShort { display: none; }
-  .leadLong { display: block; }
   .tagline {
-    display: block;
     margin: 18px 0 0;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 500;
     font-size: 24px;
-    line-height: 1.3;
     color: var(--plum-deep);
     max-width: 470px;
   }
+  .lead {
+    margin: 12px 0 0;
+    font-size: 19px;
+    line-height: 1.6;
+  }
   .actions { margin-top: 34px; gap: 14px; }
-  .secondaryCta { display: inline-flex; }
+  .primaryCta {
+    display: inline-flex;
+    width: auto;
+    max-width: none;
+    min-height: 56px;
+    padding: 0 26px;
+  }
+  .secondaryCta {
+    display: inline-flex;
+    min-height: 56px;
+    padding: 0 26px;
+  }
+}
+
+/* ------------- Hidden below 1,100 (END of file, no !important) ------------- */
+
+@media (max-width: 1099.98px) {
+  .eyebrow { display: none; }
+  .lead { display: none; }
+  .secondaryCta { display: none; }
 }
