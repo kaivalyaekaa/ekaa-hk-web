@@ -31,17 +31,21 @@ export const metadata: Metadata = {
   },
 };
 
-// Home — approved 18 Dec 2026 per docs/design/home-v3-laptop.html
-// + docs/design/home-v3-phone.html. Section order on every size:
+// Home — v4 (22 Dec 2026). Styling pass on top of v3: no section sits
+// in a card any more; structure comes from full-width colour bands,
+// hairlines and spacing. Below 1,100 the page reads as an app —
+// headings and controls, every body paragraph and eyebrow hidden with
+// CSS. References:
+//   docs/design/home-v4-laptop.html    (≥ 1,100)
+//   docs/design/home-v4-tablet.html    (700-1,099, iPhone Duo open)
+//   docs/design/home-v4-phone.html     (< 700, iPhone Duo closed)
+// Section order on every size:
 //   1. Hero
 //   2. Two paths
 //   3. Glimpses of EKAA
 //   4. World (map + stats)
 //   5. Upcoming & news
 //   6. Therapist + Register
-// Below 1,100 the Header, Hero and the two path tap rows keep their
-// prior markup / CSS — only the wording inside existing elements is
-// updated. From Glimpses down the phone layout follows home-v3-phone.
 export default function Home() {
   const organizationJsonLd = {
     "@context": "https://schema.org",

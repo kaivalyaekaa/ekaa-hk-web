@@ -68,12 +68,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.lead { }
-
-.controls { }
-.navCircle { }
-.counterLap { }
-
 /* ---- Frame + track ---- */
 
 .frame {
@@ -152,7 +146,6 @@
 
 /* ---- Thumbnails (laptop only) ---- */
 
-.thumbs { }
 .thumbImg { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---- Tablet (700-1,099) ---- */

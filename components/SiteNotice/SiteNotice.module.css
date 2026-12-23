@@ -1,7 +1,8 @@
 /* Site-wide maintenance strip. Sits above the sticky Header in the
    document flow so it scrolls away with the page; never sticky or
-   fixed. Full-width, centred text, wraps to two lines on narrow
-   phones without introducing horizontal scroll. */
+   fixed. Below 700 the short line shows; from 700 up the full
+   sentence takes over. Both are rendered — CSS switches between
+   them. */
 
 .notice {
   width: 100%;
@@ -11,13 +12,24 @@
   box-sizing: border-box;
 }
 
-.text {
+.textShort,
+.textLong {
   margin: 0;
   text-align: center;
   color: var(--plum-deep);
   font-size: 13px;
   line-height: 1.4;
   overflow-wrap: break-word;
+}
+
+/* Default: show the long sentence, hide the short one. The phone
+   media query below swaps them. */
+.textShort { display: none; }
+.textLong { display: block; }
+
+@media (max-width: 699.98px) {
+  .textShort { display: block; }
+  .textLong { display: none; }
 }
 
 .link {

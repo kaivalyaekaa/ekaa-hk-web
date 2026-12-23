@@ -7,20 +7,30 @@ import styles from "./SiteNotice.module.css";
 // visitor moves past it; Header then pins to the top as normal.
 // No close button, no cookies / localStorage — the notice stays until
 // the copy or the component is removed.
+//
+// Two versions are rendered and CSS swaps them: the short line reads
+// on phones (<700), the full sentence on tablet and laptop. Both link
+// to WhatsApp when a number is configured, else mailto.
 
 export function SiteNotice() {
-  const linkProps = whatsappEnabled()
-    ? { href: whatsappHref(), ...whatsappAttrs(), label: "WhatsApp us" }
-    : { href: `mailto:${siteSettings.email}`, label: "Email us" };
+  const isWa = whatsappEnabled();
+  const href = isWa ? whatsappHref() : `mailto:${siteSettings.email}`;
+  const label = isWa ? "WhatsApp us" : "Email us";
+  const extra = isWa ? whatsappAttrs() : {};
+  const link = (
+    <a href={href} {...extra} className={styles.link}>
+      {label}
+    </a>
+  );
 
   return (
     <div role="note" className={styles.notice}>
-      <p className={styles.text}>
+      <p className={styles.textShort}>
+        Website under development and maintenance · {link}
+      </p>
+      <p className={styles.textLong}>
         Our Hong Kong website is under development and maintenance &mdash;
-        some pages and details may change. Questions?{" "}
-        <a href={linkProps.href} target={("target" in linkProps ? linkProps.target : undefined)} rel={("rel" in linkProps ? linkProps.rel : undefined)} className={styles.link}>
-          {linkProps.label}
-        </a>
+        some pages and details may change. Questions? {link}
       </p>
     </div>
   );

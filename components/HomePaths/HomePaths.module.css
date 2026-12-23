@@ -31,8 +31,6 @@
 
 /* ---- Head (phone shows only the h2) ---- */
 
-.head { }
-
 .eyebrow {
   margin: 0 0 12px;
   font-size: 13px;
@@ -269,6 +267,14 @@
   }
 
   .rows { display: none; }
+}
+
+/* ---- Touch feedback on the two path rows below 1,100 ---- */
+
+/* The feature query means prefers-reduced-motion gets no animation. */
+@media (max-width: 1099.98px) and (prefers-reduced-motion: no-preference) {
+  .row { transition: transform 120ms ease-out; }
+  .row:active { transform: scale(.98); }
 }
 
 /* ---- Hidden below 1,100 (END of file, no !important) ---- */

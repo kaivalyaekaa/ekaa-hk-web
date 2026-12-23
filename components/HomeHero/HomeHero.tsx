@@ -35,7 +35,7 @@ export function HomeHero() {
           EKAA <span className={styles.titleItalic}>Hong Kong</span>
         </h1>
         <p className={styles.tagline}>The mind is where change begins.</p>
-        <p className={`${styles.lead} ${styles.leadLong}`}>
+        <p className={styles.lead}>
           An international institute of Integrated Clinical Hypnotherapy,
           bringing professional therapist training, regression therapy
           and personal development workshops to Hong Kong.

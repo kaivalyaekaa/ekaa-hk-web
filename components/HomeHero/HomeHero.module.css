@@ -80,6 +80,8 @@
   color: var(--plum);
 }
 
+/* Laptop-only lead paragraph. Hidden below 1,100 in the trailing
+   block at the end of this file. */
 .lead {
   margin: 12px 0 0;
   font-size: 19px;
