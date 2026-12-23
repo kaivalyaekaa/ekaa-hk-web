@@ -90,7 +90,7 @@
   color: var(--plum-deep);
   white-space: nowrap;
 }
-.pillHk {
+.countries li.pillHk {
   background: var(--plum-deep);
   color: #FFFFFF;
   border-color: var(--plum-deep);
@@ -172,6 +172,7 @@
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
+  max-width: none !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 18px 8px !important;
 }
@@ -203,26 +204,26 @@
   max-width: 44ch;
 }
 
-.closingCta {
-  display: flex;
-  width: 100%;
-  max-width: 420px;
-  margin: 24px auto 0;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  padding: 0 24px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--plum);
-  background: rgba(255, 255, 255, .6);
-  color: var(--plum);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 16px;
-  box-sizing: border-box;
+/* The link carries the site's solid button (.btn--p3). From 1,100 that
+   look is left alone; below 1,100 it is repainted as an outline button.
+   `a.closingCta` (not `.closingCta`) so these rules beat `.btn--p3`
+   whatever order the two stylesheets load in. */
+@media (max-width: 1099.98px) {
+  a.closingCta {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    margin: 24px auto 0;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 1.5px solid var(--plum);
+    background: rgba(255, 255, 255, .6);
+    color: var(--plum);
+    box-shadow: none;
+    font-size: 16px;
+  }
+  a.closingCta:hover { background: var(--tint-plum); color: var(--plum-deep); }
 }
-.closingCta:hover { background: var(--tint-plum); color: var(--plum-deep); }
 
 /* ---- Tablet (700-1,099) ---- */
 
@@ -252,7 +253,7 @@
   }
   .statsStripWrap :global([class*="statNum"]) { font-size: 34px !important; }
   .closing { margin-top: 26px; }
-  .closingCta {
+  a.closingCta {
     display: inline-flex;
     width: auto;
     max-width: none;
@@ -321,18 +322,7 @@
   }
 
   .closing { margin-top: 40px; }
-  .closingCta {
-    display: inline-flex;
-    width: auto;
-    max-width: none;
-    padding: 0 26px;
-    min-height: 54px;
-    background: var(--plum);
-    color: #FFFFFF;
-    border: 0;
-    margin: 22px 0 0;
-  }
-  .closingCta:hover { background: var(--plum-deep); color: #FFFFFF; }
+  a.closingCta { margin: 22px 0 0; }
 }
 
 /* ---- Hidden below 1,100 (END of file, no !important) ---- */

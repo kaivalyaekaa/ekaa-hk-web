@@ -27,6 +27,7 @@
 /* ---- Head row (phone/tablet: h2 + inline counter) ---- */
 
 .headRow {
+  width: 100%;
   max-width: 720px;
   margin: 0 auto;
   padding: 0 var(--gutter);
@@ -170,7 +171,7 @@
   }
   .lap {
     display: grid;
-    grid-template-columns: 380px 1fr;
+    grid-template-columns: 380px minmax(0, 1fr);
     gap: 64px;
     align-items: center;
   }
@@ -239,10 +240,16 @@
     pointer-events: none;
   }
 
-  /* Frame + track: one slide at a time filling the frame; the ref's
-     shadow and radius move onto the frame rather than each slide's
-     image. */
-  .frame { position: relative; z-index: 1; }
+  /* Frame + track: one slide at a time filling the frame; the shadow
+     and radius sit on the frame (not the image) so they survive the
+     track's overflow clipping. */
+  .frame {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 30px 50px -30px rgba(74, 22, 74, .45);
+  }
   .track {
     margin: 0;
     padding: 0;
@@ -255,8 +262,8 @@
     max-height: 470px;
   }
   .img {
-    border-radius: 22px;
-    box-shadow: 0 30px 50px -30px rgba(74, 22, 74, .45);
+    border-radius: 0;
+    box-shadow: none;
   }
   .endSpacer { display: none; }
 

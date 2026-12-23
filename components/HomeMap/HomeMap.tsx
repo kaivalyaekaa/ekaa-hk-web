@@ -321,7 +321,7 @@ export function HomeMap({ stats }: Props) {
             Begin your learning journey in Hong Kong. Become part of a
             global community.
           </p>
-          <Link href="/about" className={styles.closingCta}>
+          <Link href="/about" className={`btn--p3 ${styles.closingCta}`}>
             Discover the EKAA journey →
           </Link>
         </div>

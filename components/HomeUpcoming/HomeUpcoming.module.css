@@ -302,13 +302,16 @@
   }
   .body { gap: 8px; }
   .insightTitle { font-size: 44px; }
-  .insightTagline { font-size: 18px; margin-top: 0; }
+  .insightTagline { font-size: 18px; margin-top: 0; text-wrap: pretty; }
   .subLabel { margin-top: 8px; }
   .linkRead {
     margin-top: 6px;
-    border-bottom: 1.5px solid rgba(110, 45, 121, .45);
     align-self: flex-start;
     font-size: 15px;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
+    text-decoration-color: rgba(110, 45, 121, .45);
   }
 }
 

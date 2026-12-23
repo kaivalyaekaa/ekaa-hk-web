@@ -1,6 +1,6 @@
 /* Site-wide maintenance strip. Sits above the sticky Header in the
    document flow so it scrolls away with the page; never sticky or
-   fixed. Below 700 the short line shows; from 700 up the full
+   fixed. Below 760 the short line shows; from 760 up the full
    sentence takes over. Both are rendered — CSS switches between
    them. */
 
@@ -27,9 +27,14 @@
 .textShort { display: none; }
 .textLong { display: block; }
 
-@media (max-width: 699.98px) {
+@media (max-width: 759.98px) {
   .textShort { display: block; }
   .textLong { display: none; }
+}
+
+@media (max-width: 374.98px) {
+  .notice { padding-left: 10px; padding-right: 10px; }
+  .textShort { font-size: 12px; }
 }
 
 .link {

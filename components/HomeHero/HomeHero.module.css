@@ -157,8 +157,8 @@
      can be narrower than the hero and hug the right edge. */
   .banner {
     object-position: right center;
-    width: 68%;
-    left: auto;
+    width: 68% !important;   /* next/image `fill` sets width and left inline */
+    left: auto !important;
     right: 0;
   }
   .overlay {

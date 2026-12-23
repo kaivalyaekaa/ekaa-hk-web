@@ -9,7 +9,7 @@ import styles from "./SiteNotice.module.css";
 // the copy or the component is removed.
 //
 // Two versions are rendered and CSS swaps them: the short line reads
-// on phones (<700), the full sentence on tablet and laptop. Both link
+// on phones (<760), the full sentence on tablet and laptop. Both link
 // to WhatsApp when a number is configured, else mailto.
 
 export function SiteNotice() {
