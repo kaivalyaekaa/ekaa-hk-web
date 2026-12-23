@@ -66,7 +66,7 @@ export function HomeTherapistFounder({ videoUrl }: { videoUrl?: string }) {
           {/* Left — Therapist. */}
           <article className={styles.blockTherapist}>
             <p className={styles.label}>Personal therapeutic support</p>
-            <h3 className={styles.heading}>Sometimes, it helps to talk.</h3>
+            <h3 className={styles.heading}>Find your therapist</h3>
             <p className={styles.text}>
               Connect with an EKAA-trained hypnotherapist to explore the
               patterns behind your emotions, relationships and everyday
