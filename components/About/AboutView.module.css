@@ -1,0 +1,991 @@
+/* About v3 — placeholder layout.
+   Breakpoints per docs/design/ABOUT_V3_BRIEF.md §4:
+     phone        < 700
+     tablet       700 – 1099.98
+     laptop      ≥ 1100   (var(--container-inner), 40 px gutter)
+     desktop     ≥ 1680   (type steps up once more)
+   Source of truth for sizes/spaces/colours: docs/design/about-v3/*.html. */
+
+.page {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow: hidden;
+}
+
+/* Shared eyebrow for sections. */
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+/* Shared h2. */
+.h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 1.14;
+  letter-spacing: -.01em;
+  color: var(--hull);
+}
+
+/* ---------- 1. Opening ---------- */
+.opening {
+  position: relative;
+}
+
+.bannerTop {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  overflow: hidden;
+}
+.bannerTopImg {
+  object-fit: cover;
+  object-position: right top;
+}
+.bannerTopFade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0) 34%),
+    linear-gradient(180deg, rgba(251,247,238,0) 54%, var(--paper) 84%);
+  pointer-events: none;
+}
+
+.openingInner {
+  padding: 0 var(--gutter);
+  margin-top: -4px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  color: var(--hull);
+  max-width: 358px;
+}
+.h1Italic {
+  font-style: italic;
+  white-space: nowrap;
+  color: var(--plum);
+}
+
+.openingLead {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.46;
+  color: var(--secondary-strong);
+  text-wrap: pretty;
+  max-width: 358px;
+}
+
+/* ---------- 2. Who we are + 3. People column ---------- */
+.wwa {
+  padding: 34px var(--gutter) 0;
+  box-sizing: border-box;
+}
+
+.wwaGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+.wwaStory {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wwaPara {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.46;
+  color: var(--secondary-strong);
+  text-wrap: pretty;
+}
+
+.people {
+  display: block;
+}
+.peopleList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.personRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+}
+.personRow + .personRow {
+  border-top: 1px solid rgba(110, 45, 121, .16);
+}
+
+.personPhoto {
+  width: 78px;
+  height: 78px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
+  color: var(--plum);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 0 0 3px #FFFFFF,
+    0 14px 22px -14px rgba(74, 22, 74, .4);
+  overflow: hidden;
+}
+.personPhotoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.personBody { min-width: 0; }
+
+.personName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--hull);
+}
+.personRole {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.personBio {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--secondary-strong);
+}
+
+/* ---------- 4. HK strip + numbers ---------- */
+.strip {
+  margin-top: 14px;
+  box-sizing: border-box;
+}
+.bannerStrip {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  overflow: hidden;
+}
+.bannerStripImg {
+  object-fit: cover;
+  object-position: right bottom;
+}
+.bannerStripFade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(251,247,238,0) 88%, var(--paper) 100%),
+    linear-gradient(180deg, var(--paper) 0%, rgba(251,247,238,0) 7%);
+  pointer-events: none;
+}
+.stripInner {
+  padding: 0 var(--gutter);
+  box-sizing: border-box;
+}
+.numbers {
+  margin: 0;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(201, 168, 120, .6);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 8px;
+}
+.numRow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+.numBig {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--hull);
+}
+.numLbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+  line-height: 1.45;
+}
+
+/* ---------- 5. Quote ---------- */
+.quote {
+  padding: 34px var(--gutter) 0;
+  box-sizing: border-box;
+}
+.quoteGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.quotePhoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 358 / 210;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
+  color: var(--plum);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5);
+  overflow: hidden;
+}
+.quotePhotoImg {
+  object-fit: cover;
+}
+.slotLbl {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.quoteBody {}
+.quoteMark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: .6;
+  height: 22px;
+  color: var(--gold);
+}
+.quoteText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.36;
+  color: var(--hull);
+  text-wrap: pretty;
+}
+.italic { font-style: italic; }
+.quoteBy {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+
+/* ---------- 6. Vision · Mission · Values ---------- */
+.vmv {
+  margin-top: 30px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--tint-rose) 12%, var(--tint-rose) 88%, var(--paper) 100%);
+  padding: 38px var(--gutter) 40px;
+  box-sizing: border-box;
+}
+.vmvGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.vmvCell {
+  padding: 0;
+}
+.vmvCell + .vmvCell {
+  border-top: 1px solid rgba(201, 168, 120, .7);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.vmvText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.34;
+  color: var(--hull);
+}
+.vmvCell .eyebrow {
+  margin: 0 0 8px;
+}
+
+/* ---------- 7. Our story timeline ---------- */
+.story {
+  padding: 26px var(--gutter) 0;
+  box-sizing: border-box;
+}
+.storyList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.storyItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 50px;
+}
+.storyItem + .storyItem {
+  border-top: 1px solid rgba(110, 45, 121, .16);
+}
+.storyDot { display: none; }
+.storyYear {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--plum);
+}
+.storyText {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--secondary-strong);
+}
+
+/* ---------- 8. Glimpses ---------- */
+.glimpses {
+  padding: 34px 0 0 var(--gutter);
+  box-sizing: border-box;
+}
+.photoRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  padding-bottom: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.photoRow::-webkit-scrollbar { display: none; }
+.photoCell {
+  position: relative;
+  width: 296px;
+  aspect-ratio: 296 / 167;
+  flex: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
+  color: var(--plum);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.photoImg {
+  object-fit: cover;
+}
+
+/* ---------- 9. Affiliations ---------- */
+.aff {
+  margin-top: 8px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--tint-plum) 14%, var(--tint-plum) 86%, var(--paper) 100%);
+  padding: 36px var(--gutter) 38px;
+  box-sizing: border-box;
+}
+.affInner {}
+.logoGrid {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 8px;
+}
+.logoCell {
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--plum);
+  display: grid;
+  place-items: center;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.logoLbl {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+.logoImg {
+  width: auto;
+  max-width: 85%;
+  max-height: 40px;
+  object-fit: contain;
+}
+
+/* ---------- 10. Closing band ---------- */
+.closing {
+  background: linear-gradient(180deg, var(--paper) 0%, #F4ECDF 100%);
+  padding: 26px var(--gutter) 34px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+.closingH {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.14;
+  letter-spacing: -.01em;
+  color: var(--hull);
+}
+.closingLead {
+  display: none;
+}
+.closingBtn {
+  margin-top: 18px;
+  width: 100%;
+  max-width: 420px;
+}
+.closingLinks {
+  margin: 18px 0 0;
+  font-size: 15.5px;
+  text-align: center;
+}
+.closingLink {
+  color: var(--plum);
+  font-weight: 700;
+  text-decoration: none;
+}
+.closingSep {
+  color: var(--gold);
+  margin: 0 12px;
+}
+
+/* ==================== TABLET (700 – 1099.98) ==================== */
+@media (min-width: 700px) {
+  .page { font-size: 17px; }
+
+  .opening {
+    padding: 40px 0 0;
+  }
+  .openingInner {
+    padding: 0 var(--gutter);
+    margin: 0 auto;
+    max-width: 692px;
+    width: 100%;
+  }
+  .bannerTop {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 380px;
+    height: 160px;
+  }
+  .bannerTopFade {
+    background:
+      linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0) 38%),
+      linear-gradient(180deg, rgba(251,247,238,0) 58%, var(--paper) 88%);
+  }
+  .h1 {
+    font-size: 42px;
+    max-width: 420px;
+  }
+  .openingLead {
+    margin-top: 24px;
+    font-size: 24px;
+    line-height: 1.45;
+    max-width: 692px;
+  }
+  .eyebrow { font-size: 12.5px; }
+
+  .wwa {
+    padding: 46px 0 0;
+  }
+  .wwaGrid {
+    max-width: 692px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    gap: 46px;
+  }
+  .h2 { font-size: 34px; }
+  .wwaPara { font-size: 24px; line-height: 1.45; }
+
+  .people {}
+  .peopleList {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  .personRow {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
+  }
+  .personRow + .personRow { border-top: 0; }
+  .personPhoto {
+    width: 100%;
+    height: 200px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
+    box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5);
+  }
+  .personBody {
+    padding-top: 14px;
+  }
+  .personName { font-size: 22px; margin-top: 0; }
+
+  .strip {
+    margin-top: 18px;
+  }
+  .bannerStrip { height: 194px; }
+  .stripInner {
+    padding: 0 0;
+    max-width: 692px;
+    margin: 0 auto;
+  }
+  .stripInner {
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+  }
+  .numbers {
+    padding-top: 22px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 10px;
+  }
+  .numRow { gap: 8px; }
+  .numBig { font-size: 34px; }
+  .numLbl { font-size: 10.5px; }
+
+  .quote {
+    padding: 52px 0 0;
+  }
+  .quoteGrid {
+    max-width: 692px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    grid-template-columns: 270px 1fr;
+    column-gap: 34px;
+    align-items: center;
+  }
+  .quotePhoto {
+    width: 270px;
+    height: 280px;
+    aspect-ratio: auto;
+    border-radius: 24px;
+  }
+  .quoteMark { font-size: 72px; height: 28px; }
+  .quoteText { font-size: 26px; }
+
+  .vmv {
+    margin-top: 34px;
+    padding: 52px 0 56px;
+  }
+  .vmvGrid {
+    max-width: 692px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .vmvCell { padding: 0 22px; }
+  .vmvCell:first-child { padding-left: 0; }
+  .vmvCell:last-child { padding-right: 0; }
+  .vmvCell + .vmvCell {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    border-left: 1px solid rgba(110, 45, 121, .2);
+  }
+  .vmvText { font-size: 21px; }
+
+  .story {
+    padding: 40px 0 0;
+  }
+  .story > .h2 {
+    max-width: 692px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    display: block;
+  }
+  .storyList {
+    max-width: 692px;
+    margin: 32px auto 0;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .storyItem {
+    position: relative;
+    display: block;
+    padding: 18px 16px 0 0;
+    border-top: 2px solid var(--gold);
+    min-height: 0;
+  }
+  .storyItem + .storyItem {
+    border-top: 2px solid var(--gold);
+  }
+  .storyDot {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: -6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--plum);
+  }
+  .storyYear {
+    display: block;
+    font-size: 26px;
+    line-height: 1.1;
+    color: var(--plum);
+  }
+  .storyText {
+    display: block;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .glimpses {
+    padding: 48px 0 0;
+  }
+  .glimpses > .h2 {
+    max-width: 692px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    display: block;
+  }
+  .photoRow {
+    max-width: 692px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) 20px;
+    box-sizing: border-box;
+    gap: 16px;
+    overflow: visible;
+  }
+  .photoCell {
+    width: 220px;
+    aspect-ratio: 220 / 124;
+    border-radius: 20px;
+    flex: 1;
+  }
+
+  .aff {
+    margin-top: 16px;
+    padding: 56px 0 60px;
+  }
+  .affInner {
+    max-width: 692px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+  }
+  .logoGrid {
+    margin-top: 30px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px 14px;
+  }
+  .logoCell { height: 72px; }
+
+  .closing {
+    padding: 44px 0 60px;
+  }
+  .closingH { font-size: 34px; }
+  .closingLead {
+    display: block;
+    margin: 12px 0 0;
+    font-size: 17.5px;
+    line-height: 1.55;
+    color: var(--secondary-strong);
+  }
+  .closingBtn {
+    margin-top: 24px;
+    width: auto;
+    max-width: none;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* ==================== LAPTOP ≥ 1100 ==================== */
+@media (min-width: 1100px) {
+  .page { font-size: 17px; line-height: 1.6; }
+
+  .opening {
+    position: relative;
+    padding: 50px 0 0;
+  }
+  .bannerTop {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 600px;
+    height: 280px;
+  }
+  .openingInner {
+    padding: 0 var(--gutter);
+    max-width: var(--container-inner);
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+  .h1 {
+    font-size: 52px;
+    max-width: 560px;
+  }
+  .openingLead {
+    margin-top: 32px;
+    font-size: 28px;
+    line-height: 1.46;
+    max-width: 800px;
+  }
+  .eyebrow { margin-bottom: 18px; font-size: 13px; letter-spacing: .24em; }
+  .h2 { font-size: 42px; line-height: 1.14; }
+
+  /* Block 2 + 3 stacked side-by-side. People column starts at the same
+     top edge as the story and is to its right. Below 1100 it is under. */
+  .wwa { padding: 52px 0 0; }
+  .wwaGrid {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    column-gap: 64px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .wwaStory { max-width: 800px; }
+  .wwaStory .eyebrow { margin-bottom: 10px; }
+  .wwaPara {
+    font-size: 28px;
+    line-height: 1.46;
+    margin: 0;
+  }
+  .wwaStory > .wwaPara:nth-of-type(1) { margin-top: 20px; }
+  .wwaStory > .wwaPara:nth-of-type(2) { margin-top: 26px; }
+
+  .people {}
+  .people .eyebrow { margin-bottom: 4px; }
+  .peopleList {
+    display: block;
+  }
+  .personRow {
+    flex-direction: row;
+    align-items: center;
+    padding: 15px 0;
+    gap: 16px;
+  }
+  .personRow + .personRow {
+    border-top: 1px solid rgba(110, 45, 121, .16);
+  }
+  .personPhoto {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
+    box-shadow:
+      0 0 0 3px #FFFFFF,
+      0 14px 22px -14px rgba(74, 22, 74, .4);
+  }
+  .personBody { padding-top: 0; }
+  .personName { font-size: 22px; }
+  .personRole { letter-spacing: .2em; }
+
+  .strip {
+    position: relative;
+    margin-top: 30px;
+    height: 252px;
+  }
+  .bannerStrip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 252px;
+  }
+  .bannerStripFade {
+    background:
+      linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0) 50%),
+      linear-gradient(180deg, rgba(251,247,238,0) 86%, var(--paper) 100%),
+      linear-gradient(180deg, var(--paper) 0%, rgba(251,247,238,0) 7%);
+  }
+  .stripInner {
+    position: absolute;
+    inset: 0;
+    padding: 0 var(--gutter);
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+  }
+  .numbers {
+    padding: 0;
+    border: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 26px;
+    width: 500px;
+    max-width: 500px;
+  }
+  .numRow { gap: 8px; }
+  .numBig { font-size: 44px; }
+  .numLbl { font-size: 11.5px; letter-spacing: .14em; }
+
+  .quote { padding: 60px 0 0; }
+  .quoteGrid {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    grid-template-columns: 480px 1fr;
+    column-gap: 64px;
+    align-items: center;
+  }
+  .quotePhoto {
+    width: 480px;
+    height: 340px;
+    aspect-ratio: auto;
+    border-radius: 24px;
+  }
+  .quoteMark { font-size: 92px; height: 38px; }
+  .quoteText { font-size: 33px; line-height: 1.36; }
+
+  .vmv {
+    margin-top: 40px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--tint-rose) 16%, var(--tint-rose) 84%, var(--paper) 100%);
+    padding: 68px 0 72px;
+  }
+  .vmvGrid {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .vmvCell { padding: 0 40px; }
+  .vmvCell:first-child { padding-left: 0; }
+  .vmvCell:last-child { padding-right: 0; }
+  .vmvText { font-size: 27px; }
+
+  .story { padding: 44px 0 0; }
+  .story > .h2 {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+  }
+  .storyList {
+    max-width: var(--container-inner);
+    margin: 32px auto 0;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .glimpses { padding: 60px 0 0; }
+  .glimpses > .h2 {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+  }
+  .photoRow {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter) 20px;
+    box-sizing: border-box;
+    gap: 28px;
+    overflow: visible;
+  }
+  .photoCell {
+    width: 100%;
+    aspect-ratio: 368 / 207;
+    border-radius: 20px;
+    flex: 1;
+  }
+
+  .aff {
+    margin-top: 20px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--tint-plum) 14%, var(--tint-plum) 86%, var(--paper) 100%);
+    padding: 68px 0 72px;
+  }
+  .affInner {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    box-sizing: border-box;
+  }
+  .logoGrid {
+    margin-top: 30px;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0 20px;
+  }
+  .logoCell { height: 84px; }
+
+  .closing {
+    padding: 56px var(--gutter) 76px;
+    /* Cancels the Footer's 72 px top margin at ≥1100 so the warm band
+       meets the footer with no gap (per §4, same trick as the home
+       page's HomeTherapistFounder). */
+    margin-bottom: -72px;
+  }
+  .closingH { font-size: 42px; }
+  .closingLead {
+    display: block;
+    margin: 12px 0 0;
+    font-size: 17.5px;
+    line-height: 1.55;
+    color: var(--secondary-strong);
+  }
+  .closingBtn {
+    margin-top: 24px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* ==================== DESKTOP ≥ 1680 ==================== */
+@media (min-width: 1680px) {
+  .h1 { font-size: 58px; }
+  .openingLead { font-size: 30px; }
+  .wwaPara { font-size: 30px; }
+  .quoteText { font-size: 36px; }
+  .vmvText { font-size: 29px; }
+  .h2 { font-size: 46px; }
+  .closingH { font-size: 46px; }
+  .numBig { font-size: 48px; }
+}
