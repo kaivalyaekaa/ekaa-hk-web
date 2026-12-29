@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  max-width: 1240px;
+  max-width: var(--container-inner);
   margin: 0 auto;
   padding: 26px var(--gutter) 0;
   box-sizing: border-box;

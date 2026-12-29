@@ -43,7 +43,7 @@
 .heroInner {
   position: relative;
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--container-inner);
   margin: 0 auto;
   padding: 48px 22px;
   box-sizing: border-box;
@@ -187,7 +187,7 @@
 }
 
 .pathInner {
-  max-width: 1240px;
+  max-width: var(--container-inner);
   margin: 0 auto;
   padding: 0 22px;
   text-align: center;

@@ -2,7 +2,7 @@
 
 .wrap {
   position: relative;
-  max-width: 1240px;
+  max-width: var(--container-inner);
   margin: 0 auto;
   padding: 44px 22px 0;
   box-sizing: border-box;

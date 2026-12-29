@@ -42,8 +42,11 @@
   --radius-card-lg:  20px;
   --radius-card-xl:  24px;
 
-  --container-home:  1320px;
-  --container-inner: 1240px;
+  /* Header, footer and every page share one width: the window minus 40px
+     on each side, never narrower than 1240 and never wider than 1600.
+     (Each section adds its own 40px of padding inside this.) */
+  --container-home:  var(--container-inner);
+  --container-inner: clamp(1240px, 100vw - 80px, 1600px);
   --container-phone: 720px;
 
   /* One page gutter token. Every section's horizontal padding should use

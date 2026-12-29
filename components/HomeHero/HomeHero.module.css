@@ -179,7 +179,7 @@
   /* 150 px bottom is now just air above the rose band — the paths
      section no longer pulls up over the hero. */
   .inner {
-    max-width: 1240px;
+    max-width: var(--container-inner);
     margin: 0 auto;
     padding: 96px 40px 150px;
     align-items: flex-start;

@@ -1,6 +1,6 @@
 /* About page.
      phone + tablet  < 1100   "Picture first" (docs/design/about-v4/*.jpg)
-     laptop         >= 1100   docs/design/about-v3/laptop-1440.html
+     laptop         >= 1100   docs/design/about-v5/laptop-1451.jpg
      desktop        >= 1680   type and pictures step up once more
    Rules shared by every width come first, then one block per layout. */
 
@@ -315,10 +315,10 @@
     padding: 0 var(--gutter);
   }
   .eyebrow { font-size: 13px; }
-  .h2, .closingH { font-size: 42px; }
+  .h2, .closingH { font-size: 32px; }
 
-  .opening { padding-top: 50px; }
-  .openingInner .eyebrow { margin-bottom: 18px; }
+  .opening { padding-top: 44px; }
+  .openingInner .eyebrow { margin-bottom: 14px; }
   .bannerTop { position: absolute; top: 0; right: 0; width: 600px; height: 280px; }
   .bannerTopArt { top: 0; right: 0; height: 522px; }
   .bannerTopFade {
@@ -326,22 +326,25 @@
       linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0) 38%),
       linear-gradient(180deg, rgba(251,247,238,0) 58%, var(--paper) 88%);
   }
-  .h1 { max-width: 560px; font-size: 52px; line-height: 1.08; }
-  .openingLead { max-width: 800px; margin-top: 32px; font-size: 28px; line-height: 1.46; }
+  .h1 { max-width: 620px; font-size: 46px; line-height: 1.08; }
+  .openingLead { max-width: 680px; margin-top: 18px; font-size: 21px; line-height: 1.55; }
 
-  .wwa { padding-top: 52px; }
-  .wwaGrid { display: grid; grid-template-columns: minmax(0, 1fr) 296px; column-gap: 64px; align-items: start; }
-  .wwaStory { max-width: 800px; }
-  .wwaPara { margin-top: 20px; font-size: 28px; line-height: 1.46; }
-  .wwaPara + .wwaPara { margin-top: 26px; }
+  /* position: relative keeps the text above the end of the painting. */
+  .wwa { position: relative; padding-top: 44px; }
+  /* Two paragraphs side by side, then the three people in one row, so
+     the whole width is used. */
+  .wwaStory { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .wwaStory .eyebrow, .wwaStory .h2 { grid-column: 1 / -1; }
+  .wwaPara { margin-top: 16px; font-size: 19px; line-height: 1.6; }
 
-  .people .eyebrow { margin-bottom: 4px; }
-  .personRow { display: flex; align-items: center; gap: 16px; padding: 15px 0; }
-  .personRow + .personRow { border-top: 1px solid rgba(110, 45, 121, .16); }
-  .personPhoto { width: 92px; height: 92px; }
-  .personName { font-size: 22px; }
+  .people { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(110, 45, 121, .16); }
+  .people .eyebrow { margin-bottom: 14px; }
+  .peopleList { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .personRow { display: flex; align-items: center; gap: 18px; }
+  .personPhoto { width: 84px; height: 84px; }
+  .personName { font-size: 20px; }
 
-  .strip { position: relative; margin-top: 30px; height: 252px; }
+  .strip { position: relative; margin-top: 36px; height: 252px; }
   .bannerStrip { position: absolute; inset: 0; overflow: hidden; }
   .bannerStripArt { right: 0; bottom: 0; width: 1425px; }
   .bannerStripFade {
@@ -360,18 +363,18 @@
     align-items: center;
   }
   .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 12px; width: 500px; max-width: 500px; }
-  .numBig { font-size: 44px; }
+  .numBig { font-size: 40px; }
   .numLbl { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sail-deep); }
 
-  .quote { padding-top: 60px; }
-  .quoteGrid { display: grid; grid-template-columns: 480px 1fr; column-gap: 64px; align-items: center; }
-  .quotePhoto { width: 480px; height: 340px; border-radius: 24px; box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5); }
+  .quote { padding-top: 48px; }
+  .quoteGrid { display: grid; grid-template-columns: 5fr 7fr; column-gap: 64px; align-items: center; }
+  .quotePhoto { aspect-ratio: 3 / 2; border-radius: 24px; box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5); }
   .quoteMark { height: 38px; font-size: 92px; }
-  .quoteText { font-size: 33px; }
+  .quoteText { font-size: 28px; }
 
   .vmv {
     margin-top: 40px;
-    padding: 68px 0 72px;
+    padding: 56px 0 60px;
     background: linear-gradient(180deg, var(--paper) 0%, var(--tint-rose) 16%, var(--tint-rose) 84%, var(--paper) 100%);
   }
   .vmvGrid { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -380,39 +383,37 @@
   .vmvCell:last-child { padding-right: 0; }
   .vmvCell + .vmvCell { border-left: 1px solid rgba(110, 45, 121, .2); }
   .vmvCell .eyebrow { margin-bottom: 12px; }
-  .vmvText { font-size: 27px; }
+  .vmvText { font-size: 22px; line-height: 1.4; text-wrap: balance; }
 
   .story { padding-top: 44px; }
   .storyList { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 32px; }
   .storyItem { position: relative; padding: 18px 16px 0 0; border-top: 2px solid var(--gold); }
   .storyDot { position: absolute; left: 0; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--plum); }
-  .storyYear { display: block; font-family: var(--font-display); font-size: 26px; line-height: 1.1; color: var(--plum); }
+  .storyYear { display: block; font-family: var(--font-display); font-size: 23px; line-height: 1.1; color: var(--plum); }
   .storyText { display: block; margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--secondary-strong); }
 
-  .glimpses { padding-top: 60px; }
-  .photoRow { display: flex; gap: 28px; margin-top: 26px; padding-bottom: 20px; }
+  .glimpses { padding-top: 52px; }
+  .photoRow { display: flex; gap: 28px; margin-top: 22px; padding-bottom: 20px; }
   .photoCell { flex: 1; aspect-ratio: 368 / 207; border-radius: 20px; box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5); }
 
   .aff {
     margin-top: 20px;
-    padding: 68px 0 72px;
+    padding: 56px 0 60px;
     background: linear-gradient(180deg, var(--paper) 0%, var(--tint-plum) 14%, var(--tint-plum) 86%, var(--paper) 100%);
   }
   .logoGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0 20px; margin-top: 30px; }
   .logoCell { height: 84px; background: rgba(255, 255, 255, .7); }
 
-  .closing { padding: 56px var(--gutter) 76px; }
+  .closing { padding: 48px var(--gutter) 64px; }
   .closingLead { margin: 12px 0 0; font-size: 17.5px; line-height: 1.55; color: var(--secondary-strong); }
   .closingBtn { margin-top: 24px; }
 }
 
 /* Small laptops: a smaller corner painting and tighter numbers, so
    neither touches the text. */
-@media (min-width: 1100px) and (max-width: 1439.98px) {
+@media (min-width: 1100px) and (max-width: 1279.98px) {
   .bannerTop { width: 420px; height: 190px; }
   .bannerTopArt { height: 351px; }
-}
-@media (min-width: 1100px) and (max-width: 1279.98px) {
   .numbers { width: 420px; max-width: 420px; }
   .bannerStripFade {
     background:
@@ -422,23 +423,20 @@
   }
 }
 
-/* ==================== DESKTOP ≥ 1680 ==================== */
+/* ==================== DESKTOP >= 1680 ==================== */
 @media (min-width: 1680px) {
-  .opening { padding-top: 60px; }
+  .opening { padding-top: 56px; }
   .bannerTop { width: 760px; height: 356px; }
   .bannerTopArt { height: 653px; }
-  .h1 { font-size: 56px; max-width: 600px; }
-  .h2, .closingH { font-size: 44px; }
-  .openingLead { margin-top: 38px; font-size: 30px; }
-  .wwa { padding-top: 60px; }
-  .wwaPara { margin-top: 22px; font-size: 30px; }
-  .wwaPara + .wwaPara { margin-top: 28px; }
+  .h1 { max-width: 700px; font-size: 52px; }
+  .h2, .closingH { font-size: 36px; }
+  .openingLead { max-width: 740px; font-size: 23px; }
+  .wwa { padding-top: 52px; }
+  .wwaPara { font-size: 20px; }
   .strip { height: 318px; }
   .bannerStripArt { width: 1800px; }
-  .numbers { width: 540px; max-width: 540px; }
-  .numBig { font-size: 50px; }
-  .quoteGrid { grid-template-columns: 500px 1fr; column-gap: 72px; }
-  .quotePhoto { width: 500px; height: 360px; }
-  .quoteText { font-size: 35px; }
-  .vmvText { font-size: 29px; }
+  .numbers { width: 560px; max-width: 560px; }
+  .numBig { font-size: 46px; }
+  .quoteText { font-size: 32px; }
+  .vmvText { font-size: 24px; }
 }

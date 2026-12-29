@@ -1,5 +1,5 @@
 .hero {
-  max-width: 1400px;
+  max-width: var(--container-inner);
   margin: 0 auto;
   padding: 24px var(--gutter) 0;
 }

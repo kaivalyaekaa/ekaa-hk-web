@@ -164,7 +164,7 @@
 
 @media (min-width: 1100px) {
   .section {
-    max-width: 1240px;
+    max-width: var(--container-inner);
     margin: 0 auto;
     padding: 96px 40px 0;
     box-sizing: border-box;

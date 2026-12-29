@@ -5,7 +5,7 @@ import type { ImageSlot, TextSlot } from "@/content/aboutPage";
 import styles from "./AboutView.module.css";
 
 // About — layout for the placeholder slots. Laptop and desktop follow
-// docs/design/ABOUT_V3_BRIEF.md §4; phone and tablet follow the approved
+// docs/design/about-v5/laptop-1451.jpg; phone and tablet follow the approved
 // "Picture first" design (docs/design/about-v4/*.jpg): painting on top,
 // centred text, edge-to-edge photos. The order below 1100 (quote before
 // numbers) is set in the CSS, and the parts hidden there are listed there.
@@ -43,7 +43,7 @@ export function AboutView() {
         </div>
       </section>
 
-      {/* 2 — Who we are. 3 — Our people column from 1100 up / under the story below. */}
+      {/* 2 — Who we are. 3 — Our people, a row of three under the story. */}
       <section className={styles.wwa} aria-labelledby="wwa-h">
         <div className={styles.wwaGrid}>
           <div className={styles.wwaStory}>
@@ -446,7 +446,7 @@ function QuotePhoto({ photo }: { photo: ImageSlot }) {
           src={photo.src}
           alt={photo.alt}
           fill
-          sizes="(min-width: 1100px) 480px, 100vw"
+          sizes="(min-width: 1100px) 640px, 100vw"
           className={styles.quotePhotoImg}
         />
       </div>
@@ -480,7 +480,7 @@ function GlimpsePhoto({ photo }: { photo: ImageSlot }) {
           src={photo.src}
           alt={photo.alt}
           fill
-          sizes="(min-width: 1100px) 368px, (min-width: 700px) 220px, 296px"
+          sizes="(min-width: 1100px) 500px, 100vw"
           className={styles.photoImg}
         />
       </div>

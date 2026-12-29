@@ -179,7 +179,7 @@ try {
       continue;
     }
     await settle(page);
-    (status === 200 ? pass : fail)(`status@${width}`, `status=${status}`);
+    (status === 200 || status === 304 ? pass : fail)(`status@${width}`, `status=${status}`);
     (errs.length === 0 ? pass : fail)(`console-errors@${width}`, `count=${errs.length}${errs.length ? " " + JSON.stringify(errs).slice(0, 240) : ""}`);
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
     (scrollW <= width + 1 ? pass : fail)(`horiz-scroll@${width}`, `scrollW=${scrollW}`);
@@ -291,7 +291,7 @@ try {
 
   // ======= 5. PEOPLE COLUMN POSITION =======
   log("\n== 5. PEOPLE COLUMN POSITION ==");
-  // ≥1100: people to the right of story, tops within 40px.
+  // ≥1100: people under the story, all three in one row.
   // <1100: people under story.
   for (const width of [820, 1099, 1100, 1440, 1920]) {
     if (!await navigateAndSettle(page, { url: `${BASE}/about`, width })) continue;
@@ -316,9 +316,9 @@ try {
     });
     if (!r.found) { fail(`people-position@${width}`, `missing elements`); continue; }
     if (width >= 1100) {
-      const rightOfStory = r.peopleLeft >= r.storyRight - 4;
-      const topsClose = Math.abs(r.peopleTop - r.storyTop) <= 40;
-      (rightOfStory && topsClose ? pass : fail)(`people-right-of-story@${width}`, `storyRight=${r.storyRight} peopleLeft=${r.peopleLeft} topΔ=${Math.abs(r.peopleTop - r.storyTop)}`);
+      const row = await page.evaluate(() => [...document.querySelectorAll('[data-slot="person"]')].map((e) => Math.round(e.getBoundingClientRect().top)));
+      const ok = r.peopleTop > r.storyTop + 20 && new Set(row).size === 1;
+      (ok ? pass : fail)(`people-in-one-row@${width}`, `storyTop=${r.storyTop} peopleTop=${r.peopleTop} rowTops=${JSON.stringify(row)}`);
     } else {
       const under = r.peopleTop > r.storyTop + 20;
       (under ? pass : fail)(`people-under-story@${width}`, `storyTop=${r.storyTop} peopleTop=${r.peopleTop}`);
@@ -348,7 +348,7 @@ try {
 
   // ======= 7. MAIN HEIGHT BUDGET =======
   log("\n== 7. MAIN HEIGHT ==");
-  const budgets = { 1440: 3150, 390: 3250, 820: 3650, 1920: 3350 };
+  const budgets = { 1440: 2850, 390: 3250, 820: 3650, 1920: 3100 };
   for (const [wStr, budget] of Object.entries(budgets)) {
     const width = Number(wStr);
     if (!await navigateAndSettle(page, { url: `${BASE}/about`, width })) continue;
@@ -413,6 +413,24 @@ try {
       };
     });
     (r.hero >= 260 && r.covers && r.centred && r.order && r.wide ? pass : fail)(`picture-first@${width}`, JSON.stringify(r));
+  }
+  // Laptop: the page uses the width of the window, the text lines up with
+  // the logo, reading text stays at a normal size, and the WhatsApp button
+  // does not cover the content.
+  for (const width of [1280, 1451, 1536, 1629, 1920]) {
+    if (!await navigateAndSettle(page, { url: `${BASE}/about`, width, height: 733 })) continue;
+    const r = await page.evaluate(() => {
+      const box = (q) => document.querySelector(q)?.getBoundingClientRect();
+      const fs = (q) => parseFloat(getComputedStyle(document.querySelector(q)).fontSize);
+      const list = box("[class*='peopleList']"), logo = box("header img"), h1 = box("#about-h1"), wa = box("a[aria-label='Chat on WhatsApp']");
+      return {
+        used: +(list.width / document.documentElement.clientWidth).toFixed(3), aligned: Math.abs(logo.left - h1.left) <= 1,
+        text: Math.max(fs('[data-slot="opening"]'), fs('[data-slot="whoText1"]')),
+        overlap: wa && wa.width ? Math.max(0, Math.round(list.right - wa.left)) : 0,
+      };
+    });
+    const min = width <= 1629 ? 0.88 : 0.78;
+    (r.used >= min && r.aligned && r.text <= 23 && (width < 1400 || r.overlap === 0) ? pass : fail)(`uses-the-width@${width}`, JSON.stringify(r));
   }
   // Heading of the photo row must not touch the photos.
   for (const width of SHOT_WIDTHS) {

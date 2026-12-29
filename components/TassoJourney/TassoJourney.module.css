@@ -6,7 +6,7 @@
 
 .section {
   position: relative;
-  max-width: 1240px;
+  max-width: var(--container-inner);
   margin: 0 auto;
   /* Extra padding-bottom gives the last Module (VI) label — and its
      44 px "Know more" hit-box — clearance from whatever section the

@@ -228,7 +228,7 @@
     padding: 84px 0 96px;
   }
   .inner {
-    max-width: 1240px;
+    max-width: var(--container-inner);
     padding: 0 40px;
   }
   .heartArt {

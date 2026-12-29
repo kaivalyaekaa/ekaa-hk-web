@@ -241,7 +241,7 @@
     padding: 96px 0 84px;
   }
   .inner {
-    max-width: 1240px;
+    max-width: var(--container-inner);
     padding: 0 40px;
   }
 

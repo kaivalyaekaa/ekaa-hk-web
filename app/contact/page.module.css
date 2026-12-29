@@ -33,7 +33,7 @@
 .heroInner {
   position: relative;
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--container-inner);
   margin: 0 auto;
   padding: 44px 22px;
   box-sizing: border-box;
@@ -169,7 +169,7 @@
   .heroBottomFade { display: none; }
 
   .cols {
-    max-width: 1240px;
+    max-width: var(--container-inner);
     padding: 0 40px;
     margin-top: 48px;
     display: grid;
