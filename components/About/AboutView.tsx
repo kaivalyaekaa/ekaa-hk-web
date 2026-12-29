@@ -4,9 +4,11 @@ import { aboutPage } from "@/content/aboutPage";
 import type { ImageSlot, TextSlot } from "@/content/aboutPage";
 import styles from "./AboutView.module.css";
 
-// About v3 — layout for the placeholder slots. See
-// docs/design/ABOUT_V3_BRIEF.md §4 for the ten blocks and
-// docs/design/about-v3/*.html for the per-width reference.
+// About — layout for the placeholder slots. Laptop and desktop follow
+// docs/design/ABOUT_V3_BRIEF.md §4; phone and tablet follow the approved
+// "Picture first" design (docs/design/about-v4/*.jpg): painting on top,
+// centred text, edge-to-edge photos. The order below 1100 (quote before
+// numbers) is set in the CSS, and the parts hidden there are listed there.
 // Every slot element carries data-slot and, while empty, data-empty
 // (per §3) so the content file switches off noindex on its own once
 // everything has a real value.
@@ -18,14 +20,16 @@ export function AboutView() {
       {/* 1 — Opening: eyebrow, h1, big Lora paragraph, HK watercolour top-right. */}
       <section className={styles.opening} aria-labelledby="about-h1">
         <div className={styles.bannerTop} aria-hidden="true">
-          <Image
-            src="/assets/media/hk-banner-1500.webp"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1100px) 600px, 100vw"
-            className={styles.bannerTopImg}
-          />
+          <span className={styles.bannerTopArt}>
+            <Image
+              src="/assets/media/hk-banner-2000.webp"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1680px) 1950px, (min-width: 1100px) 1560px, (min-width: 700px) 1480px, 1260px"
+              className={styles.bannerImg}
+            />
+          </span>
           <span className={styles.bannerTopFade} />
         </div>
         <div className={styles.openingInner}>
@@ -88,13 +92,15 @@ export function AboutView() {
       {/* 4 — HK skyline strip + six numbers. */}
       <section className={styles.strip} aria-label="EKAA by the numbers">
         <div className={styles.bannerStrip} aria-hidden="true">
-          <Image
-            src="/assets/media/hk-banner-1500.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className={styles.bannerStripImg}
-          />
+          <span className={styles.bannerStripArt}>
+            <Image
+              src="/assets/media/hk-banner-2000.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1680px) 1800px, 1425px"
+              className={styles.bannerImg}
+            />
+          </span>
           <span className={styles.bannerStripFade} />
         </div>
         <div className={styles.stripInner}>

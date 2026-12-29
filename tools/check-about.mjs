@@ -200,7 +200,7 @@ try {
     const haystack = `${r.mainText}\n${r.title}\n${r.desc}\n${r.jsonLd}`;
     const hits = [];
     for (const w of FORBIDDEN) {
-      const re = new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+      const re = new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?\\b`, "i"); // also plurals
       if (re.test(haystack)) hits.push(w);
     }
     (hits.length === 0 ? pass : fail)(`forbidden-words`, hits.length ? `hits=${JSON.stringify(hits)}` : "none");
@@ -348,7 +348,7 @@ try {
 
   // ======= 7. MAIN HEIGHT BUDGET =======
   log("\n== 7. MAIN HEIGHT ==");
-  const budgets = { 1440: 3150, 390: 3250, 820: 3200, 1920: 3350 };
+  const budgets = { 1440: 3150, 390: 3250, 820: 3650, 1920: 3350 };
   for (const [wStr, budget] of Object.entries(budgets)) {
     const width = Number(wStr);
     if (!await navigateAndSettle(page, { url: `${BASE}/about`, width })) continue;
@@ -390,9 +390,38 @@ try {
       if (!closing || !footer) return { found: false };
       const cR = closing.getBoundingClientRect();
       const fR = footer.getBoundingClientRect();
-      return { found: true, closingBottom: cR.bottom, footerTop: fR.top, diff: Math.abs(cR.bottom - fR.top) };
+      // <main> clips its overflow: if it ends above the band, the band is cut
+      // and a pale gap shows, even though the two boxes touch.
+      const cut = cR.bottom - main.getBoundingClientRect().bottom;
+      return { found: true, closingBottom: cR.bottom, footerTop: fR.top, diff: Math.abs(cR.bottom - fR.top), cut };
     });
-    (r.found && r.diff <= 1 ? pass : fail)(`closing-meets-footer@${width}`, `closingBottom=${r.closingBottom?.toFixed(1)} footerTop=${r.footerTop?.toFixed(1)} Δ=${r.diff?.toFixed(1)}`);
+    (r.found && r.diff <= 1 && r.cut <= 1 ? pass : fail)(`closing-meets-footer@${width}`, `closingBottom=${r.closingBottom?.toFixed(1)} footerTop=${r.footerTop?.toFixed(1)} Δ=${r.diff?.toFixed(1)} cut=${r.cut?.toFixed(1)}`);
+  }
+  // Phone and tablet = "Picture first": painting on top, centred heading,
+  // quote before the numbers, photos edge to edge.
+  for (const width of [344, 390, 430, 700, 820, 1024]) {
+    if (!await navigateAndSettle(page, { url: `${BASE}/about`, width, height: width < 700 ? 844 : 1180 })) continue;
+    const r = await page.evaluate(() => {
+      const box = (q) => document.querySelector(q)?.getBoundingClientRect();
+      const banner = box("[class*='bannerTop']"), art = box("[class*='bannerTopArt']"), h1 = box("#about-h1");
+      const quote = box("[data-slot='quotePhoto']"), num = box("[data-slot='number']"), photo = box("[data-slot='photo']");
+      const w = document.documentElement.clientWidth;
+      return {
+        hero: Math.round(banner.height), covers: art.left <= 0.5 && art.right >= w - 0.5,
+        centred: Math.abs((h1.left + h1.right) / 2 - w / 2) <= 1 && getComputedStyle(document.querySelector("#about-h1")).textAlign === "center",
+        order: quote.top < num.top, wide: Math.round(quote.width) === w && Math.round(photo.width) === w,
+      };
+    });
+    (r.hero >= 260 && r.covers && r.centred && r.order && r.wide ? pass : fail)(`picture-first@${width}`, JSON.stringify(r));
+  }
+  // Heading of the photo row must not touch the photos.
+  for (const width of SHOT_WIDTHS) {
+    if (!await navigateAndSettle(page, { url: `${BASE}/about`, width })) continue;
+    const gap = await page.evaluate(() => {
+      const h = document.getElementById("glimpses-h"), p = document.querySelector('[data-slot="photo"]');
+      return h && p ? p.getBoundingClientRect().top - h.getBoundingClientRect().bottom : null;
+    });
+    (gap != null && gap >= 12 ? pass : fail)(`glimpses-heading-gap@${width}`, `gap=${gap?.toFixed(1)}`);
   }
 
   // ======= 9. FULL-PAGE SCREENSHOTS AT 390, 820, 1440, 1920 =======
@@ -405,6 +434,13 @@ try {
       await page.evaluate((v) => window.scrollTo(0, v), y);
       await sleep(140);
     }
+    // Wait until every picture is loaded and decoded, else the shot is blank there.
+    const imgs = await page.evaluate(async () => {
+      const list = [...document.querySelectorAll("main img")].filter((i) => i.checkVisibility());
+      await Promise.all(list.map((i) => Promise.race([i.decode().catch(() => {}), new Promise((r) => setTimeout(r, 8000))])));
+      return { n: list.length, broken: list.filter((i) => !i.complete || !i.naturalWidth).length };
+    });
+    (imgs.broken === 0 ? pass : fail)(`images-loaded@${width}`, `images=${imgs.n} broken=${imgs.broken}`);
     await page.evaluate(() => window.scrollTo(0, 0));
     await sleep(300);
     await page.addStyleTag({ content: HIDE_OVERLAYS_CSS });

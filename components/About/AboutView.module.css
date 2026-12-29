@@ -1,21 +1,18 @@
-/* About v3 — placeholder layout.
-   Breakpoints per docs/design/ABOUT_V3_BRIEF.md §4:
-     phone        < 700
-     tablet       700 – 1099.98
-     laptop      ≥ 1100   (var(--container-inner), 40 px gutter)
-     desktop     ≥ 1680   (type steps up once more)
-   Source of truth for sizes/spaces/colours: docs/design/about-v3/*.html. */
+/* About page.
+     phone + tablet  < 1100   "Picture first" (docs/design/about-v4/*.jpg)
+     laptop         >= 1100   docs/design/about-v3/laptop-1440.html
+     desktop        >= 1680   type and pictures step up once more
+   Rules shared by every width come first, then one block per layout. */
 
+/* ==================== EVERY WIDTH ==================== */
 .page {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.6;
   overflow: hidden;
 }
-
-/* Shared eyebrow for sections. */
 .eyebrow {
   margin: 0 0 10px;
   font-size: 12px;
@@ -24,149 +21,47 @@
   text-transform: uppercase;
   color: var(--sail-deep);
 }
-
-/* Shared h2. */
-.h2 {
+.h1, .h2, .closingH {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 25px;
   line-height: 1.14;
   letter-spacing: -.01em;
   color: var(--hull);
 }
-
-/* ---------- 1. Opening ---------- */
-.opening {
-  position: relative;
-}
-
-.bannerTop {
-  position: relative;
-  width: 100%;
-  height: 92px;
-  overflow: hidden;
-}
-.bannerTopImg {
-  object-fit: cover;
-  object-position: right top;
-}
-.bannerTopFade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0) 34%),
-    linear-gradient(180deg, rgba(251,247,238,0) 54%, var(--paper) 84%);
-  pointer-events: none;
-}
-
-.openingInner {
-  padding: 0 var(--gutter);
-  margin-top: -4px;
-  position: relative;
-  box-sizing: border-box;
-}
-
-.h1 {
+.h1Italic { font-style: italic; white-space: nowrap; color: var(--plum); }
+.openingLead, .wwaPara {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 30px;
-  line-height: 1.08;
-  letter-spacing: -.01em;
-  color: var(--hull);
-  max-width: 358px;
-}
-.h1Italic {
-  font-style: italic;
-  white-space: nowrap;
-  color: var(--plum);
-}
-
-.openingLead {
-  margin: 18px 0 0;
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.46;
-  color: var(--secondary-strong);
-  text-wrap: pretty;
-  max-width: 358px;
-}
-
-/* ---------- 2. Who we are + 3. People column ---------- */
-.wwa {
-  padding: 34px var(--gutter) 0;
-  box-sizing: border-box;
-}
-
-.wwaGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 30px;
-}
-
-.wwaStory {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.wwaPara {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.46;
   color: var(--secondary-strong);
   text-wrap: pretty;
 }
 
-.people {
-  display: block;
-}
-.peopleList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* The Hong Kong painting is always larger than its window. */
+.opening { position: relative; }
+.bannerTop { overflow: hidden; }
+.bannerTopArt, .bannerStripArt { position: absolute; aspect-ratio: 1500 / 502; }
+.bannerImg { object-fit: cover; }
+.bannerTopFade, .bannerStripFade { position: absolute; inset: 0; pointer-events: none; }
+.openingInner { position: relative; }
 
-.personRow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 15px 0;
-}
-.personRow + .personRow {
-  border-top: 1px solid rgba(110, 45, 121, .16);
-}
-
+.peopleList, .numbers, .storyList, .logoGrid { margin: 0; padding: 0; list-style: none; }
 .personPhoto {
-  width: 78px;
-  height: 78px;
   flex: none;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
   color: var(--plum);
   display: grid;
   place-items: center;
-  box-shadow:
-    0 0 0 3px #FFFFFF,
-    0 14px 22px -14px rgba(74, 22, 74, .4);
   overflow: hidden;
+  box-shadow: 0 0 0 3px #FFFFFF, 0 14px 22px -14px rgba(74, 22, 74, .4);
 }
-.personPhotoImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
+.personPhotoImg { width: 100%; height: 100%; object-fit: cover; }
 .personBody { min-width: 0; }
-
 .personName {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 21px;
   line-height: 1.2;
   color: var(--hull);
 }
@@ -178,86 +73,14 @@
   text-transform: uppercase;
   color: var(--sail-deep);
 }
-.personBio {
-  margin: 5px 0 0;
-  font-size: 15px;
-  line-height: 1.35;
-  color: var(--secondary-strong);
-}
+.personBio { margin: 5px 0 0; font-size: 15px; line-height: 1.35; color: var(--secondary-strong); }
 
-/* ---------- 4. HK strip + numbers ---------- */
-.strip {
-  margin-top: 14px;
-  box-sizing: border-box;
-}
-.bannerStrip {
-  position: relative;
-  width: 100%;
-  height: 110px;
-  overflow: hidden;
-}
-.bannerStripImg {
-  object-fit: cover;
-  object-position: right bottom;
-}
-.bannerStripFade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(251,247,238,0) 88%, var(--paper) 100%),
-    linear-gradient(180deg, var(--paper) 0%, rgba(251,247,238,0) 7%);
-  pointer-events: none;
-}
-.stripInner {
-  padding: 0 var(--gutter);
-  box-sizing: border-box;
-}
-.numbers {
-  margin: 0;
-  padding: 18px 0 0;
-  list-style: none;
-  border-top: 1px solid rgba(201, 168, 120, .6);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 8px;
-}
-.numRow {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  text-align: center;
-}
-.numBig {
-  font-family: var(--font-display);
-  font-size: 30px;
-  line-height: 1;
-  color: var(--hull);
-}
-.numLbl {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--sail-deep);
-  line-height: 1.45;
-}
+.numRow { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.numBig { font-family: var(--font-display); line-height: 1; color: var(--hull); }
+.numLbl { font-weight: 700; line-height: 1.45; }
 
-/* ---------- 5. Quote ---------- */
-.quote {
-  padding: 34px var(--gutter) 0;
-  box-sizing: border-box;
-}
-.quoteGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  align-items: start;
-}
-.quotePhoto {
+.quotePhoto, .photoCell {
   position: relative;
-  width: 100%;
-  aspect-ratio: 358 / 210;
-  border-radius: 20px;
   background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
   color: var(--plum);
   display: flex;
@@ -265,31 +88,19 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-sizing: border-box;
-  box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5);
   overflow: hidden;
 }
-.quotePhotoImg {
-  object-fit: cover;
-}
-.slotLbl {
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-.quoteBody {}
+.quotePhotoImg, .photoImg { object-fit: cover; }
+.slotLbl { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
 .quoteMark {
   display: block;
   font-family: var(--font-display);
-  font-size: 56px;
   line-height: .6;
-  height: 22px;
   color: var(--gold);
 }
 .quoteText {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
   line-height: 1.36;
   color: var(--hull);
   text-wrap: pretty;
@@ -303,539 +114,236 @@
   text-transform: uppercase;
   color: var(--sail-deep);
 }
+.vmvText { margin: 0; font-family: var(--font-display); line-height: 1.34; color: var(--hull); }
 
-/* ---------- 6. Vision · Mission · Values ---------- */
-.vmv {
-  margin-top: 30px;
-  background: linear-gradient(180deg, var(--paper) 0%, var(--tint-rose) 12%, var(--tint-rose) 88%, var(--paper) 100%);
-  padding: 38px var(--gutter) 40px;
-  box-sizing: border-box;
-}
-.vmvGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
-.vmvCell {
-  padding: 0;
-}
-.vmvCell + .vmvCell {
-  border-top: 1px solid rgba(201, 168, 120, .7);
-  margin-top: 20px;
-  padding-top: 20px;
-}
-.vmvText {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.34;
-  color: var(--hull);
-}
-.vmvCell .eyebrow {
-  margin: 0 0 8px;
-}
-
-/* ---------- 7. Our story timeline ---------- */
-.story {
-  padding: 26px var(--gutter) 0;
-  box-sizing: border-box;
-}
-.storyList {
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.storyItem {
-  position: relative;
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  column-gap: 12px;
-  align-items: center;
-  min-height: 50px;
-}
-.storyItem + .storyItem {
-  border-top: 1px solid rgba(110, 45, 121, .16);
-}
-.storyDot { display: none; }
-.storyYear {
-  font-family: var(--font-display);
-  font-size: 20px;
-  color: var(--plum);
-}
-.storyText {
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--secondary-strong);
-}
-
-/* ---------- 8. Glimpses ---------- */
-.glimpses {
-  padding: 34px 0 0 var(--gutter);
-  box-sizing: border-box;
-}
-.photoRow {
-  display: flex;
-  gap: 12px;
-  margin-top: 14px;
-  padding-bottom: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.photoRow::-webkit-scrollbar { display: none; }
-.photoCell {
-  position: relative;
-  width: 296px;
-  aspect-ratio: 296 / 167;
-  flex: none;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
-  color: var(--plum);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-sizing: border-box;
-  box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5);
-  scroll-snap-align: start;
-  overflow: hidden;
-}
-.photoImg {
-  object-fit: cover;
-}
-
-/* ---------- 9. Affiliations ---------- */
-.aff {
-  margin-top: 8px;
-  background: linear-gradient(180deg, var(--paper) 0%, var(--tint-plum) 14%, var(--tint-plum) 86%, var(--paper) 100%);
-  padding: 36px var(--gutter) 38px;
-  box-sizing: border-box;
-}
-.affInner {}
-.logoGrid {
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px 8px;
-}
 .logoCell {
-  height: 54px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, .7);
   color: var(--plum);
   display: grid;
   place-items: center;
-  font-size: 14.5px;
-  font-weight: 600;
 }
-.logoLbl {
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1;
-}
-.logoImg {
-  width: auto;
-  max-width: 85%;
-  max-height: 40px;
-  object-fit: contain;
-}
+.logoLbl { font-size: 14.5px; font-weight: 600; line-height: 1; }
+.logoImg { width: auto; max-width: 85%; max-height: 40px; object-fit: contain; }
 
-/* ---------- 10. Closing band ---------- */
 .closing {
-  background: linear-gradient(180deg, var(--paper) 0%, #F4ECDF 100%);
-  padding: 26px var(--gutter) 34px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--card) 100%);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-sizing: border-box;
 }
-.closingH {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 1.14;
-  letter-spacing: -.01em;
-  color: var(--hull);
-}
-.closingLead {
-  display: none;
-}
-.closingBtn {
-  margin-top: 18px;
-  width: 100%;
-  max-width: 420px;
-}
-.closingLinks {
-  margin: 18px 0 0;
-  font-size: 15.5px;
-  text-align: center;
-}
-.closingLink {
-  color: var(--plum);
-  font-weight: 700;
-  text-decoration: none;
-}
-.closingSep {
-  color: var(--gold);
-  margin: 0 12px;
-}
+.closingLinks { margin: 18px 0 0; font-size: 15.5px; }
+.closingLink { color: var(--plum); font-weight: 700; text-decoration: none; }
+.closingSep { color: var(--gold); margin: 0 12px; }
 
-/* ==================== TABLET (700 – 1099.98) ==================== */
-@media (min-width: 700px) {
-  .page { font-size: 17px; }
+/* ==================== PHONE + TABLET < 1100 : PICTURE FIRST ==================== */
+@media (max-width: 1099.98px) {
+  /* Side space, and the height of the painting. svh keeps the heading and
+     the first paragraph on the first screen on short phones and folds. */
+  .page {
+    --side: 22px;
+    --hero: min(95vw, 44svh);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  /* The quote comes before the numbers. */
+  .quote { order: 1; }
+  .strip { order: 2; }
+  .vmv, .glimpses, .aff, .closing { order: 3; }
+  /* Shown on laptop only, so the phone page stays short. To show one of
+     these on phone and tablet too, take it out of this list. */
+  .openingInner .eyebrow,   /* "About EKAA" above the heading */
+  .wwaPara + .wwaPara,      /* second paragraph of Who we are */
+  .personBio,               /* the line under each person */
+  .bannerStrip,             /* second painting: the first one is enough */
+  .story,                   /* Our story timeline */
+  .aff .h2,                 /* affiliations heading */
+  .closingLead,
+  .closingLinks { display: none; }  /* same links as the bottom bar */
 
-  .opening {
-    padding: 40px 0 0;
-  }
-  .openingInner {
-    padding: 0 var(--gutter);
-    margin: 0 auto;
-    max-width: 692px;
-    width: 100%;
-  }
-  .bannerTop {
-    position: absolute;
-    right: 0;
+  .bannerTop { position: relative; height: var(--hero); }
+  .bannerTopArt {
     top: 0;
-    width: 380px;
-    height: 160px;
+    /* Sun, crane, skyline and junk sit in the middle; the painting never
+       ends before the right edge of the screen. */
+    right: min(0px, calc(50% - var(--hero) * .69));
+    height: 113%;
   }
+  .bannerTopFade { background: linear-gradient(180deg, rgba(251,247,238,0) 62%, var(--paper) 97%); }
+  .openingInner { margin-top: -34px; padding: 0 var(--side); }
+  .h1 { font-size: 40px; line-height: 1.06; letter-spacing: -.015em; }
+  .h1Italic { display: block; }
+  .openingLead { margin-top: 16px; font-size: 19px; line-height: 1.5; }
+
+  .wwa { padding: 44px var(--side) 0; }
+  .wwa::before {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 44px;
+    margin: 0 auto 26px;
+    background: var(--gold);
+  }
+  .h2, .closingH { font-size: 28px; text-wrap: balance; }
+  .wwaPara { margin: 14px auto 0; max-width: 580px; font-size: 18px; line-height: 1.55; }
+
+  .people { padding-top: 38px; }
+  .people .eyebrow { margin-bottom: 18px; }
+  .peopleList { display: flex; justify-content: center; gap: 6px; margin: 0 -6px; }
+  .personRow { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .personPhoto { width: 92px; height: 92px; }
+  .personBody { padding-top: 12px; }
+  .personName { font-size: 20px; }
+  .personRole { letter-spacing: .18em; }
+
+  /* Large photo edge to edge, the quote rising out of it. */
+  .quote { margin-top: 40px; }
+  .quoteGrid { display: grid; }
+  .quoteGrid > * { grid-area: 1 / 1; }
+  .quotePhoto { min-height: 430px; }
+  .quotePhoto[data-empty] { justify-content: flex-start; padding-top: 96px; }
+  .quoteBody {
+    position: relative;
+    align-self: end;
+    padding: 120px var(--side) 30px;
+    background: linear-gradient(180deg, rgba(251,247,238,0) 0%, rgba(251,247,238,.94) 46%, var(--paper) 100%);
+  }
+  .quoteMark { height: 26px; font-size: 64px; }
+  .quoteText { font-size: 23px; }
+
+  .strip { padding: 30px var(--side) 0; }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 6px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(201, 168, 120, .6);
+    border-bottom: 1px solid rgba(201, 168, 120, .6);
+  }
+  .numBig { font-size: 38px; }
+  .numLbl { font-size: 13px; font-weight: 600; color: var(--secondary-strong); }
+
+  .vmv {
+    margin-top: 34px;
+    padding: 44px var(--side);
+    background: linear-gradient(180deg, var(--paper) 0%, var(--tint-rose) 14%, var(--tint-rose) 86%, var(--paper) 100%);
+  }
+  .vmvGrid { display: grid; gap: 30px; }
+  .vmvCell .eyebrow { margin-bottom: 8px; }
+  .vmvText { font-size: 22px; line-height: 1.32; text-wrap: balance; }
+
+  .glimpses { padding-top: 24px; }
+  .photoRow { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 18px; }
+  .photoCell { aspect-ratio: 193 / 150; }
+  .photoCell:first-child { grid-column: 1 / -1; aspect-ratio: 390 / 236; }
+
+  .aff { padding-top: 36px; }
+  .affInner { padding: 0; }
+  .logoGrid {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 0 var(--side);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 var(--side);
+    scrollbar-width: none;
+  }
+  .logoGrid::-webkit-scrollbar { display: none; }
+  .logoCell { flex: none; width: 96px; height: 58px; scroll-snap-align: start; background: #FFFFFF; }
+
+  .closing { margin-top: 30px; padding: 34px var(--side) 40px; }
+  .closingBtn { width: 100%; max-width: 420px; margin-top: 18px; }
+}
+
+/* ==================== TABLET 700 - 1099.98 ==================== */
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .page { --side: 72px; --hero: min(57vw, 40svh, 470px); }
+  .bannerTopArt { right: 0; width: max(100%, calc(var(--hero) * 3.13)); height: auto; }
+  .bannerTopFade { background: linear-gradient(180deg, rgba(251,247,238,0) 64%, var(--paper) 97%); }
+  .openingInner { margin-top: -40px; }
+  .h1 { font-size: 62px; }
+  .openingLead { max-width: 600px; margin: 22px auto 0; font-size: 24px; }
+
+  .wwa { padding-top: 64px; }
+  .wwa::before { height: 60px; margin-bottom: 34px; }
+  .h2 { font-size: 40px; }
+  .closingH { font-size: 38px; }
+  .wwaPara { margin-top: 18px; font-size: 21px; }
+
+  .people { padding-top: 52px; }
+  .peopleList { max-width: 616px; margin: 0 auto; }
+  .personPhoto { width: 136px; height: 136px; }
+  .personPhoto svg { width: 57px; height: 57px; }
+  .personName { font-size: 24px; }
+
+  .quote { margin-top: 60px; }
+  .quotePhoto { min-height: 520px; }
+  .quotePhoto[data-empty] { padding-top: 120px; }
+  .quoteBody { padding: 150px var(--side) 46px; }
+  .quoteText { max-width: 600px; margin: 0 auto; font-size: 32px; }
+
+  .strip { padding-top: 44px; }
+  .numbers { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 30px 0; }
+  .numBig { font-size: 42px; }
+
+  .vmv { margin-top: 48px; padding: 62px var(--side); }
+  .vmvGrid { grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  .vmvText { font-size: 23px; }
+
+  .glimpses { padding-top: 36px; }
+  .photoCell { aspect-ratio: 408 / 250; }
+  .photoCell:first-child { aspect-ratio: 820 / 420; }
+
+  .aff { padding-top: 50px; }
+  .logoCell { width: 124px; height: 70px; }
+
+  .closing { margin-top: 40px; padding: 48px var(--side) 56px; }
+  .closingBtn { width: auto; max-width: none; }
+}
+
+/* ==================== LAPTOP >= 1100 ==================== */
+@media (min-width: 1100px) {
+  /* -72px cancels the Footer's top margin so the warm band meets it. It
+     sits on .page, not .closing: .page clips its overflow, so on .closing
+     it would cut 72px off the band and leave the gap visible. */
+  .page { margin-bottom: -72px; }
+  .openingInner, .wwaGrid, .quoteGrid, .vmvGrid, .story, .glimpses, .affInner {
+    max-width: var(--container-inner);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  .eyebrow { font-size: 13px; }
+  .h2, .closingH { font-size: 42px; }
+
+  .opening { padding-top: 50px; }
+  .openingInner .eyebrow { margin-bottom: 18px; }
+  .bannerTop { position: absolute; top: 0; right: 0; width: 600px; height: 280px; }
+  .bannerTopArt { top: 0; right: 0; height: 522px; }
   .bannerTopFade {
     background:
       linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0) 38%),
       linear-gradient(180deg, rgba(251,247,238,0) 58%, var(--paper) 88%);
   }
-  .h1 {
-    font-size: 42px;
-    max-width: 420px;
-  }
-  .openingLead {
-    margin-top: 24px;
-    font-size: 24px;
-    line-height: 1.45;
-    max-width: 692px;
-  }
-  .eyebrow { font-size: 12.5px; }
+  .h1 { max-width: 560px; font-size: 52px; line-height: 1.08; }
+  .openingLead { max-width: 800px; margin-top: 32px; font-size: 28px; line-height: 1.46; }
 
-  .wwa {
-    padding: 46px 0 0;
-  }
-  .wwaGrid {
-    max-width: 692px;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    gap: 46px;
-  }
-  .h2 { font-size: 34px; }
-  .wwaPara { font-size: 24px; line-height: 1.45; }
-
-  .people {}
-  .peopleList {
-    display: flex;
-    gap: 16px;
-    justify-content: space-between;
-  }
-  .personRow {
-    flex: 1;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0;
-    gap: 0;
-  }
-  .personRow + .personRow { border-top: 0; }
-  .personPhoto {
-    width: 100%;
-    height: 200px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
-    box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5);
-  }
-  .personBody {
-    padding-top: 14px;
-  }
-  .personName { font-size: 22px; margin-top: 0; }
-
-  .strip {
-    margin-top: 18px;
-  }
-  .bannerStrip { height: 194px; }
-  .stripInner {
-    padding: 0 0;
-    max-width: 692px;
-    margin: 0 auto;
-  }
-  .stripInner {
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-  }
-  .numbers {
-    padding-top: 22px;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0 10px;
-  }
-  .numRow { gap: 8px; }
-  .numBig { font-size: 34px; }
-  .numLbl { font-size: 10.5px; }
-
-  .quote {
-    padding: 52px 0 0;
-  }
-  .quoteGrid {
-    max-width: 692px;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    grid-template-columns: 270px 1fr;
-    column-gap: 34px;
-    align-items: center;
-  }
-  .quotePhoto {
-    width: 270px;
-    height: 280px;
-    aspect-ratio: auto;
-    border-radius: 24px;
-  }
-  .quoteMark { font-size: 72px; height: 28px; }
-  .quoteText { font-size: 26px; }
-
-  .vmv {
-    margin-top: 34px;
-    padding: 52px 0 56px;
-  }
-  .vmvGrid {
-    max-width: 692px;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .vmvCell { padding: 0 22px; }
-  .vmvCell:first-child { padding-left: 0; }
-  .vmvCell:last-child { padding-right: 0; }
-  .vmvCell + .vmvCell {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-    border-left: 1px solid rgba(110, 45, 121, .2);
-  }
-  .vmvText { font-size: 21px; }
-
-  .story {
-    padding: 40px 0 0;
-  }
-  .story > .h2 {
-    max-width: 692px;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    display: block;
-  }
-  .storyList {
-    max-width: 692px;
-    margin: 32px auto 0;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .storyItem {
-    position: relative;
-    display: block;
-    padding: 18px 16px 0 0;
-    border-top: 2px solid var(--gold);
-    min-height: 0;
-  }
-  .storyItem + .storyItem {
-    border-top: 2px solid var(--gold);
-  }
-  .storyDot {
-    display: block;
-    position: absolute;
-    left: 0;
-    top: -6px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--plum);
-  }
-  .storyYear {
-    display: block;
-    font-size: 26px;
-    line-height: 1.1;
-    color: var(--plum);
-  }
-  .storyText {
-    display: block;
-    margin-top: 8px;
-    font-size: 16px;
-    line-height: 1.45;
-  }
-
-  .glimpses {
-    padding: 48px 0 0;
-  }
-  .glimpses > .h2 {
-    max-width: 692px;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    display: block;
-  }
-  .photoRow {
-    max-width: 692px;
-    margin: 0 auto;
-    padding: 0 var(--gutter) 20px;
-    box-sizing: border-box;
-    gap: 16px;
-    overflow: visible;
-  }
-  .photoCell {
-    width: 220px;
-    aspect-ratio: 220 / 124;
-    border-radius: 20px;
-    flex: 1;
-  }
-
-  .aff {
-    margin-top: 16px;
-    padding: 56px 0 60px;
-  }
-  .affInner {
-    max-width: 692px;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-  }
-  .logoGrid {
-    margin-top: 30px;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px 14px;
-  }
-  .logoCell { height: 72px; }
-
-  .closing {
-    padding: 44px 0 60px;
-  }
-  .closingH { font-size: 34px; }
-  .closingLead {
-    display: block;
-    margin: 12px 0 0;
-    font-size: 17.5px;
-    line-height: 1.55;
-    color: var(--secondary-strong);
-  }
-  .closingBtn {
-    margin-top: 24px;
-    width: auto;
-    max-width: none;
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-}
-
-/* ==================== LAPTOP ≥ 1100 ==================== */
-@media (min-width: 1100px) {
-  .page { font-size: 17px; line-height: 1.6; }
-
-  .opening {
-    position: relative;
-    padding: 50px 0 0;
-  }
-  .bannerTop {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 600px;
-    height: 280px;
-  }
-  .openingInner {
-    padding: 0 var(--gutter);
-    max-width: var(--container-inner);
-    width: 100%;
-    margin: 0 auto;
-    position: relative;
-  }
-  .h1 {
-    font-size: 52px;
-    max-width: 560px;
-  }
-  .openingLead {
-    margin-top: 32px;
-    font-size: 28px;
-    line-height: 1.46;
-    max-width: 800px;
-  }
-  .eyebrow { margin-bottom: 18px; font-size: 13px; letter-spacing: .24em; }
-  .h2 { font-size: 42px; line-height: 1.14; }
-
-  /* Block 2 + 3 stacked side-by-side. People column starts at the same
-     top edge as the story and is to its right. Below 1100 it is under. */
-  .wwa { padding: 52px 0 0; }
-  .wwaGrid {
-    max-width: var(--container-inner);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    column-gap: 64px;
-    row-gap: 0;
-    align-items: start;
-  }
+  .wwa { padding-top: 52px; }
+  .wwaGrid { display: grid; grid-template-columns: minmax(0, 1fr) 296px; column-gap: 64px; align-items: start; }
   .wwaStory { max-width: 800px; }
-  .wwaStory .eyebrow { margin-bottom: 10px; }
-  .wwaPara {
-    font-size: 28px;
-    line-height: 1.46;
-    margin: 0;
-  }
-  .wwaStory > .wwaPara:nth-of-type(1) { margin-top: 20px; }
-  .wwaStory > .wwaPara:nth-of-type(2) { margin-top: 26px; }
+  .wwaPara { margin-top: 20px; font-size: 28px; line-height: 1.46; }
+  .wwaPara + .wwaPara { margin-top: 26px; }
 
-  .people {}
   .people .eyebrow { margin-bottom: 4px; }
-  .peopleList {
-    display: block;
-  }
-  .personRow {
-    flex-direction: row;
-    align-items: center;
-    padding: 15px 0;
-    gap: 16px;
-  }
-  .personRow + .personRow {
-    border-top: 1px solid rgba(110, 45, 121, .16);
-  }
-  .personPhoto {
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--tint-plum) 0%, #EADBEA 100%);
-    box-shadow:
-      0 0 0 3px #FFFFFF,
-      0 14px 22px -14px rgba(74, 22, 74, .4);
-  }
-  .personBody { padding-top: 0; }
+  .personRow { display: flex; align-items: center; gap: 16px; padding: 15px 0; }
+  .personRow + .personRow { border-top: 1px solid rgba(110, 45, 121, .16); }
+  .personPhoto { width: 92px; height: 92px; }
   .personName { font-size: 22px; }
-  .personRole { letter-spacing: .2em; }
 
-  .strip {
-    position: relative;
-    margin-top: 30px;
-    height: 252px;
-  }
-  .bannerStrip {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 252px;
-  }
+  .strip { position: relative; margin-top: 30px; height: 252px; }
+  .bannerStrip { position: absolute; inset: 0; overflow: hidden; }
+  .bannerStripArt { right: 0; bottom: 0; width: 1425px; }
   .bannerStripFade {
     background:
       linear-gradient(90deg, var(--paper) 0%, rgba(251,247,238,0) 50%),
@@ -845,147 +353,92 @@
   .stripInner {
     position: absolute;
     inset: 0;
-    padding: 0 var(--gutter);
     max-width: var(--container-inner);
     margin: 0 auto;
+    padding: 0 var(--gutter);
     display: flex;
     align-items: center;
   }
-  .numbers {
-    padding: 0;
-    border: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 12px;
-    row-gap: 26px;
-    width: 500px;
-    max-width: 500px;
-  }
-  .numRow { gap: 8px; }
+  .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 12px; width: 500px; max-width: 500px; }
   .numBig { font-size: 44px; }
-  .numLbl { font-size: 11.5px; letter-spacing: .14em; }
+  .numLbl { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sail-deep); }
 
-  .quote { padding: 60px 0 0; }
-  .quoteGrid {
-    max-width: var(--container-inner);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    grid-template-columns: 480px 1fr;
-    column-gap: 64px;
-    align-items: center;
-  }
-  .quotePhoto {
-    width: 480px;
-    height: 340px;
-    aspect-ratio: auto;
-    border-radius: 24px;
-  }
-  .quoteMark { font-size: 92px; height: 38px; }
-  .quoteText { font-size: 33px; line-height: 1.36; }
+  .quote { padding-top: 60px; }
+  .quoteGrid { display: grid; grid-template-columns: 480px 1fr; column-gap: 64px; align-items: center; }
+  .quotePhoto { width: 480px; height: 340px; border-radius: 24px; box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5); }
+  .quoteMark { height: 38px; font-size: 92px; }
+  .quoteText { font-size: 33px; }
 
   .vmv {
     margin-top: 40px;
-    background: linear-gradient(180deg, var(--paper) 0%, var(--tint-rose) 16%, var(--tint-rose) 84%, var(--paper) 100%);
     padding: 68px 0 72px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--tint-rose) 16%, var(--tint-rose) 84%, var(--paper) 100%);
   }
-  .vmvGrid {
-    max-width: var(--container-inner);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    grid-template-columns: repeat(3, 1fr);
-  }
+  .vmvGrid { display: grid; grid-template-columns: repeat(3, 1fr); }
   .vmvCell { padding: 0 40px; }
   .vmvCell:first-child { padding-left: 0; }
   .vmvCell:last-child { padding-right: 0; }
+  .vmvCell + .vmvCell { border-left: 1px solid rgba(110, 45, 121, .2); }
+  .vmvCell .eyebrow { margin-bottom: 12px; }
   .vmvText { font-size: 27px; }
 
-  .story { padding: 44px 0 0; }
-  .story > .h2 {
-    max-width: var(--container-inner);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-  }
-  .storyList {
-    max-width: var(--container-inner);
-    margin: 32px auto 0;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-    grid-template-columns: repeat(4, 1fr);
-  }
+  .story { padding-top: 44px; }
+  .storyList { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 32px; }
+  .storyItem { position: relative; padding: 18px 16px 0 0; border-top: 2px solid var(--gold); }
+  .storyDot { position: absolute; left: 0; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--plum); }
+  .storyYear { display: block; font-family: var(--font-display); font-size: 26px; line-height: 1.1; color: var(--plum); }
+  .storyText { display: block; margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--secondary-strong); }
 
-  .glimpses { padding: 60px 0 0; }
-  .glimpses > .h2 {
-    max-width: var(--container-inner);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-  }
-  .photoRow {
-    max-width: var(--container-inner);
-    margin: 0 auto;
-    padding: 0 var(--gutter) 20px;
-    box-sizing: border-box;
-    gap: 28px;
-    overflow: visible;
-  }
-  .photoCell {
-    width: 100%;
-    aspect-ratio: 368 / 207;
-    border-radius: 20px;
-    flex: 1;
-  }
+  .glimpses { padding-top: 60px; }
+  .photoRow { display: flex; gap: 28px; margin-top: 26px; padding-bottom: 20px; }
+  .photoCell { flex: 1; aspect-ratio: 368 / 207; border-radius: 20px; box-shadow: 0 28px 44px -32px rgba(74, 22, 74, .5); }
 
   .aff {
     margin-top: 20px;
-    background: linear-gradient(180deg, var(--paper) 0%, var(--tint-plum) 14%, var(--tint-plum) 86%, var(--paper) 100%);
     padding: 68px 0 72px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--tint-plum) 14%, var(--tint-plum) 86%, var(--paper) 100%);
   }
-  .affInner {
-    max-width: var(--container-inner);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    box-sizing: border-box;
-  }
-  .logoGrid {
-    margin-top: 30px;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 0 20px;
-  }
-  .logoCell { height: 84px; }
+  .logoGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0 20px; margin-top: 30px; }
+  .logoCell { height: 84px; background: rgba(255, 255, 255, .7); }
 
-  .closing {
-    padding: 56px var(--gutter) 76px;
-    /* Cancels the Footer's 72 px top margin at ≥1100 so the warm band
-       meets the footer with no gap (per §4, same trick as the home
-       page's HomeTherapistFounder). */
-    margin-bottom: -72px;
-  }
-  .closingH { font-size: 42px; }
-  .closingLead {
-    display: block;
-    margin: 12px 0 0;
-    font-size: 17.5px;
-    line-height: 1.55;
-    color: var(--secondary-strong);
-  }
-  .closingBtn {
-    margin-top: 24px;
-    width: auto;
-    max-width: none;
+  .closing { padding: 56px var(--gutter) 76px; }
+  .closingLead { margin: 12px 0 0; font-size: 17.5px; line-height: 1.55; color: var(--secondary-strong); }
+  .closingBtn { margin-top: 24px; }
+}
+
+/* Small laptops: a smaller corner painting and tighter numbers, so
+   neither touches the text. */
+@media (min-width: 1100px) and (max-width: 1439.98px) {
+  .bannerTop { width: 420px; height: 190px; }
+  .bannerTopArt { height: 351px; }
+}
+@media (min-width: 1100px) and (max-width: 1279.98px) {
+  .numbers { width: 420px; max-width: 420px; }
+  .bannerStripFade {
+    background:
+      linear-gradient(90deg, var(--paper) 0%, var(--paper) 30%, rgba(251,247,238,0) 62%),
+      linear-gradient(180deg, rgba(251,247,238,0) 86%, var(--paper) 100%),
+      linear-gradient(180deg, var(--paper) 0%, rgba(251,247,238,0) 7%);
   }
 }
 
 /* ==================== DESKTOP ≥ 1680 ==================== */
 @media (min-width: 1680px) {
-  .h1 { font-size: 58px; }
-  .openingLead { font-size: 30px; }
-  .wwaPara { font-size: 30px; }
-  .quoteText { font-size: 36px; }
+  .opening { padding-top: 60px; }
+  .bannerTop { width: 760px; height: 356px; }
+  .bannerTopArt { height: 653px; }
+  .h1 { font-size: 56px; max-width: 600px; }
+  .h2, .closingH { font-size: 44px; }
+  .openingLead { margin-top: 38px; font-size: 30px; }
+  .wwa { padding-top: 60px; }
+  .wwaPara { margin-top: 22px; font-size: 30px; }
+  .wwaPara + .wwaPara { margin-top: 28px; }
+  .strip { height: 318px; }
+  .bannerStripArt { width: 1800px; }
+  .numbers { width: 540px; max-width: 540px; }
+  .numBig { font-size: 50px; }
+  .quoteGrid { grid-template-columns: 500px 1fr; column-gap: 72px; }
+  .quotePhoto { width: 500px; height: 360px; }
+  .quoteText { font-size: 35px; }
   .vmvText { font-size: 29px; }
-  .h2 { font-size: 46px; }
-  .closingH { font-size: 46px; }
-  .numBig { font-size: 48px; }
 }
