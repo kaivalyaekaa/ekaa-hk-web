@@ -511,17 +511,20 @@ try {
     (r.opened ? pass : fail)(`keep-me-informed@${width}`, `clicked=${r.clicked} opened=${r.opened} tag=${r.tag}`);
   }
 
-  // ======= /about unchanged =======
+  // ======= /about loads =======
+  // The /about page is now driven by components/About/AboutView.tsx (v3,
+  // placeholder slots — ABOUT_V3_BRIEF.md). It no longer imports
+  // StatsStrip, so "6 statRow rows" is not meaningful here. Keep the
+  // smoke check that /about still loads, has no horizontal scroll and
+  // raises no console errors; the full /about sweep lives in
+  // tools/check-about.mjs.
   log("\n== /about ==");
   if (await navigateAndSettle(page, { url: `${BASE}/about`, width: 1440 })) {
-    const r = await page.evaluate(() => {
-      const stats = document.querySelectorAll("li[class*='statRow']");
-      return { statCount: stats.length };
-    });
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
+    const hasMain = await page.evaluate(() => !!document.getElementById("main"));
     const errs = errorsPerPage.get(page);
-    const ok = r.statCount === 6 && scrollW <= 1441 && errs.length === 0;
-    (ok ? pass : fail)(`about-ok`, `stats=${r.statCount} scrollW=${scrollW} errors=${errs.length}`);
+    const ok = hasMain && scrollW <= 1441 && errs.length === 0;
+    (ok ? pass : fail)(`about-ok`, `main=${hasMain} scrollW=${scrollW} errors=${errs.length}`);
   }
 
   // ======= FIRST-SCREEN SHORT VIEWPORTS =======
