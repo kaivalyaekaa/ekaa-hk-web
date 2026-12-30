@@ -1,567 +1,942 @@
-/* ------------- Top row: left summary, right calendar ----------------------- */
+/* Upcoming Programs — docs/design/upcoming/UPCOMING_BRIEF.md
+   Phone below 700, tablet 700–1099, laptop from 1100, desktop from 1680.
+   The calendar panel sits beside the list from 1280; below that the
+   floating Calendar button and its sheet take over. */
 
-.topRow {
+.page {
+  --side: 22px;
+  --sec: var(--secondary-strong);
+  --hair-gold: rgba(201, 168, 120, .65);
+  --hair-ink: rgba(28, 25, 23, .11);
+  --lift: 0 1px 0 rgba(106, 29, 4, .05), 0 20px 34px -26px rgba(74, 22, 74, .42);
   position: relative;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 24px 22px 0;
+}
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  /* 42px at 700 (two cards still fit) growing to the mockup's 72px at 820. */
+  .page { --side: clamp(42px, calc(42px + (100vw - 700px) * .25), 72px); }
+}
+@media (min-width: 1100px) {
+  .page { --side: var(--gutter); }
 }
 
-.topMain { min-width: 0; }
+/* One calm colour per programme family: strong, soft, and text on soft. */
+.fam { --fam: var(--plum); --fam-bg: #EFE2F1; --fam-tx: var(--plum-deep); }
+.fam[data-fam="decode"] { --fam: #A84B45; --fam-bg: #F8E5E0; --fam-tx: #7A2B25; }
+.fam[data-fam="tasso"] { --fam: #8A6A2F; --fam-bg: #F4EAD5; --fam-tx: #5C4315; }
+.fam[data-fam="born-again"] { --fam: #6A1D04; --fam-bg: #F2E1D9; --fam-tx: #6A1D04; }
+.fam[data-fam="workshops"] { --fam: #A03F73; --fam-bg: #F7E2ED; --fam-tx: #742952; }
 
-.heading {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 500;
-  color: var(--ink);
-}
+.nowrap { white-space: nowrap; }
 
-.count {
-  padding: 2px 11px;
-  border-radius: var(--radius-pill);
-  background: #E6D3EC;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--plum);
-}
+/* Title + list. The floating Calendar button is sticky inside this box. */
+.listScope { position: relative; }
 
-.searchLabel {
-  position: relative;
-  display: block;
-  margin-top: 16px;
-}
-.searchIcon {
+/* ==================== title, chips, view switch ==================== */
+
+.hero { position: relative; }
+
+/* The Hong Kong painting: its top right corner (blossom, sun, crane). */
+.art { position: relative; height: 108px; overflow: hidden; }
+.artPic { position: absolute; top: 0; right: 0; width: 840px; aspect-ratio: 1500 / 502; }
+.artImg { object-fit: cover; }
+.artFade {
   position: absolute;
-  left: 17px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--plum);
-}
-.searchInput {
-  /* 16px minimum: iOS Safari zooms into any <input> rendered below 16, so
-     every page-level input (ContactForm, InterestForm, this search) stays
-     at ≥16 across the site. */
-  width: 100%;
-  height: 48px;
-  box-sizing: border-box;
-  padding: 0 19px 0 45px;
-  border: 1px solid rgba(110, 45, 121, .4);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, .7);
-  font: inherit;
-  font-size: 16px;
-  color: var(--ink);
-}
-.searchInput:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
-
-.summary {
-  margin: 14px 0 0;
-  padding: 10px 12px;
-  background: #F3E7F7;
-  border-radius: var(--radius-input);
-  font-size: 14.5px;
-  color: var(--ink);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-}
-.summaryLabel {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--plum);
-}
-.summaryClear {
-  margin-left: auto;
-  color: var(--plum);
-  font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
-}
-.summaryClear:hover { color: var(--plum-deep); }
-
-.showingLine {
-  margin: 14px 0 0;
-  font-size: 14px;
-  color: var(--secondary-strong);
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 38%, var(--paper) 96%);
 }
 
-/* ------------- Calendar area ---------------------------------------------- */
-
-.calWrap { margin-top: 14px; }
-
-/* Desktop calendar hidden on phone/tablet; shown ≥ 1024 */
-.calDesk { display: none; }
-
-/* Phone/tablet folded calendar */
-.calPhone {
-  border-top: 1px solid var(--hairline-ink);
-  border-bottom: 1px solid var(--hairline-ink);
-}
-.calPhone summary { list-style: none; cursor: pointer; }
-.calPhone summary::-webkit-details-marker { display: none; }
-.calPhone[open] .calPhoneChev { transform: rotate(180deg); }
-
-.calPhoneHead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0;
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--plum);
-}
-.calPhoneHead > span { flex: 1; }
-.calPhoneChev { transition: transform .18s ease-out; }
-
-.calPhoneBody { max-width: 360px; margin: 0 auto; padding: 6px 0 16px; }
-
-.calNav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.calBtn {
-  /* §3: calendar nav ≥44px tap. */
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(184, 146, 90, .7);
-  background: none;
-  color: var(--plum);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.calBtn:hover { background: var(--tint-lilac); }
-
-.monthsRow { display: grid; grid-template-columns: 1fr; gap: 24px; }
-
-.month { min-width: 0; }
-
-.monthLabel {
+.heroText { position: relative; margin-top: -24px; padding: 0 var(--side); text-align: center; }
+.eyebrow { display: none; }
+.h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 22px;
   font-weight: 500;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -.012em;
   color: var(--hull);
 }
+.h1 em { font-style: italic; color: var(--plum); }
 
-.dowRow {
-  margin-top: 13px;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-}
-.dow {
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  color: var(--secondary);
-}
+/* Chips come first in the page (and for the keyboard); on phone and
+   tablet the view switch is drawn above them. */
+.controls { display: flex; flex-direction: column-reverse; align-items: center; gap: 10px; margin-top: 12px; }
 
-.dayGrid {
-  margin-top: 4px;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-}
-.empty { height: 44px; }
-
-.dayCell, .dayBtn {
-  position: relative;
-  /* min-height so grid row distribution rounding (rows at 43.3 px) can't
-     drop a date pill below the 44 px tap floor. */
-  min-height: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-}
-.dayBtn { cursor: pointer; }
-
-.dayNum { font-size: 15.5px; color: var(--ink); opacity: .78; }
-.dayNumShaded { position: relative; font-size: 15.5px; font-weight: 700; color: var(--plum); }
-
-.dayBtn::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 12%;
-  right: 12%;
-  height: 33px;
-  transform: translateY(-50%);
-  background: #EBDDF0;
-  border-radius: var(--radius-pill);
-  pointer-events: none;
-}
-.dayShadedStart::before { border-radius: var(--radius-pill) 0 0 var(--radius-pill); left: 12%; right: 0; }
-.dayShadedMiddle::before { border-radius: 0; left: 0; right: 0; }
-.dayShadedEnd::before { border-radius: 0 var(--radius-pill) var(--radius-pill) 0; left: 0; right: 12%; }
-.dayShadedSingle::before { }   /* default (full pill) */
-
-.daySelected .dayNumShaded { color: #fff; }
-.daySelected::before {
-  background: var(--plum);
-  box-shadow: 0 8px 14px -8px rgba(92, 35, 102, .7);
-  left: 12%; right: 12%;
-  border-radius: var(--radius-pill);
-}
-
-.todayRing {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 33px;
-  height: 33px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid var(--gold-deep);
-  box-sizing: border-box;
-  pointer-events: none;
-}
-
-.legend {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  font-size: 12.5px;
-  color: var(--secondary-strong);
-}
-.legend > li { display: flex; align-items: center; gap: 7px; }
-.legendSwatch { width: 22px; height: 12px; border-radius: var(--radius-pill); background: #E6D3EC; }
-.legendPick { width: 12px; height: 12px; border-radius: 50%; background: var(--plum); }
-.legendToday { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--gold-deep); background: transparent; }
-.legendShade { /* default */ }
-.legendPhone { }
-
-/* ------------- Table (laptop) and list (phone/tablet) --------------------- */
-
-.deskTableWrap { display: none; }
-
-/* ----- programme eyebrow label (used in table and in phone row) */
-.progEyebrow {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  display: block;
-}
-
-/* ----- fee pill, participants chip, enquire button, closed state */
-.feePill {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 13.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.feePillFree {
-  background: var(--rose-tint);
-  box-shadow: inset 0 0 0 1px rgba(201, 96, 90, .3);
-  color: var(--sail-deep);
-}
-.feePillPaid {
-  background: #FBF3E4;
-  box-shadow: inset 0 0 0 1px rgba(184, 146, 90, .4);
-  color: var(--hull);
-}
-
-.chip {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: #F1ECE4;
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.enquire {
-  display: inline-flex;
-  align-items: center;
-  /* §3: "Enquire" pill ≥44px tap. */
-  height: 44px;
-  padding: 0 20px;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--plum);
-  background: #fff;
-  color: var(--plum);
-  font-size: 14.5px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.enquire:hover { background: var(--tint-plum); color: var(--plum); }
-
-.closed {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: #F1ECE4;
-  color: var(--secondary);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-
-/* Multi-slot stacked lines inside the Date cell */
-.slotLine { display: block; }
-.slotLine + .slotLine { margin-top: 4px; }
-.slotDate { display: block; font-size: 15.5px; font-weight: 700; color: var(--ink); }
-.slotTime { display: block; font-size: 14px; color: var(--secondary-strong); }
-
-/* ----- Phone stacked list ----- */
-
-.phoneList {
-  max-width: 720px;
-  margin: 22px auto 0;
-  padding: 0 22px;
-  display: flex;
-  flex-direction: column;
-}
-
-.phoneRow {
-  position: relative;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--hairline-ink);
-}
-.phoneRowSelected {
-  margin: 0 -12px;
-  padding: 14px 12px;
-  background: #F3E7F7;
-  box-shadow: inset 3px 0 0 var(--plum);
-  border-radius: 0 10px 10px 0;
-}
-
-/* Review 2026-12-08: date leads, the programme eyebrow sits below, event
-   name is a Lora line underneath, then a single facts row with Enquire
-   inline at the right. */
-.phoneDateFee {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-.phoneDateBlock { min-width: 0; }
-.phoneDateBlock .slotTime + .slotTime { margin-top: 0; }
-
-.phoneRow .progEyebrow { display: block; margin-top: 8px; }
-
-.phoneEvent {
-  margin: 2px 0 0;
-  font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 1.22;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.phoneFoot {
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.phoneFacts {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  font-size: 13.5px;
-  line-height: 1.4;
-  color: var(--secondary-strong);
-  min-width: 0;
-}
-.factSep { color: var(--secondary); padding: 0 2px; }
-
-.enquireInline {
+.seg {
   flex: none;
-  display: inline-block;
-  /* §3: inline "Enquire →" ≥44px tap. */
-  padding-block: 12px;
-  margin-block: -12px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--plum);
-  text-decoration: none;
-  white-space: nowrap;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 1px rgba(110, 45, 121, .24);
 }
-.enquireInline:hover { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 4px; }
-
-.showAll {
-  display: block;
-  margin: 16px auto;
-  padding: 10px 18px;
-  min-height: 44px;
-  color: var(--plum);
-  font-weight: 700;
-  font-size: 15px;
-  background: none;
+.segBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 24px;
   border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--sec);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
   cursor: pointer;
 }
-.showAll:hover { color: var(--plum-deep); }
+.segBtn[aria-pressed="true"] { background: var(--plum-deep); color: #FFFFFF; }
 
-/* ------------- Bottom form section ----------------------------------- */
-
-.formWrap {
-  /* Match the home Register card style: white 90 %, gold-hairline
-     border, 20 px radius, roomy padding, sits in the standard gutter. */
-  max-width: 1040px;
-  margin: 20px auto 0;
-  padding: 0 var(--gutter);
+.chips {
+  align-self: stretch;
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(var(--side) * -1);
+  padding: 0 var(--side);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-.formCard {
-  background: rgba(255, 255, 255, .9);
-  border: 1px solid rgba(106, 29, 4, .12);
-  border-radius: 20px;
-  padding: 20px 20px;
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 15px;
+  border: 1px solid rgba(110, 45, 121, .24);
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--plum-deep); border-color: var(--plum-deep); color: #FFFFFF; }
+.chipDot { width: 9px; height: 9px; border-radius: 50%; background: var(--fam); }
+
+/* No dates yet. */
+.emptyTitle {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--plum);
+}
+.emptyLine { margin: 8px auto 0; max-width: 60ch; font-size: 16px; line-height: 1.55; color: var(--sec); }
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .art { height: 200px; }
+  .artPic { width: 1290px; }
+  .artFade { background: linear-gradient(180deg, rgba(251, 247, 238, 0) 44%, var(--paper) 96%); }
+  .heroText { margin-top: -40px; }
+  .h1 { font-size: 52px; }
+  .controls { gap: 14px; margin-top: 18px; }
+  .segBtn { padding: 0 26px; }
+  .chips { gap: 7px; }
+  /* Centred while they fit; they still scroll if they do not. */
+  .chips::before, .chips::after { content: ""; margin: auto; }
+  .chip { padding: 0 14px; }
+  .emptyTitle { margin-top: 12px; font-size: 24px; }
+  .emptyLine { font-size: 17px; }
+}
+
+@media (min-width: 1100px) {
+  .hero { padding-top: 40px; }
+  .art { position: absolute; top: 0; right: 0; width: 470px; height: 168px; }
+  .artPic { width: 990px; }
+  .artFade {
+    background:
+      linear-gradient(90deg, var(--paper) 0%, rgba(251, 247, 238, 0) 30%),
+      linear-gradient(180deg, rgba(251, 247, 238, 0) 70%, var(--paper) 100%);
+  }
+  .heroText { max-width: var(--container-inner); margin: 0 auto; text-align: left; box-sizing: border-box; }
+  .eyebrow {
+    display: block;
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--sail-deep);
+  }
+  .h1 { font-size: 46px; }
+  .controls { flex-direction: row; justify-content: space-between; gap: 24px; margin-top: 24px; }
+  .seg { margin-left: auto; }
+  .segBtn { padding: 0 19px; font-size: 15px; }
+  .chips { align-self: auto; flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+  .chip { padding: 0 16px; }
+  .emptyTitle { margin-top: 10px; font-size: 24px; }
+  .emptyLine { margin-left: 0; font-size: 17px; }
+}
+
+@media (min-width: 1680px) {
+  .hero { padding-top: 52px; }
+  .art { width: 600px; height: 214px; }
+  .artPic { width: 1260px; }
+  .h1 { font-size: 52px; }
+}
+
+/* ==================== the list, and the panel beside it ==================== */
+
+.body {
+  position: relative;
+  max-width: var(--container-inner);
+  margin: 0 auto;
+  padding: 22px var(--side) 0;
   box-sizing: border-box;
 }
-@media (min-width: 700px) {
-  .formCard { padding: 28px 32px; }
-}
+.list { min-width: 0; container: list / inline-size; }
+.panel { display: none; }
 
-.formIntro { margin-bottom: 24px; }
-.formHeading {
+.listHead { display: flex; align-items: center; gap: 12px; }
+.listTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 32px;
   font-weight: 500;
+  font-size: 23px;
   line-height: 1.15;
   color: var(--hull);
 }
-.formLine {
-  margin: 12px 0 18px;
-  max-width: 44ch;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--secondary-strong);
+.count {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-plum);
+  color: var(--plum);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
 }
-.waBtn { display: inline-flex; }
 
-.emptyWrap {
-  /* Left-aligned so the h2 and lead line up under the "Upcoming
-     Programs" h1 — centred text here read as a different section. */
-  max-width: 1400px;
-  margin: 16px auto 0;
-  padding: 0 var(--gutter);
-  text-align: left;
+.showAllWrap { margin: 18px 0 0; text-align: center; }
+.showAll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(110, 45, 121, .45);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--plum);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.emptyHead {
-  margin: 0;
+.showAll:hover { background: var(--tint-plum); }
+
+@media (min-width: 700px) {
+  .body { padding-top: 30px; }
+  .listTitle { font-size: 26px; }
+  .showAll { width: auto; }
+}
+@media (min-width: 1100px) {
+  .body { padding-top: 34px; }
+  .listTitle { font-size: 28px; }
+  .showAllWrap { margin-top: 26px; }
+}
+@media (min-width: 1280px) {
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 344px; column-gap: 40px; align-items: start; }
+  .panel {
+    display: block;
+    position: sticky;
+    top: 106px;                               /* the sticky header (90px) + 16px */
+    max-height: calc(100dvh - 122px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 18px 18px 10px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    box-shadow: var(--lift);
+    box-sizing: border-box;
+  }
+}
+@media (min-width: 1680px) {
+  .body { grid-template-columns: minmax(0, 1fr) 384px; column-gap: 56px; }
+  .panel { padding: 22px 22px 14px; }
+}
+
+/* ==================== cards ==================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cardItem { display: flex; min-width: 0; }
+.card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 10px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  box-shadow: var(--lift);
+  box-sizing: border-box;
+}
+.cardTop { display: flex; align-items: flex-start; gap: 12px; }
+.cardMain { flex: 1; min-width: 0; }
+
+.tile { flex: none; width: 62px; border-radius: 14px; overflow: hidden; background: var(--fam-bg); text-align: center; }
+.tileMon {
+  display: block;
+  height: 21px;
+  background: var(--fam);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  line-height: 21px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.tileMonLong { font-size: 9.5px; letter-spacing: .04em; }
+.tileNum {
+  display: grid;
+  place-items: center;
+  height: 34px;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--hull);
+  white-space: nowrap;
+}
+.tileNumRange { font-size: 18.5px; }
+.tileFoot {
+  display: block;
+  padding-bottom: 8px;
+  font-size: 9.5px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--fam-tx);
+}
+
+.cardKick { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 17px; }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--fam);
+}
+.kickerDot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fam); }
+.fee { flex: none; margin-left: auto; font-size: 14.5px; line-height: 1.3; font-weight: 700; color: var(--hull); white-space: nowrap; }
+.feeFree {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid rgba(168, 75, 69, .35);
+  border-radius: var(--radius-pill);
+  background: var(--rose-tint);
+  color: var(--sail-deep);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cardTitle {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19.5px;
+  line-height: 1.22;
   color: var(--hull);
 }
-.emptyLine {
-  /* `auto` margins would re-centre inside a 48 ch max-width; drop them
-     so the paragraph starts at the gutter too. */
-  margin: 10px 0 0;
-  max-width: 60ch;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--secondary-strong);
+.when { margin: 0; font-size: 15px; line-height: 1.4; color: var(--sec); }
+.cardTitle + .when { margin-top: 5px; }
+.when strong { font-weight: 600; color: var(--ink); }
+
+.metaLine { display: flex; gap: 7px; margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--sec); }
+.metaLine + .metaLine { margin-top: 4px; }
+.metaIcon { flex: none; margin-top: 2px; color: var(--plum); opacity: .85; }
+.metaText { min-width: 0; }
+.metaText strong { font-weight: 600; color: var(--ink); }
+
+.cardFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-top: auto; padding-top: 6px; }
+.trainer { display: flex; align-items: center; gap: 7px; min-width: 0; margin: 0; font-size: 15px; line-height: 1.3; color: var(--sec); }
+.trainer .metaIcon { margin-top: 0; }
+
+.enquire {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  margin-left: auto;
+  padding: 0 22px;
+  border: 1.5px solid var(--plum);
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: var(--plum);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.enquire:hover { background: var(--tint-plum); color: var(--plum); }
+.enquireSm { padding: 0 15px; font-size: 14.5px; }
+
+.closed {
+  flex: none;
+  margin-left: auto;
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.closedTwo { display: inline-block; max-width: 106px; font-size: 12px; text-align: right; white-space: normal; }
+
+/* Two across once the list is 600px wide, three across from 1020px
+   (each card then still has about a phone's width). */
+@container list (min-width: 600px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container list (min-width: 1020px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) {
+  .cards { gap: 16px; margin-top: 16px; }
+}
+@media (min-width: 1100px) {
+  .cards { gap: 20px; margin-top: 20px; }
+  .card { padding: 18px 18px 14px; }
+  .tile { width: 64px; }
+  .cardTitle { font-size: 20.5px; }
+  .when, .metaLine, .trainer { font-size: 15.5px; }
 }
 
-/* -------------------------------- Laptop / desktop layout ≥ 1024 --------- */
+/* ==================== table, when the list is wide ==================== */
 
-@media (min-width: 1024px) {
-  .topRow {
+/* Narrow list (a phone): only the three-column table further down shows. */
+.tableWide { display: none; }
+
+@container list (min-width: 600px) {
+  .tableWide { display: block; margin-top: 22px; }
+  .tableCompact { display: none; }
+
+  /* Four columns; the location sits under the program. */
+  .thead, .trow {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 640px;
-    gap: 56px;
-    padding: 44px 40px 0;
-    align-items: start;
+    grid-template-columns: 150px minmax(0, 1fr) 88px 104px;
+    grid-template-areas:
+      "date prog fee act"
+      "date loc  fee act";
+    column-gap: 18px;
   }
+  .thead { padding: 0 0 12px; border-bottom: 1px solid var(--hair-gold); }
+  .trow { align-items: center; padding: 15px 0; border-bottom: 1px solid var(--hair-ink); }
+  .cDate { grid-area: date; }
+  .cProg { grid-area: prog; min-width: 0; align-self: end; }
+  .cLoc { grid-area: loc; min-width: 0; align-self: start; }
+  .cFee { grid-area: fee; }
+  .cAct { grid-area: act; text-align: right; }
+  .thead .cLoc { display: none; }
+  .thead .cProg { align-self: auto; }
+  .trow .cLoc .metaLine { margin-top: 6px; font-size: 14.5px; }
+  .trow .cLoc .metaLine + .metaLine { margin-top: 3px; }
+  .trow .cAct { display: flex; justify-content: flex-end; }
+}
 
-  .heading { font-size: 30px; }
-
-  .calDesk { display: block; }
-  .calPhone { display: none; }
-
-  .monthsRow { grid-template-columns: 1fr 1fr; gap: 32px; }
-
-  /* Hide phone list, show desktop table */
-  .phoneList { display: none; }
-
-  .deskTableWrap {
-    display: block;
-    max-width: 1400px;
-    margin: 22px auto 0;
-    /* §5: the WhatsApp float (60px disc @ right:32) was sitting over
-       the Action column. Shift the table in by float-width 60 + its
-       32px viewport margin + a 16px gap = 108px of right padding.
-       Container is centred up to 1400px, so above that the natural
-       centred margin absorbs most of the clearance anyway. */
-    padding: 0 108px 0 40px;
+/* Room for Location as its own column. */
+@container list (min-width: 860px) {
+  .thead, .trow {
+    grid-template-columns: 170px minmax(0, 1.2fr) minmax(0, 1fr) 92px 106px;
+    grid-template-areas: "date prog loc fee act";
+    column-gap: 22px;
   }
+  .cProg, .cLoc { align-self: auto; }
+  .thead .cLoc { display: block; }
+  .trow .cLoc .metaLine { margin-top: 0; }
+  .trow .cLoc .metaLine + .metaLine { margin-top: 4px; }
+}
 
-  .deskTable {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    border-radius: 14px 14px 0 0;
-    overflow: hidden;
+.th {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.tDate { margin: 0; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.tSmall { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: var(--sec); }
+.tSmall strong { font-weight: 600; color: var(--ink); }
+.tTitle {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--hull);
+}
+.tTrainer { display: flex; gap: 6px; margin: 5px 0 0; font-size: 14px; line-height: 1.35; color: var(--sec); }
+.tTrainer .metaIcon { margin-top: 1px; }
+.cFee .fee { margin-left: 0; font-size: 15px; }
+.cFee .feeFree { margin-left: 0; }
+
+/* ==================== table, when the list is narrow (phone) ==================== */
+
+.tableCompact { margin-top: 14px; }
+.cthead, .crowBtn { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; column-gap: 12px; }
+.cthead {
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--hair-gold);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sail-deep);
+}
+.cthead > span:last-child { text-align: right; }
+.crows { margin: 0; padding: 0; list-style: none; }
+.crow { border-bottom: 1px solid var(--hair-ink); }
+.crowHead { margin: 0; font: inherit; }
+.crowBtn {
+  align-items: start;
+  width: 100%;
+  padding: 13px 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.crDate, .crProg, .crDay, .crWd, .crTitle, .crPlace, .crClosed { display: block; }
+.crProg { min-width: 0; }
+.crDay { font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.crWd { margin-top: 2px; font-size: 12.5px; line-height: 1.3; font-weight: 400; color: var(--sec); }
+.crProg .kicker { font-size: 10.5px; gap: 6px; }
+.crProg .kickerDot { width: 7px; height: 7px; }
+.crTitle {
+  margin-top: 1px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.25;
+  color: var(--hull);
+}
+.crPlace { margin-top: 3px; font-size: 13.5px; line-height: 1.35; font-weight: 400; color: var(--sec); }
+.crClosed {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.crFee { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+.crFee .fee, .crFee .feeFree { margin-left: 0; }
+.crChev { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--plum); }
+.crowBtn[aria-expanded="true"] .crChev { background: var(--tint-plum); transform: rotate(180deg); }
+.crMore {
+  margin: 0 0 14px;
+  padding: 12px 14px 8px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 0 rgba(106, 29, 4, .05), 0 16px 26px -22px rgba(74, 22, 74, .4);
+}
+.crMore[hidden] { display: none; }
+.crMore .metaLine { margin-top: 9px; }
+.crMore .metaLine + .metaLine { margin-top: 4px; }
+.crMore .cardFoot { margin-top: 4px; }
+
+/* ==================== the calendar ==================== */
+
+.cal { --num: 30px; --cal-fs: 16px; }
+.calHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.calTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--hull);
+  white-space: nowrap;
+}
+.calTitle em { font-style: italic; font-weight: 400; color: var(--plum); }
+.calNav { display: flex; gap: 6px; }
+.calNavBtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(201, 168, 120, .95);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--plum);
+  cursor: pointer;
+}
+.calNavBtn:hover { background: var(--tint-plum); }
+
+.calDow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hair-gold);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-align: center;
+  color: var(--secondary);
+}
+.calWeekend { color: var(--sail-deep); }
+
+.calWeeks { padding-top: 4px; }
+.calWeek {
+  position: relative;
+  /* the numeral, then one 4px line (and its 2px gap) per program lane */
+  height: calc(var(--num) + 2px + max(var(--lanes), 2) * 6px);
+}
+.calDays { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); height: 100%; }
+.calDay {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+button.calDay { cursor: pointer; }
+.calDay.calWeekend { color: var(--sail-deep); }
+.calNum {
+  display: grid;
+  place-items: center;
+  width: var(--num);
+  height: var(--num);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: var(--cal-fs);
+  line-height: 1;
+  font-weight: 400;
+}
+.calDayOn .calNum { font-weight: 600; }
+button.calDay:hover .calNum { background: var(--tint-plum); }
+.calToday .calNum { box-shadow: inset 0 0 0 1.5px rgba(201, 168, 120, .95); }
+.calDay[aria-pressed="true"] .calNum,
+.calDay[aria-pressed="true"]:hover .calNum {
+  background: linear-gradient(180deg, #7E3B8A 0%, #5C2366 100%);
+  box-shadow: 0 8px 12px -8px rgba(92, 35, 102, .8);
+  color: #FFFFFF;
+}
+
+.calBar { position: absolute; height: 4px; background: var(--fam); pointer-events: none; }
+.calBarStart { border-top-left-radius: 2px; border-bottom-left-radius: 2px; }
+.calBarEnd { border-top-right-radius: 2px; border-bottom-right-radius: 2px; }
+
+.calLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 4px 0 0;
+  padding: 8px 0 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--sec);
+}
+.calLegend li { display: inline-flex; align-items: center; gap: 7px; }
+.legLine { width: 20px; height: 4px; border-radius: 2px; background: var(--plum); }
+.legPick { width: 12px; height: 12px; border-radius: 50%; background: var(--plum); }
+.legToday { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(201, 168, 120, .95); }
+
+/* The programs on the picked date. */
+.calPicked { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--hair-gold); }
+.calPickedHead { display: flex; align-items: center; gap: 10px; }
+.calPickedTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--hull);
+}
+.calPickedHead .count { height: 26px; padding: 0 11px; }
+.calRows { margin: 10px 0 0; padding: 0; list-style: none; }
+.calRow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--hair-ink); }
+.calRowBar { flex: none; align-self: stretch; width: 3px; border-radius: 2px; background: var(--fam); }
+.calRowText { flex: 1; min-width: 0; }
+.calRowTitle { margin: 0; font-size: 15.5px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.calRowMeta { margin: 2px 0 0; font-size: 13.5px; line-height: 1.35; color: var(--sec); }
+.calRowClosed {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+/* In the sheet: a little larger, month arrows either side of the title. */
+.calSheet { --num: 32px; --cal-fs: 16.5px; }
+.calSheet .calTitle { font-size: 23px; }
+.calSheet .calPicked { margin-top: 12px; }
+
+/* With no dates yet: an empty month on the page, nothing to pick. */
+.calPlain { --num: 34px; --cal-fs: 17px; }
+.calPlain .calWeek { height: 46px; }
+.calPlain .calDay { align-items: center; }
+.calPlain .calLegend { justify-content: flex-start; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--hair-gold); }
+
+@media (min-width: 1100px) {
+  .calPlain { --num: 38px; --cal-fs: 18px; }
+  /* Title on the left, both arrows on the right. */
+  .calPlain .calHead { justify-content: flex-start; }
+  .calPlain .calTitle { order: -1; margin-right: auto; font-size: 28px; }
+  .calPlain .calWeek { height: 52px; }
+  .calPlain .calDow { margin-top: 14px; font-size: 11px; letter-spacing: .14em; }
+}
+@media (min-width: 1680px) {
+  .calPanel { --num: 32px; --cal-fs: 17px; }
+  .calPanel .calTitle { font-size: 24px; }
+  .calPanel .calWeek { height: calc(var(--num) + 4px + max(var(--lanes), 2) * 6px); }
+  .calPanel .calPickedTitle { font-size: 23px; }
+  .calPanel .calRowTitle { font-size: 16px; }
+}
+
+/* ==================== the sheet (below 1280) ==================== */
+
+.sheetRoot { position: fixed; inset: 0; z-index: 1000; }
+.sheetScrim { position: absolute; inset: 0; padding: 0; border: 0; background: rgba(28, 25, 23, .46); cursor: pointer; }
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 10px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  border-radius: 26px 26px 0 0;
+  background: #FFFFFF;
+  box-shadow: 0 -18px 40px -18px rgba(28, 25, 23, .45);
+  box-sizing: border-box;
+  animation: cal-sheet-up 250ms cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes cal-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes cal-sheet-up-mid {
+  from { transform: translate(-50%, 100%); }
+  to { transform: translate(-50%, 0); }
+}
+@keyframes cal-sheet-in {
+  from { opacity: 0; transform: translate(-50%, -48%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+.sheetHandle { display: block; width: 40px; height: 4px; margin: 0 auto; border-radius: 2px; background: rgba(28, 25, 23, .22); }
+.sheetHead { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 2px; }
+.sheetTitle { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 600; color: var(--sec); }
+.sheetClose {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  /* Tablet: the same sheet, not stretched across the whole screen. */
+  .sheet {
+    left: 50%;
+    right: auto;
+    width: min(560px, 100% - 48px);
+    transform: translateX(-50%);
+    animation-name: cal-sheet-up-mid;
   }
-
-  .deskThead { background: var(--plum-table); }
-  .deskThead th {
-    padding: 13px 18px;
-    text-align: left;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    white-space: nowrap;
+}
+@media (min-width: 1100px) {
+  /* Laptop windows narrower than 1280: a centred dialog. */
+  .sheet {
+    top: 50%;
+    bottom: auto;
+    width: min(440px, 100% - 48px);
+    max-height: calc(100dvh - 48px);
+    padding: 20px 24px 22px;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px -12px rgba(28, 25, 23, .3);
+    transform: translate(-50%, -50%);
+    animation: cal-sheet-in 200ms cubic-bezier(.2, .8, .2, 1);
   }
-  .deskThead th:not(:first-child) { padding-left: 0; }
-  .deskRight { text-align: right; padding-right: 18px; }
+  .sheetHandle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet { animation: none; }
+}
 
-  .deskTable tbody tr { border-bottom: 1px solid var(--hairline-ink); }
-  .deskRowSelected {
-    background: #F3E7F7;
-    box-shadow: inset 4px 0 0 var(--plum);
-  }
-  .deskTable td { padding: 16px 18px 16px 0; vertical-align: top; }
-  .deskTable td:first-child { padding-left: 18px; }
+/* ==================== the floating Calendar button (below 1280) ==================== */
 
-  .deskProg .progEyebrow { font-size: 13.5px; letter-spacing: .08em; }
-  .deskEvent { font-family: var(--font-display); font-size: 18px; line-height: 1.25; color: var(--ink); white-space: normal; }
-  .deskDate { padding-top: 12px; padding-bottom: 12px; }
-  .deskTrainer { font-size: 15.5px; color: var(--ink); white-space: nowrap; }
+/* Sticky, not fixed: it rides the bottom of the screen while the list
+   scrolls and comes to rest under the list (.listScope ends there), so it
+   never covers the form or the footer. The soft fade keeps it readable
+   over the cards. */
+.dock {
+  position: sticky;
+  bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 12px;
+  background: linear-gradient(180deg, rgba(251, 247, 238, 0) 0%, rgba(251, 247, 238, .9) 56%, var(--paper) 100%);
+  pointer-events: none;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 21px 0 17px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--plum-deep);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  box-shadow: 0 14px 24px -12px rgba(74, 22, 74, .8), 0 2px 6px rgba(28, 25, 23, .22);
+  cursor: pointer;
+  pointer-events: auto;
+}
+@media (min-width: 1100px) {
+  .dock { bottom: 0; padding-bottom: 24px; }
+}
+@media (min-width: 1280px) {
+  .dock { display: none; }
+}
 
-  .formWrap {
-    max-width: 1400px;
-    padding: 0 var(--gutter);
+/* ==================== no date that suits you ==================== */
+
+.band {
+  margin-top: 30px;
+  padding: 34px var(--side) 38px;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--card) 100%);
+  scroll-margin-top: 76px;
+}
+.bandInner { max-width: var(--container-inner); margin: 0 auto; box-sizing: border-box; }
+.bandIntro { text-align: center; }
+.bandTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--hull);
+}
+.bandLine { margin: 10px auto 0; max-width: 420px; font-size: 17px; line-height: 1.55; color: var(--sec); }
+.bandBtns { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.formToggle, .waBtn { width: 100%; min-height: 52px; padding: 0 24px; font-size: 16px; }
+.formToggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bandForm { display: none; margin-top: 22px; text-align: left; scroll-margin-top: 84px; }
+.bandFormOpen { display: block; }
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .band { margin-top: 44px; padding-top: 48px; padding-bottom: 52px; }
+  .bandTitle { font-size: 34px; }
+  .bandBtns { flex-direction: row; justify-content: center; }
+  .formToggle, .waBtn { width: auto; }
+  .bandForm { max-width: 620px; margin: 28px auto 0; }
+}
+@media (min-width: 1100px) {
+  .band { margin-top: 64px; padding: 56px 0 68px; scroll-margin-top: 96px; }
+  .bandInner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 460px;
-    gap: 80px;
+    grid-template-columns: 420px minmax(0, 1fr);
+    column-gap: 88px;
     align-items: start;
+    padding: 0 var(--side);
   }
-  .formIntro { margin-bottom: 0; }
-  .formHeading { font-size: 40px; }
+  .bandIntro { text-align: left; }
+  .bandTitle { font-size: 32px; }
+  .bandLine { max-width: 340px; margin: 14px 0 0; line-height: 1.6; }
+  .bandBtns { display: block; margin-top: 24px; }
+  .formToggle { display: none; }
+  .waBtn { width: auto; min-height: 50px; }
+  .bandForm { display: block; margin-top: 0; }
+}
+@media (min-width: 1280px) {
+  /* Cancels the Footer's 72px top margin, so the warm band ends on the
+     footer line (as on Home and About). Below 1280 the resting place of
+     the Calendar button sits between the two. */
+  .band { margin-bottom: -72px; }
+}
+@media (min-width: 1680px) {
+  .bandInner { grid-template-columns: 460px minmax(0, 1fr); column-gap: 116px; }
+  .bandTitle { font-size: 36px; }
+}
 
-  .emptyWrap { padding-top: 24px; }
+/* ==================== no dates yet ==================== */
+
+.emptyBody {
+  max-width: var(--container-inner);
+  margin: 0 auto;
+  padding: 24px var(--side) 40px;
+  box-sizing: border-box;
+}
+.emptyForm { margin-top: 36px; scroll-margin-top: 84px; }
+
+@media (min-width: 700px) and (max-width: 1099.98px) {
+  .emptyBody { padding-top: 32px; padding-bottom: 56px; }
+  .emptyCal { max-width: 420px; margin: 0 auto; }
+  .emptyForm { max-width: 620px; margin: 44px auto 0; }
+}
+@media (min-width: 1100px) {
+  .emptyBody {
+    display: grid;
+    grid-template-columns: 440px minmax(0, 1fr);
+    column-gap: 88px;
+    align-items: start;
+    padding-top: 40px;
+    padding-bottom: 0;
+  }
+  .emptyForm { margin-top: 0; scroll-margin-top: 110px; }
+}
+@media (min-width: 1680px) {
+  .emptyBody { grid-template-columns: 476px minmax(0, 1fr); column-gap: 116px; }
 }

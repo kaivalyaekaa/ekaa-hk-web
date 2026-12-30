@@ -9,7 +9,7 @@ import { eventBanners } from "@/content/eventBanners";
 import { sessions } from "@/content/sessions";
 import { programmes } from "@/content/programmes";
 import { programmeFamilies } from "@/content/programmeFamilies";
-import styles from "./page.module.css";
+import { hkTodayIso } from "@/lib/schedule";
 
 export const metadata: Metadata = {
   title: "Upcoming Programs",
@@ -29,15 +29,12 @@ export default function SchedulePage() {
       <Header />
       <main id="main">
         <ScheduleBanners banners={eventBanners} />
-        <section className={styles.hero} aria-labelledby="sched-h1">
-          <h1 id="sched-h1" className={styles.title}>
-            Upcoming Programs
-          </h1>
-        </section>
+        {/* The title, the programme chips and the list are all in ScheduleView. */}
         <ScheduleView
           sessions={sessions}
           programmes={programmes}
           programmeFamilies={programmeFamilies}
+          today={hkTodayIso()}
         />
       </main>
       <Footer />

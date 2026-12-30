@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { whatsappAttrs, whatsappDisplay, whatsappEnabled, whatsappHref, whatsappLabel } from "@/lib/whatsapp";
+import { formatHKDate } from "@/lib/dates";
 import styles from "./InterestForm.module.css";
 
 export type InterestDropdown = {
@@ -24,6 +25,14 @@ type Props = {
   withMessage?: boolean;
   /** Section heading override; defaults to "I'm interested in {programmeTitle}" or a generic line. */
   heading?: string;
+  /**
+   * For a page that places the form inside its own section and sets the
+   * width and spacing itself (Upcoming Programs).
+   *   "flush"  no outer padding or max-width
+   *   "band"   flush, three fields across on laptop, and below 1100px the
+   *            heading is left to the button that opens the form
+   */
+  variant?: "flush" | "band";
 };
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -51,7 +60,9 @@ export function InterestForm({
   dropdown,
   withMessage,
   heading,
+  variant,
 }: Props) {
+  const wrapClass = variant ? `${styles.wrap} ${variant === "band" ? styles.band : styles.flush}` : styles.wrap;
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [waFallback, setWaFallback] = useState<{ href: string; display: string } | null>(null);
@@ -145,7 +156,7 @@ export function InterestForm({
 
   if (status === "success") {
     return (
-      <div className={styles.wrap} role="status" aria-live="polite">
+      <div className={wrapClass} role="status" aria-live="polite">
         <h2 className={styles.title}>Thank you — we&rsquo;ll be in touch.</h2>
         <p className={styles.success}>
           Our team will follow up with dates and details. For a faster reply, you can also{" "}
@@ -156,7 +167,7 @@ export function InterestForm({
   }
 
   return (
-    <form className={styles.wrap} ref={formRef} onSubmit={onSubmit} noValidate>
+    <form className={wrapClass} ref={formRef} onSubmit={onSubmit} noValidate>
       <h2 className={styles.title}>{title}</h2>
 
       {/* Bug-hunt B4.7: honeypot. See ContactForm for the full note. */}
@@ -170,7 +181,7 @@ export function InterestForm({
       />
       {sessionId && (
         <p className={styles.sessionLine}>
-          About the session on <strong>{sessionDate}</strong>.
+          About the session on <strong>{/^\d{4}-\d{2}-\d{2}$/.test(sessionDate) ? formatHKDate(sessionDate) : sessionDate}</strong>.
         </p>
       )}
 
