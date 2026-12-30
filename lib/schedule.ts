@@ -33,7 +33,7 @@ export type ScheduleItem = {
   location: string;
   trainer: string | null;
   fee: { kind: "free" | "paid"; text: string } | null;
-  /** Only a real limit ("Up to 20"). "Not Limited" is left out. */
+  /** The session's own words for its seats: "Not Limited", "Up to 20", "12 seats". */
   seats: string | null;
   closed: boolean;
   enquireHref: string;
@@ -146,7 +146,18 @@ export function fmtRange(startIso: string, endIso: string, weekdays: boolean): s
   return `${w(startIso)}${a.d} ${mon(startIso)} – ${w(endIso)}${b.d} ${mon(endIso)}`;
 }
 
-/** The date of a narrow table row, one or two short lines: "11 Jan" · "16–17 Jan" · "30 Jan –" + "3 Feb". */
+/**
+ * The same with the year, for the main date of a program:
+ * "Sat 9 Jan 2027" · "Sat 16 – Sun 17 Jan 2027" · "Wed 30 Dec 2026 – Sat 2 Jan 2027"
+ */
+export function fmtRangeYear(startIso: string, endIso: string): string {
+  const a = parts(startIso);
+  const b = parts(endIso);
+  if (a.y === b.y) return `${fmtRange(startIso, endIso, true)} ${b.y}`;
+  return `${fmtDay(startIso)} ${a.y} – ${fmtDay(endIso)} ${b.y}`;
+}
+
+/** A short date for a narrow table row, one or two lines: "11 Jan" · "16–17 Jan" · "30 Jan –" + "3 Feb". */
 export function compactDateLines(firstIso: string, lastIso: string): string[] {
   const a = parts(firstIso);
   const b = parts(lastIso);
@@ -155,18 +166,16 @@ export function compactDateLines(firstIso: string, lastIso: string): string[] {
   return [`${a.d} ${mon(firstIso)} –`, `${b.d} ${mon(lastIso)}`];
 }
 
-/** The three lines of a date tile: month, day numbers, weekdays (or "2 slots"). */
-export function tileParts(firstIso: string, lastIso: string, slotCount: number): { month: string; nums: string; foot: string } {
-  const a = parts(firstIso);
-  const b = parts(lastIso);
-  const sameMonth = a.y === b.y && a.m === b.m;
-  const month = sameMonth ? mon(firstIso) : `${mon(firstIso)}–${mon(lastIso)}`;
-  const nums = firstIso === lastIso ? String(a.d) : `${a.d}–${b.d}`;
+/**
+ * The date a card leads with: the day the program starts, its month, and
+ * under it the weekdays it runs ("Sat", "Sat–Sun") or "2 slots".
+ */
+export function leadParts(firstIso: string, lastIso: string, slotCount: number): { month: string; day: string; foot: string } {
   let foot: string;
   if (slotCount > 1) foot = `${slotCount} slots`;
   else if (firstIso === lastIso) foot = wd(firstIso);
   else foot = `${wd(firstIso)}–${wd(lastIso)}`;
-  return { month, nums, foot };
+  return { month: mon(firstIso), day: String(parts(firstIso).d), foot };
 }
 
 // ---- sessions --------------------------------------------------------------
@@ -192,40 +201,40 @@ export function modesLabel(slots: SessionSlot[]): string {
 }
 
 /**
- * The "when" lines of a program, as short parts the page joins with " · "
- * (and keeps each part on one line).
- *   one slot:   head ["10 am – 6 pm", "On-site"], no slot lines
- *   more slots: head ["9 am – 6 pm", "2 slots", "On-site"] — the time and
- *               the mode only when every slot shares them — then one line
- *               per slot with whatever differs between the slots:
- *               Slot 1 ["4 – 8 Jan"], Slot 2 ["10 Jan"].
+ * Every slot of a program, spelled out — so split dates can never hide
+ * inside one range. A program with one slot gives one row with no label.
+ *   { label: "Slot 1", date: "Mon 4 – Fri 8 Jan 2027", time: "9 am – 6 pm", mode: "On-site" }
  */
-export function whenLines(
+export function slotRows(
   slots: SessionSlot[],
   fmtTime: (start: string, end: string) => string,
-): { head: string[]; lines: Array<{ label: string; parts: string[] }> } {
-  if (slots.length <= 1) {
-    const slot = slots[0];
-    return { head: [fmtTime(slot.timeStart, slot.timeEnd), modeLabel(slot.mode)], lines: [] };
-  }
-  const time = (slot: SessionSlot) => fmtTime(slot.timeStart, slot.timeEnd);
-  const sameTime = slots.every((slot) => time(slot) === time(slots[0]));
-  const sameDates = slots.every((slot) => slot.dateStart === slots[0].dateStart && slot.dateEnd === slots[0].dateEnd);
-  const sameMode = slots.every((slot) => slot.mode === slots[0].mode);
-  const head: string[] = [];
-  if (sameTime) head.push(time(slots[0]));
-  head.push(`${slots.length} slots`);
-  if (sameMode) head.push(modeLabel(slots[0].mode));
-  const lines = slots.map((slot, i) => {
-    const parts: string[] = [];
-    if (!sameDates) parts.push(fmtRange(slot.dateStart, slot.dateEnd, false));
-    if (!sameTime) parts.push(time(slot));
-    if (!sameMode) parts.push(modeLabel(slot.mode));
-    // Slots that differ in nothing we show still get their dates.
-    if (parts.length === 0) parts.push(fmtRange(slot.dateStart, slot.dateEnd, false));
-    return { label: `Slot ${i + 1}`, parts };
+): Array<{ label: string | null; date: string; time: string; mode: string }> {
+  return slots.map((slot, i) => ({
+    label: slots.length > 1 ? `Slot ${i + 1}` : null,
+    date: fmtRangeYear(slot.dateStart, slot.dateEnd),
+    time: fmtTime(slot.timeStart, slot.timeEnd),
+    mode: modeLabel(slot.mode),
+  }));
+}
+
+/** The short dates of every slot for a narrow row, each different range once: ["4–8 Jan", "10 Jan"]. */
+export function compactSlotDates(slots: SessionSlot[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  slots.forEach((slot) => {
+    const key = `${slot.dateStart}/${slot.dateEnd}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(...compactDateLines(slot.dateStart, slot.dateEnd));
   });
-  return { head, lines };
+  return out;
+}
+
+/** The slots that run on this day, each with its place in the program (0 = Slot 1). */
+export function slotsOn(slots: SessionSlot[], dayIso: string): Array<{ slot: SessionSlot; index: number }> {
+  return slots
+    .map((slot, index) => ({ slot, index }))
+    .filter(({ slot }) => dayIso >= slot.dateStart && dayIso <= slot.dateEnd);
 }
 
 /** "The Healing Presence, Yelahanka, Bengaluru" → the place name and the rest of the address. */

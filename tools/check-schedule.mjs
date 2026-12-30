@@ -110,20 +110,48 @@ const snapshot = (page) => page.evaluate(() => {
     count: q("#sch-h + span") ? Number(q("#sch-h + span").textContent.trim()) : null,
     cards: cards.length,
     cardCols: cardGrid ? getComputedStyle(cardGrid).gridTemplateColumns.split(" ").length : 0,
-    cardsOk: cards.every((a) => a.querySelector("h3") && a.querySelectorAll("p").length >= 2
-      && (a.querySelector('a[href^="#interest-form?"]') || /registration closed/i.test(a.textContent))),
+    // Every card: a title, the labelled facts (a date or its slots, and the
+    // location), and Enquire or "Registration closed".
+    cardsOk: cards.every((a) => {
+      const labels = Array.from(a.querySelectorAll("dl dt")).map((d) => d.textContent.trim());
+      return a.querySelector("h3") && (labels.includes("Date") || labels.includes("Slot 1")) && labels.includes("Location")
+        && (a.querySelector('a[href^="#interest-form?"]') || /registration closed/i.test(a.textContent));
+    }),
+    // A program with split dates says "2 slots" beside its date; the card
+    // must then spell out Slot 1 and Slot 2, each with its own date.
+    slotsOk: cards.every((a) => {
+      const foot = Array.from(a.querySelectorAll("span")).find((e) => /^\d+ slots$/.test(e.textContent.trim()));
+      const said = foot ? /^(\d+) slots$/.exec(foot.textContent.trim()) : null;
+      const rows = Array.from(a.querySelectorAll("dl dt")).filter((d) => /^Slot \d+$/.test(d.textContent.trim()));
+      if (!said) return rows.length === 0;
+      return rows.length === Number(said[1]) && rows.every((d) => /\d{4}/.test(d.nextElementSibling.textContent));
+    }),
+    slotCards: cards.filter((a) => Array.from(a.querySelectorAll("span")).some((e) => /^\d+ slots$/.test(e.textContent.trim()))).length,
+    // The parts of the cards in the first row start on the same lines.
+    rowAligned: (() => {
+      if (cards.length < 2) return true;
+      const top0 = Math.round(cards[0].getBoundingClientRect().top);
+      const row = cards.filter((a) => Math.round(a.getBoundingClientRect().top) === top0);
+      const tops = (sel) => row.map((a) => Math.round(a.querySelector(sel).getBoundingClientRect().top));
+      const same = (list) => list.every((v) => Math.abs(v - list[0]) <= 1);
+      return same(tops("dl")) && same(row.map((a) => Math.round(a.getBoundingClientRect().bottom)));
+    })(),
     cardsView: !!pressed("Cards") && pressed("Cards").getAttribute("aria-pressed") === "true",
     tableView: !!pressed("Table") && pressed("Table").getAttribute("aria-pressed") === "true",
     showAll: qa("main button").some((b) => /^Show all \d+ dates/.test(b.textContent.trim())),
-    panel: shown(q("main aside")),
-    panelTop: q("main aside") ? Math.round(q("main aside").getBoundingClientRect().top) : null,
+    aside: !!q("main aside"),
     pill: shown(qa("main button").find((b) => b.textContent.trim() === "Calendar")),
+    pillBox: (() => { const b = qa("main button").find((e) => e.textContent.trim() === "Calendar"); if (!b) return null; const r = b.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), mid: Math.round(r.left + r.width / 2) }; })(),
     wideTable: shown(q('main [role="table"]')),
     wideRows: qa('main [role="table"] [role="row"]').length - 1,
-    wideHeaders: qa('main [role="table"] [role="columnheader"]').filter((e) => shown(e) && e.textContent.trim() && !/^Enquire$/.test(e.textContent.trim())).map((e) => e.textContent.trim()),
+    // The headers as they are seen, left to right.
+    wideHeaders: qa('main [role="table"] [role="columnheader"]').filter(shown).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map((e) => {
+      const labels = Array.from(e.querySelectorAll("span")).filter((x) => !x.classList.contains("sr-only"));
+      return (labels.length ? labels.filter(shown).map((x) => x.textContent).join("") : e.textContent).trim();
+    }).filter((t) => t && !/^Enquire$/.test(t)),
     compactRows: qa("main button[aria-controls^='row-']").filter(shown).length,
     families: qa('main [role="group"][aria-label="Filter by programme"] button').map((b) => b.textContent.trim()),
-    seatsNoise: /not limited/i.test(main ? main.textContent : ""),
+    listBottom: q("#sch-h") ? Math.round(q("#sch-h").closest("section").getBoundingClientRect().bottom) : null,
     formShown: shown(q("#interest-form form")),
     bandBottom: q("#interest-form") ? Math.round(q("#interest-form").getBoundingClientRect().bottom + scrollY) : null,
     footerTop: q("footer") ? Math.round(q("footer").getBoundingClientRect().top + scrollY) : null,
@@ -175,7 +203,7 @@ try {
   if (hasDates) {
     // ======= 3. CARD VIEW =======
     log("\n== 3. CARD VIEW ==");
-    const wantCols = { 390: 1, 820: 2, 1440: 2, 1920: 3 };
+    const wantCols = { 390: 1, 820: 2, 1440: 3, 1920: 3 };
     let total = 0;
     for (const width of SHOT_WIDTHS) {
       const { page } = await open(width);
@@ -185,8 +213,9 @@ try {
       ck(`cards shown @${width}`, s.cards === Math.min(6, s.count) && s.cardsOk, `${s.cards} of ${s.count}`);
       ck(`${wantCols[width]} card column${wantCols[width] > 1 ? "s" : ""} @${width}`, s.cardCols === wantCols[width], `${s.cardCols}`);
       ck(`"Show all" only when more than six @${width}`, s.showAll === (s.count > 6));
-      ck(`no "Not Limited" anywhere @${width}`, !s.seatsNoise);
-      ck(`calendar ${width >= 1280 ? "panel beside the list" : "button floats"} @${width}`, width >= 1280 ? s.panel && !s.pill : s.pill && !s.panel);
+      ck(`split dates are spelled out slot by slot @${width}`, s.slotsOk, `${s.slotCards} card(s) with slots`);
+      ck(`the parts of the cards line up across a row @${width}`, s.rowAligned);
+      ck(`Calendar button floats, no side panel @${width}`, s.pill && !s.aside);
       await page.screenshot({ path: join(OUT, `schedule-cards-${width}.png`), fullPage: false });
       if (s.showAll) {
         await clickText(page, "main button", "Show all");
@@ -197,25 +226,27 @@ try {
       await page.close();
     }
 
-    // The panel stays on screen while the list scrolls.
-    {
-      const { page } = await open(1440, { height: 733 });
-      const before = await snapshot(page);
+    // The Calendar button rides the bottom of the screen while the list
+    // scrolls, and comes to rest under the list at its end.
+    for (const width of [390, 1440]) {
+      const { page } = await open(width, { height: width === 390 ? 844 : 733 });
       const room = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-      const listTall = await page.evaluate(() => {
-        const list = document.querySelector("#sch-h").closest("div").parentElement;
-        const aside = document.querySelector("main aside");
-        return list.getBoundingClientRect().height - aside.getBoundingClientRect().height;
-      });
-      if (room > 400 && listTall > 150) {
-        // far enough for the panel to stick, not so far that the list ends
-        const y = Math.min(room, before.panelTop - 106 + Math.min(listTall - 40, 220));
-        await page.evaluate((to) => window.scrollTo(0, to), y);
+      const start = await snapshot(page);
+      if (room > 500 && start.listBottom > 733 + 300) {
+        await page.evaluate(() => window.scrollTo(0, 260));
         await sleep(200);
-        const after = await snapshot(page);
-        ck("calendar panel stays under the header while the list scrolls", Math.abs(after.panelTop - 106) <= 2, `top ${after.panelTop}px after scrolling ${y}px`);
+        const mid = await snapshot(page);
+        const vh = await page.evaluate(() => innerHeight);
+        const centred = Math.abs(mid.pillBox.mid - width / 2) <= 2;
+        ck(`Calendar button stays at the bottom of the screen while the list scrolls @${width}`,
+          mid.pillBox.bottom <= vh && mid.pillBox.bottom >= vh - 110 && centred, `button ${mid.pillBox.top}–${mid.pillBox.bottom} of ${vh}, centre ${mid.pillBox.mid}`);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await sleep(250);
+        const end = await snapshot(page);
+        const bandTop = await page.evaluate(() => Math.round(document.getElementById("interest-form").getBoundingClientRect().top));
+        ck(`Calendar button comes to rest under the list, above the form @${width}`, end.pillBox.top >= end.listBottom - 1 && end.pillBox.bottom <= bandTop + 1, `list ends ${end.listBottom}, button ${end.pillBox.top}–${end.pillBox.bottom}, band ${bandTop}`);
       } else {
-        log("NOTE  list too short to scroll past the panel: sticky check skipped");
+        log(`NOTE  @${width}: the list fits on the screen: floating check skipped`);
       }
       await page.close();
     }
@@ -265,9 +296,26 @@ try {
         });
         ck(`a row opens with the rest and Enquire @${width}`, opened.expanded === "true" && opened.shown && opened.action && opened.tall >= 44, JSON.stringify(opened));
       } else {
-        const wantLoc = width === 1440 || width === 1920;
+        const wide = width === 1440 || width === 1920;
         ck(`table rows @${width}`, s.wideTable && s.compactRows === 0 && s.wideRows === Math.min(8, s.count), `${s.wideRows} rows`);
-        ck(`Location ${wantLoc ? "has its own column" : "sits under the program"} @${width}`, s.wideHeaders.includes("Location") === wantLoc, s.wideHeaders.join(" | "));
+        // Laptop and desktop: the columns of ekaaindia.com/schedule, in its order.
+        const want = wide ? "Program | Event | Date | Location | Trainer | Seats | Fee" : "Date | Program | Fee";
+        ck(`${wide ? "every column of ekaaindia.com, in its order" : "Date, Program, Fee; location and seats under the program"} @${width}`,
+          s.wideHeaders.join(" | ") === want, s.wideHeaders.join(" | "));
+        const cells = await page.evaluate(() => Array.from(document.querySelectorAll('main [role="table"] [role="row"]')).slice(1).map((row) => {
+          const date = row.querySelector('[data-col="date"]');
+          const on = (name) => { const c = row.querySelector(`[data-col="${name}"]`); return !!c && getComputedStyle(c).display !== "none" && c.textContent.trim().length > 0; };
+          return {
+            year: /\d{4}/.test(date.textContent),
+            slots: (date.textContent.match(/Slot \d/g) || []).length,
+            dates: date.querySelectorAll("div").length,
+            act: !!row.querySelector('a[href^="#interest-form?"]') || /registration closed/i.test(row.textContent),
+            filled: ["program", "event", "date", "location", "trainer", "seats", "fee"].filter(on).length,
+          };
+        }));
+        if (wide) ck(`every cell of every row is filled @${width}`, cells.every((c) => c.filled === 7), JSON.stringify(cells.filter((c) => c.filled !== 7).slice(0, 2)));
+        ck(`every row shows its date (each slot on its own line) and Enquire @${width}`,
+          cells.every((c) => c.year && c.act && (c.dates === 1 ? c.slots === 0 : c.slots === c.dates)), JSON.stringify(cells.filter((c) => c.dates > 1).slice(0, 2)));
       }
       await page.screenshot({ path: join(OUT, `schedule-table-${width}.png`), fullPage: false });
       await page.close();
@@ -276,10 +324,13 @@ try {
     // ======= 5. CALENDAR =======
     log("\n== 5. CALENDAR ==");
     {
-      // Panel (laptop): picking a date lists its programs; the list does not change.
+      // Laptop: a click opens the calendar above the button and keeps it open.
+      // Picking a date lists its programs; the list does not change.
       const { page } = await open(1440);
+      await clickText(page, "main button", "Calendar");
+      await sleep(400);
       const r = await page.evaluate(async () => {
-        const aside = document.querySelector("main aside");
+        const aside = document.getElementById("cal-pop");
         const days = Array.from(aside.querySelectorAll("button[aria-pressed]"));
         const cardsBefore = document.querySelectorAll("main article").length;
         const firstPicked = days.find((d) => d.getAttribute("aria-pressed") === "true");
@@ -288,7 +339,7 @@ try {
         await new Promise((res) => setTimeout(res, 120));
         const label = other.getAttribute("aria-label");                       // "23 January 2027: 2 programs"
         const want = Number(label.split(": ")[1].split(" ")[0]);
-        const rows = aside.querySelectorAll("ul li").length;
+        const rows = aside.querySelectorAll("ul li[data-fam]").length;
         const pillText = aside.querySelector("h3 + span") ? aside.querySelector("h3 + span").textContent.trim() : "";
         return {
           dayButtons: days.length,
@@ -305,16 +356,103 @@ try {
       ck("picking a date leaves the list alone", r.cardsBefore === r.cardsAfter, `${r.cardsBefore} → ${r.cardsAfter}`);
       ck("program days are marked", r.dayButtons > 0 && r.bars > 0, `${r.dayButtons} days, ${r.bars} lines`);
       const month = await page.evaluate(async () => {
-        const title = () => document.querySelector("main aside h2").textContent.trim();
+        const title = () => document.querySelector("#cal-pop h2").textContent.trim();
         const a = title();
-        document.querySelector('main aside button[aria-label="Next month"]').click();
+        document.querySelector('#cal-pop button[aria-label="Next month"]').click();
         await new Promise((res) => setTimeout(res, 100));
         const b = title();
-        document.querySelector('main aside button[aria-label="Previous month"]').click();
+        document.querySelector('#cal-pop button[aria-label="Previous month"]').click();
         await new Promise((res) => setTimeout(res, 100));
         return { a, b, c: title() };
       });
       ck("month arrows move one month and back", month.a !== month.b && month.a === month.c, `${month.a} → ${month.b} → ${month.c}`);
+      // Month on the left, the picked date and its programs on the right.
+      const cols = await page.evaluate(() => {
+        const d = document.getElementById("cal-pop");
+        const m = d.querySelector("h2").getBoundingClientRect();
+        const p = d.querySelector("h3").getBoundingClientRect();
+        const box = d.getBoundingClientRect();
+        const pill = Array.from(document.querySelectorAll("main button")).find((b) => b.textContent.trim() === "Calendar").getBoundingClientRect();
+        return {
+          monthLeft: Math.round(m.left), pickedLeft: Math.round(p.left), sameRow: Math.abs(m.top - p.top) < 40,
+          inView: box.top >= 90 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth,
+          abovePill: box.bottom <= pill.top, dark: !!document.querySelector('[role="dialog"]'),
+          pageScrolls: document.body.style.overflow !== "hidden",
+        };
+      });
+      ck("laptop calendar: month on the left, programs of the picked date on the right", cols.pickedLeft > cols.monthLeft + 300 && cols.sameRow, JSON.stringify(cols));
+      ck("laptop calendar: opens above the button, under the header, no dark layer, the page still scrolls", cols.inView && cols.abovePill && !cols.dark && cols.pageScrolls, JSON.stringify(cols));
+      await page.screenshot({ path: join(OUT, "schedule-calendar-1440.png"), fullPage: false });
+      await page.close();
+    }
+    {
+      // Laptop: the calendar opens when the mouse moves over the button and
+      // closes when it leaves; a click keeps it open; Escape closes it.
+      const { page, errs } = await open(1440);
+      const state = () => page.evaluate(() => { const e = document.getElementById("cal-pop"); return e ? e.getAttribute("data-mode") : null; });
+      const pill = (await page.evaluateHandle(() => Array.from(document.querySelectorAll("main button")).find((b) => b.textContent.trim() === "Calendar"))).asElement();
+      await page.mouse.move(20, 300);
+      await sleep(200);
+      const closedFirst = await state();
+      await pill.hover();
+      await sleep(500);
+      const hovered = await state();
+      // up from the button into the calendar: it must stay open on the way
+      const box = await pill.boundingBox();
+      for (let y = box.y; y > box.y - 100; y -= 8) { await page.mouse.move(box.x + box.width / 2, y); await sleep(20); }
+      await sleep(450);
+      const inside = await state();
+      await page.mouse.move(20, 300);
+      await sleep(600);
+      const left = await state();
+      ck("laptop: the calendar opens when the mouse is over the Calendar button", closedFirst === null && hovered === "peek", `before ${closedFirst}, over the button ${hovered}`);
+      ck("laptop: it stays open while the mouse is in the calendar, and closes when the mouse leaves", inside === "peek" && left === null, `inside ${inside}, after leaving ${left}`);
+      await pill.click();
+      await sleep(300);
+      await page.mouse.move(20, 300);
+      await sleep(600);
+      const pinned = await state();
+      const expanded = await page.evaluate((b) => b.getAttribute("aria-expanded"), pill);
+      ck("laptop: a click keeps the calendar open", pinned === "pinned" && expanded === "true", `${pinned}, aria-expanded ${expanded}`);
+      const small = await page.evaluate(() => Array.from(document.querySelectorAll("#cal-pop button, #cal-pop a")).map((e) => e.getBoundingClientRect()).filter((b) => b.height < 43.5 || b.width < 43.5).length);
+      ck("laptop: calendar buttons are at least 44px", small === 0, `${small} smaller`);
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Escape");
+      await sleep(200);
+      const esc = await page.evaluate(() => ({ gone: !document.getElementById("cal-pop"), focus: document.activeElement ? document.activeElement.textContent.trim() : "" }));
+      ck("laptop: Escape closes the calendar", esc.gone, JSON.stringify(esc));
+      await pill.click();
+      await sleep(300);
+      await page.mouse.click(30, 420);
+      await sleep(300);
+      ck("laptop: a click elsewhere closes the calendar", (await state()) === null);
+      // Enquire inside the calendar → it closes, the form opens with that program.
+      await pill.click();
+      await sleep(300);
+      const hasEnquire = await page.evaluate(() => {
+        const a = document.querySelector('#cal-pop a[href^="#interest-form?"]');
+        if (!a) return false;
+        a.click();
+        return true;
+      });
+      if (hasEnquire) {
+        await sleep(900);
+        const f = await page.evaluate(() => {
+          const sel = document.querySelector("#interest-form select");
+          const r = document.getElementById("interest-form").getBoundingClientRect();
+          return {
+            gone: !document.getElementById("cal-pop"),
+            inView: r.top < innerHeight && r.bottom > 0,
+            chosen: sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "",
+            session: document.querySelector('#interest-form input[name="sessionId"]').value,
+          };
+        });
+        ck("laptop: Enquire in the calendar opens the form for that program",
+          f.gone && f.inView && f.session.length > 0 && f.chosen.length > 0 && f.chosen !== "Not sure yet" && f.chosen !== "Select…", JSON.stringify(f));
+      } else {
+        log("NOTE  laptop: the picked date has no open program: Enquire-in-calendar check skipped");
+      }
+      ck("laptop: no errors while using the calendar", errs.length === 0, errs.slice(0, 2).join(" | "));
       await page.close();
     }
     for (const width of [390, 820]) {
@@ -462,7 +600,7 @@ try {
       });
       ck(`"No dates yet" and its line @${width}`, s.empty && e.line);
       ck(`an empty month, nothing to pick @${width}`, e.days >= 28 && e.dayButtons === 0, `${e.days} cells, ${e.dayButtons} buttons`);
-      ck(`the form is open, no view switch, no calendar button @${width}`, e.form && s.formShown && !e.switchShown && !s.pill && !s.panel);
+      ck(`the form is open, no view switch, no calendar button @${width}`, e.form && s.formShown && !e.switchShown && !s.pill && !s.aside);
       await page.screenshot({ path: join(OUT, `schedule-empty-${width}.png`), fullPage: false });
       await page.close();
     }

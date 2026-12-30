@@ -16,7 +16,7 @@ const projectRoot = resolve(here, "..");
 const CHILD_FLAG = "--child";
 
 const slot = (dateStart, dateEnd, timeStart, timeEnd, mode) => ({ dateStart, dateEnd, timeStart, timeEnd, mode });
-// "@time" stands for the time formatter argument of whenLines.
+// "@time" stands for the time formatter argument of slotRows.
 const CASES = [
   { fn: "fmtDay", args: ["2027-01-23"], want: "Sat 23 Jan" },
   { fn: "fmtDayLong", args: ["2027-01-23"], want: "23 January 2027" },
@@ -25,10 +25,14 @@ const CASES = [
   { fn: "fmtRange", args: ["2027-01-30", "2027-02-03", true], want: "Sat 30 Jan – Wed 3 Feb" },
   { fn: "fmtRange", args: ["2027-01-20", "2027-01-24", false], want: "20 – 24 Jan" },
   { fn: "fmtRange", args: ["2026-12-30", "2027-01-02", false], want: "30 Dec – 2 Jan" },
-  { fn: "tileParts", args: ["2027-01-11", "2027-01-11", 1], want: { month: "Jan", nums: "11", foot: "Mon" } },
-  { fn: "tileParts", args: ["2027-01-20", "2027-01-24", 1], want: { month: "Jan", nums: "20–24", foot: "Wed–Sun" } },
-  { fn: "tileParts", args: ["2027-01-30", "2027-02-03", 1], want: { month: "Jan–Feb", nums: "30–3", foot: "Sat–Wed" } },
-  { fn: "tileParts", args: ["2027-01-04", "2027-01-10", 2], want: { month: "Jan", nums: "4–10", foot: "2 slots" } },
+  { fn: "fmtRangeYear", args: ["2027-01-09", "2027-01-09"], want: "Sat 9 Jan 2027" },
+  { fn: "fmtRangeYear", args: ["2027-01-16", "2027-01-17"], want: "Sat 16 – Sun 17 Jan 2027" },
+  { fn: "fmtRangeYear", args: ["2027-01-30", "2027-02-03"], want: "Sat 30 Jan – Wed 3 Feb 2027" },
+  { fn: "fmtRangeYear", args: ["2026-12-30", "2027-01-02"], want: "Wed 30 Dec 2026 – Sat 2 Jan 2027" },
+  { fn: "leadParts", args: ["2027-01-11", "2027-01-11", 1], want: { month: "Jan", day: "11", foot: "Mon" } },
+  { fn: "leadParts", args: ["2027-01-20", "2027-01-24", 1], want: { month: "Jan", day: "20", foot: "Wed–Sun" } },
+  { fn: "leadParts", args: ["2027-01-30", "2027-02-03", 1], want: { month: "Jan", day: "30", foot: "Sat–Wed" } },
+  { fn: "leadParts", args: ["2027-01-04", "2027-01-10", 2], want: { month: "Jan", day: "4", foot: "2 slots" } },
   { fn: "compactDateLines", args: ["2027-01-11", "2027-01-11"], want: ["11 Jan"] },
   { fn: "compactDateLines", args: ["2027-01-16", "2027-01-17"], want: ["16–17 Jan"] },
   { fn: "compactDateLines", args: ["2027-01-30", "2027-02-03"], want: ["30 Jan –", "3 Feb"] },
@@ -51,25 +55,52 @@ const CASES = [
   { fn: "modesLabel", args: [[slot("2027-01-09", "2027-01-09", "10:00", "18:00", "virtual"), slot("2027-01-10", "2027-01-10", "10:00", "18:00", "on-site")]], want: "Virtual + On-site" },
   { fn: "splitPlace", args: ["The Healing Presence, Yelahanka, Bengaluru"], want: { head: "The Healing Presence", rest: ", Yelahanka, Bengaluru" } },
   { fn: "splitPlace", args: ["Hong Kong"], want: { head: "Hong Kong", rest: "" } },
-  // one slot
-  { fn: "whenLines", args: [[slot("2027-01-11", "2027-01-11", "10:00", "17:00", "on-site")], "@time"], want: { head: ["10:00-17:00", "On-site"], lines: [] } },
-  // two slots, same time and mode, different dates
+  // one slot: one row, no label
   {
-    fn: "whenLines",
+    fn: "slotRows",
+    args: [[slot("2027-01-11", "2027-01-11", "10:00", "17:00", "on-site")], "@time"],
+    want: [{ label: null, date: "Mon 11 Jan 2027", time: "10:00-17:00", mode: "On-site" }],
+  },
+  // split dates (ekaaindia.com, Level 4): each slot keeps its own dates
+  {
+    fn: "slotRows",
     args: [[slot("2027-01-04", "2027-01-08", "09:00", "18:00", "on-site"), slot("2027-01-10", "2027-01-10", "09:00", "18:00", "on-site")], "@time"],
-    want: { head: ["09:00-18:00", "2 slots", "On-site"], lines: [{ label: "Slot 1", parts: ["4 – 8 Jan"] }, { label: "Slot 2", parts: ["10 Jan"] }] },
+    want: [
+      { label: "Slot 1", date: "Mon 4 – Fri 8 Jan 2027", time: "09:00-18:00", mode: "On-site" },
+      { label: "Slot 2", date: "Sun 10 Jan 2027", time: "09:00-18:00", mode: "On-site" },
+    ],
   },
-  // two slots, same time, one online and one in the room
+  // two slots, one online and one in the room
   {
-    fn: "whenLines",
+    fn: "slotRows",
     args: [[slot("2027-01-09", "2027-01-09", "10:00", "18:00", "virtual"), slot("2027-01-10", "2027-01-10", "10:00", "18:00", "on-site")], "@time"],
-    want: { head: ["10:00-18:00", "2 slots"], lines: [{ label: "Slot 1", parts: ["9 Jan", "Virtual"] }, { label: "Slot 2", parts: ["10 Jan", "On-site"] }] },
+    want: [
+      { label: "Slot 1", date: "Sat 9 Jan 2027", time: "10:00-18:00", mode: "Virtual" },
+      { label: "Slot 2", date: "Sun 10 Jan 2027", time: "10:00-18:00", mode: "On-site" },
+    ],
   },
-  // two slots on the same day at different times
+  // the short dates of a narrow row: every different range once
+  { fn: "compactSlotDates", args: [[slot("2027-01-04", "2027-01-08", "09:00", "18:00", "on-site"), slot("2027-01-10", "2027-01-10", "09:00", "18:00", "on-site")]], want: ["4–8 Jan", "10 Jan"] },
+  { fn: "compactSlotDates", args: [[slot("2027-01-16", "2027-01-16", "10:00", "12:00", "virtual"), slot("2027-01-16", "2027-01-16", "19:00", "21:00", "virtual")]], want: ["16 Jan"] },
+  { fn: "compactSlotDates", args: [[slot("2027-01-30", "2027-02-03", "10:00", "18:00", "on-site")]], want: ["30 Jan –", "3 Feb"] },
+  // the slots that run on one day
   {
-    fn: "whenLines",
-    args: [[slot("2027-01-16", "2027-01-16", "10:00", "12:00", "virtual"), slot("2027-01-16", "2027-01-16", "19:00", "21:00", "virtual")], "@time"],
-    want: { head: ["2 slots", "Virtual"], lines: [{ label: "Slot 1", parts: ["10:00-12:00"] }, { label: "Slot 2", parts: ["19:00-21:00"] }] },
+    fn: "slotsOn",
+    args: [[slot("2027-01-04", "2027-01-08", "09:00", "18:00", "on-site"), slot("2027-01-10", "2027-01-10", "09:00", "18:00", "on-site")], "2027-01-10"],
+    pick: "indexes",
+    want: [1],
+  },
+  {
+    fn: "slotsOn",
+    args: [[slot("2027-01-16", "2027-01-16", "10:00", "12:00", "virtual"), slot("2027-01-16", "2027-01-16", "19:00", "21:00", "virtual")], "2027-01-16"],
+    pick: "indexes",
+    want: [0, 1],
+  },
+  {
+    fn: "slotsOn",
+    args: [[slot("2027-01-04", "2027-01-08", "09:00", "18:00", "on-site"), slot("2027-01-10", "2027-01-10", "09:00", "18:00", "on-site")], "2027-01-09"],
+    pick: "indexes",
+    want: [],
   },
   // Three programs on one weekend get three lanes; the next day starts again at 0.
   {
@@ -99,6 +130,7 @@ if (process.argv.includes(CHILD_FLAG)) {
     if (c.pick === "lastWeek") got = got[got.length - 1];
     if (c.pick === "weekCount") got = got.length;
     if (c.pick === "entries") got = [...got.entries()];
+    if (c.pick === "indexes") got = got.map((x) => x.index);
     return { got };
   });
   process.stdout.write(JSON.stringify(out));

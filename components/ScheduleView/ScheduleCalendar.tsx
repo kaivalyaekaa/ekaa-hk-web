@@ -3,23 +3,27 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { createPortal } from "react-dom";
+import { formatTimeRange } from "@/lib/sessions";
 import {
   dayNumber,
   fmtDay,
   fmtDayLong,
   fmtRange,
+  fmtRangeYear,
+  modeLabel,
   monthName,
   monthWeeks,
   shiftMonth,
+  slotsOn,
   splitPlace,
 } from "@/lib/schedule";
 import type { ScheduleItem, YearMonth } from "@/lib/schedule";
 import styles from "./ScheduleView.module.css";
 
-// The calendar of the Upcoming Programs page. One component, three places:
-//   "panel"  laptop and desktop — the white panel that stays beside the list
-//   "sheet"  phone and tablet   — the same calendar inside the sheet that the
-//                                 floating Calendar button opens
+// The calendar of the Upcoming Programs page. One component, two places:
+//   "sheet"  what the floating Calendar button opens — a sheet on phone and
+//            tablet (CalendarSheet below), a panel above the button on laptop
+//            and desktop (in ScheduleView; month left, programs right)
 //   "plain"  the page with no dates yet — an empty month, nothing to pick
 //
 // A thin coloured line under a day means a program runs that day; the lines
@@ -34,7 +38,7 @@ type Props = {
   picked: string | null;
   onPick: (iso: string) => void;
   today: string;
-  variant: "panel" | "sheet" | "plain";
+  variant: "sheet" | "plain";
   onEnquire: (item: ScheduleItem) => void;
   headingId: string;
 };
@@ -88,14 +92,11 @@ export function ScheduleCalendar({ items, month, onMonth, picked, onPick, today,
 
   return (
     <div
-      className={`${styles.cal} ${variant === "panel" ? styles.calPanel : variant === "sheet" ? styles.calSheet : styles.calPlain}`}
+      className={`${styles.cal} ${variant === "sheet" ? styles.calSheet : styles.calPlain}`}
       style={{ "--lanes": lanes } as CSSProperties}
     >
-      {variant === "panel" ? (
-        <div className={styles.calHead}>{title}<div className={styles.calNav}>{prev}{next}</div></div>
-      ) : (
-        <div className={styles.calHead}>{prev}{title}{next}</div>
-      )}
+      <div className={styles.calMonth}>
+      <div className={styles.calHead}>{prev}{title}{next}</div>
 
       <div className={styles.calDow} aria-hidden="true">
         {DOW.map((d, i) => (
@@ -167,13 +168,14 @@ export function ScheduleCalendar({ items, month, onMonth, picked, onPick, today,
         ))}
       </div>
 
-      {variant !== "panel" && (items.length > 0 || todayShown) && (
+      {(items.length > 0 || todayShown) && (
         <ul className={styles.calLegend}>
           {items.length > 0 && <li><span className={styles.legLine} aria-hidden="true" />Session on this day</li>}
           {items.length > 0 && <li><span className={styles.legPick} aria-hidden="true" />Date you picked</li>}
           {todayShown && <li><span className={styles.legToday} aria-hidden="true" />Today</li>}
         </ul>
       )}
+      </div>
 
       {picked && dayItems.length > 0 && (
         <div className={styles.calPicked} aria-live="polite">
@@ -187,12 +189,19 @@ export function ScheduleCalendar({ items, month, onMonth, picked, onPick, today,
                 <span className={styles.calRowBar} aria-hidden="true" />
                 <div className={styles.calRowText}>
                   <p className={styles.calRowTitle}>{item.title}</p>
-                  <p className={styles.calRowMeta}>{fmtRange(item.first, item.last, false)} · {splitPlace(item.location).head}</p>
+                  {/* The slot (or slots) that run on the picked date. */}
+                  {slotsOn(item.slots, picked).map(({ slot, index }) => (
+                    <p key={index} className={styles.calRowMeta}>
+                      {item.slots.length > 1 && <><strong>Slot {index + 1}</strong> · </>}
+                      <span className={styles.nowrap}>{fmtRange(slot.dateStart, slot.dateEnd, false)}</span> · <span className={styles.nowrap}>{formatTimeRange(slot.timeStart, slot.timeEnd)}</span> · <span className={styles.nowrap}>{modeLabel(slot.mode)}</span>
+                    </p>
+                  ))}
+                  <p className={styles.calRowMeta}>{splitPlace(item.location).head}</p>
                   {item.closed && <p className={styles.calRowClosed}>Registration closed</p>}
                 </div>
                 {!item.closed && (
                   <a href={item.enquireHref} className={`${styles.enquire} ${styles.enquireSm}`} onClick={() => onEnquire(item)}>
-                    Enquire<span className="sr-only">: {item.title}, {fmtRange(item.first, item.last, true)}</span>
+                    Enquire<span className="sr-only">: {item.title}, {fmtRangeYear(item.first, item.last)}</span>
                   </a>
                 )}
               </li>
@@ -204,7 +213,7 @@ export function ScheduleCalendar({ items, month, onMonth, picked, onPick, today,
   );
 }
 
-// ---- the sheet (phone, tablet, and laptops too narrow for the side panel) ----
+// ---- the sheet (phone and tablet) ----
 
 type SheetProps = {
   open: boolean;
@@ -216,8 +225,9 @@ type SheetProps = {
   children: ReactNode;
 };
 
-// Same behaviour as components/RegisterSheet: slides up from the bottom
-// (a centred dialog from 1100px), dark scrim, drag handle, close button.
+// Same behaviour as components/RegisterSheet: slides up from the bottom,
+// dark scrim, drag handle, close button. (From 1100px ScheduleView shows the
+// calendar above its button instead, so this sheet is not used there.)
 // Focus stays inside, Escape and a tap on the scrim close it, the page
 // behind does not scroll, and focus goes back to the button that opened it.
 export function CalendarSheet({ open, onClose, returnFocus, children }: SheetProps) {
@@ -251,16 +261,9 @@ export function CalendarSheet({ open, onClose, returnFocus, children }: SheetPro
     };
     window.addEventListener("keydown", onKey);
 
-    // The side panel takes over from 1280px: a sheet left open while the
-    // window is widened would lock the page for nothing.
-    const wide = window.matchMedia("(min-width: 1280px)");
-    const onWide = () => { if (wide.matches) onCloseRef.current(); };
-    wide.addEventListener("change", onWide);
-
     return () => {
       clearTimeout(t);
       window.removeEventListener("keydown", onKey);
-      wide.removeEventListener("change", onWide);
       document.body.style.overflow = prevOverflow;
       returnFocus.current?.focus({ preventScroll: true });
     };

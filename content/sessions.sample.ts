@@ -159,4 +159,47 @@ export const sampleSessions: Session[] = [
     status: "open",
     published: true,
   },
+  // ---- Two real rows from ekaaindia.com/schedule (India), copied as shown
+  // there on 30 Dec 2026. They are here only so the dev page has programs
+  // with split dates (two slots on different days), a longer venue, and an
+  // amount to look at; the Hong Kong rows above have no fee yet. Times are
+  // as printed on ekaaindia.com. Like the rest of this file they never ship.
+  {
+    id: "sample-india-hypno-l4-2027-01-04",
+    programme: "hypnotherapy/level-4",
+    event: "Level 4: Integrated Spiritual Hypnosis",
+    slots: [
+      { dateStart: "2027-01-04", dateEnd: "2027-01-08", timeStart: "09:00", timeEnd: "18:00", mode: "on-site" },
+      { dateStart: "2027-01-10", dateEnd: "2027-01-10", timeStart: "09:00", timeEnd: "18:00", mode: "on-site" },
+    ],
+    dateStart: "2027-01-04", dateEnd: "2027-01-10",
+    timeStart: "09:00", timeEnd: "18:00",
+    timezone: "Asia/Hong_Kong", mode: "on-site",
+    venue: "Annantaa, Kolkata, West Bengal",
+    trainer: "Madhuri Sarada",
+    participants: "Not Limited",
+    participantsText: "Not Limited",
+    feeText: "\u20B976,500",
+    status: "open",
+    published: true,
+  },
+  {
+    id: "sample-india-hypno-l1-2027-01-09",
+    programme: "hypnotherapy/level-1",
+    event: "Level 1: Basic Course",
+    slots: [
+      { dateStart: "2027-01-09", dateEnd: "2027-01-09", timeStart: "10:00", timeEnd: "18:00", mode: "virtual" },
+      { dateStart: "2027-01-10", dateEnd: "2027-01-10", timeStart: "10:00", timeEnd: "18:00", mode: "on-site" },
+    ],
+    dateStart: "2027-01-09", dateEnd: "2027-01-10",
+    timeStart: "10:00", timeEnd: "18:00",
+    timezone: "Asia/Hong_Kong", mode: "on-site",
+    venue: "Delhi - Mannshaktii, Lajpat Nagat",
+    trainer: "Priyanka Gupta",
+    participants: "Not Limited",
+    participantsText: "Not Limited",
+    feeText: "\u20B925,000",
+    status: "open",
+    published: true,
+  },
 ];

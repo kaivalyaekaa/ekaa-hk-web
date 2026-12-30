@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import type { Programme, ProgrammeFamily, Session } from "@/lib/types";
 import {
@@ -17,16 +18,17 @@ import { whatsappAttrs, whatsappEnabled, whatsappHref, whatsappLabel } from "@/l
 import { InterestForm } from "@/components/InterestForm/InterestForm";
 import {
   assignLanes,
-  compactDateLines,
+  compactSlotDates,
   daysBetween,
   fmtRange,
+  fmtRangeYear,
   hkTodayIso,
+  leadParts,
   modesLabel,
   monthOf,
+  slotRows,
   slotsOf,
   splitPlace,
-  tileParts,
-  whenLines,
 } from "@/lib/schedule";
 import type { ScheduleItem, YearMonth } from "@/lib/schedule";
 import { CalendarSheet, ScheduleCalendar } from "./ScheduleCalendar";
@@ -35,13 +37,15 @@ import styles from "./ScheduleView.module.css";
 // Upcoming Programs — docs/design/upcoming/UPCOMING_BRIEF.md.
 //
 // Two views of the same list, Cards (the default) and Table. The calendar is
-// not a view: from 1280px it is a panel that stays beside the list while the
-// page scrolls; below that a "Calendar" button floats above the bottom bar
-// and opens the same calendar as a sheet. Picking a date shows that date's
-// programs inside the calendar. Only the programme chips filter the list.
+// not a view: on every screen a "Calendar" button floats at the bottom of the
+// list. On phone and tablet a tap opens the calendar as a sheet. On laptop
+// and desktop the calendar opens above the button when the mouse moves over
+// it, and a click keeps it open. Picking a date there shows that date's
+// programs. Only the programme chips filter the list.
 //
-// Nothing about seats is shown unless a session carries a real limit in
-// `participantsText` ("Up to 20"); "Not Limited" is left out.
+// Every program shows its dates slot by slot (so split dates are never
+// folded into one range), its location, trainer, seats and fee — whatever
+// the session carries. Nothing is made up when a field is empty.
 
 type Props = {
   sessions: Session[];
@@ -76,14 +80,14 @@ const IconCards = ({ size = 16, stroke = 1.9 }: IconProps) => (
 const IconRows = ({ size = 16, stroke = 1.9 }: IconProps) => (
   <svg {...svgProps(size, stroke)}><path d="M3 6h18M3 12h18M3 18h18" /></svg>
 );
-const IconPin = ({ size = 16, stroke = 1.6 }: IconProps) => (
+const IconPin = ({ size = 15, stroke = 1.6 }: IconProps) => (
   <svg {...svgProps(size, stroke)}><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z" /><circle cx="12" cy="10" r="2.6" /></svg>
 );
-const IconUser = ({ size = 16, stroke = 1.6 }: IconProps) => (
-  <svg {...svgProps(size, stroke)}><circle cx="12" cy="8.5" r="4" /><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.500 1.500 7.500 5.500" /></svg>
+const IconUser = ({ size = 15, stroke = 1.6 }: IconProps) => (
+  <svg {...svgProps(size, stroke)}><circle cx="12" cy="8.5" r="4" /><path d="M4.5 20c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5" /></svg>
 );
-const IconPeople = ({ size = 16, stroke = 1.6 }: IconProps) => (
-  <svg {...svgProps(size, stroke)}><circle cx="9" cy="8.5" r="3.5" /><path d="M2.5 20c.8-3.600 3.300-5 6.500-5s5.700 1.400 6.500 5" /><path d="M16 5.200a3.500 3.500 0 0 1 0 6.600M18.500 15.400c1.600.700 2.600 2.200 3 4.600" /></svg>
+const IconPeople = ({ size = 15, stroke = 1.6 }: IconProps) => (
+  <svg {...svgProps(size, stroke)}><circle cx="9" cy="8.5" r="3.5" /><path d="M2.5 20c.8-3.6 3.3-5 6.5-5s5.7 1.4 6.5 5" /><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18.5 15.4c1.6.7 2.6 2.2 3 4.6" /></svg>
 );
 const IconDown = ({ size = 15, stroke = 2.3 }: IconProps) => (
   <svg {...svgProps(size, stroke)}><path d="M6 9l6 6 6-6" /></svg>
@@ -91,93 +95,46 @@ const IconDown = ({ size = 15, stroke = 2.3 }: IconProps) => (
 
 // ---- the parts of one program ----------------------------------------------
 
-function Tile({ item }: { item: ScheduleItem }) {
-  const t = tileParts(item.first, item.last, item.slots.length);
+function Kicker({ item }: { item: ScheduleItem }) {
+  if (!item.familyLabel) return null;
   return (
-    <div className={styles.tile} aria-hidden="true">
-      <span className={`${styles.tileMon} ${t.month.length > 3 ? styles.tileMonLong : ""}`}>{t.month}</span>
-      <span className={`${styles.tileNum} ${item.first === item.last ? "" : styles.tileNumRange}`}>{t.nums}</span>
-      <span className={styles.tileFoot}>{t.foot}</span>
-    </div>
+    <span className={styles.kicker}>
+      <span className={styles.kickerDot} aria-hidden="true" />
+      {item.familyLabel}
+    </span>
   );
 }
 
-/** "10 am – 6 pm · On-site": each part stays on one line, breaks fall between parts. */
-function Dots({ parts }: { parts: string[] }) {
-  return (
-    <>
-      {parts.map((part, i) => (
-        <span key={i}>{i > 0 && " · "}<span className={styles.nowrap}>{part}</span></span>
-      ))}
-    </>
-  );
-}
-
-function When({ item, className }: { item: ScheduleItem; className: string }) {
-  const w = whenLines(item.slots, formatTimeRange);
-  return (
-    <>
-      <p className={className}><Dots parts={w.head} /></p>
-      {w.lines.map((line) => (
-        <p key={line.label} className={className}><strong>{line.label}</strong> · <Dots parts={line.parts} /></p>
-      ))}
-    </>
-  );
-}
-
-function Venue({ item }: { item: ScheduleItem }) {
+/** Date (or Slot 1, Slot 2 …), Location, Trainer, Seats — label and value. */
+function Facts({ item }: { item: ScheduleItem }) {
+  const rows = slotRows(item.slots, formatTimeRange);
   const place = splitPlace(item.location);
   return (
-    <p className={styles.metaLine}>
-      <span className={styles.metaIcon}><IconPin /></span>
-      <span className={styles.metaText}><strong>{place.head}</strong>{place.rest}</span>
-    </p>
+    <dl className={styles.facts}>
+      {rows.map((row, i) => (
+        <div key={i} className={styles.fact}>
+          <dt>{row.label ?? "Date"}</dt>
+          <dd>
+            <span className={styles.factMain}>{row.date}</span>
+            <span className={styles.factSub}>{row.time} · <span className={styles.nowrap}>{row.mode}</span></span>
+          </dd>
+        </div>
+      ))}
+      <div className={styles.fact}><dt>Location</dt><dd><strong>{place.head}</strong>{place.rest}</dd></div>
+      {item.trainer && <div className={styles.fact}><dt>Trainer</dt><dd>{item.trainer}</dd></div>}
+      {item.seats && <div className={styles.fact}><dt>Seats</dt><dd>{item.seats}</dd></div>}
+    </dl>
   );
 }
 
-function Seats({ item }: { item: ScheduleItem }) {
-  if (!item.seats) return null;
-  return (
-    <p className={styles.metaLine}>
-      <span className={styles.metaIcon}><IconPeople /></span>
-      <span className={styles.metaText}>{item.seats}</span>
-    </p>
-  );
-}
-
-function Trainer({ item }: { item: ScheduleItem }) {
-  if (!item.trainer) return null;
-  return (
-    <p className={styles.trainer}>
-      <span className={styles.metaIcon}><IconUser /></span>
-      <span className={styles.metaText}>{item.trainer}</span>
-    </p>
-  );
-}
-
-function Fee({ item }: { item: ScheduleItem }) {
-  if (!item.fee) return null;
-  return <span className={item.fee.kind === "free" ? styles.feeFree : styles.fee}>{item.fee.text}</span>;
-}
-
-function Action({ item, onEnquire, twoLines }: { item: ScheduleItem; onEnquire: (item: ScheduleItem) => void; twoLines?: boolean }) {
+function Action({ item, onEnquire, solid, twoLines }: { item: ScheduleItem; onEnquire: (item: ScheduleItem) => void; solid?: boolean; twoLines?: boolean }) {
   if (item.closed) {
     return <span className={`${styles.closed} ${twoLines ? styles.closedTwo : ""}`}>Registration closed</span>;
   }
   return (
-    <a href={item.enquireHref} className={styles.enquire} onClick={() => onEnquire(item)}>
-      Enquire<span className="sr-only">: {item.title}, {fmtRange(item.first, item.last, true)}</span>
+    <a href={item.enquireHref} className={`${styles.enquire} ${solid ? styles.enquireSolid : ""}`} onClick={() => onEnquire(item)}>
+      Enquire<span className="sr-only">: {item.title}, {fmtRangeYear(item.first, item.last)}</span>
     </a>
-  );
-}
-
-function Kicker({ item, dot }: { item: ScheduleItem; dot?: boolean }) {
-  if (!item.familyLabel) return null;
-  return (
-    <span className={styles.kicker}>
-      {dot && <span className={styles.kickerDot} aria-hidden="true" />}
-      {item.familyLabel}
-    </span>
   );
 }
 
@@ -218,7 +175,7 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
       const meta = programmeMeta.get(s.programme) ?? { fullName: s.programme, family: "", label: "" };
       const slots = slotsOf(s);
       const days = Array.from(new Set(slots.flatMap((slot) => daysBetween(slot.dateStart, slot.dateEnd)))).sort();
-      const seats = String(sessionParticipants(s));
+      const seats = String(sessionParticipants(s) ?? "").trim();
       const params = new URLSearchParams();
       params.set("p", s.programme);
       params.set("s", s.id);
@@ -237,7 +194,7 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
         location: sessionLocation(s),
         trainer: s.trainer && s.trainer.trim() ? s.trainer.trim() : null,
         fee: sessionFeePill(s),
-        seats: seats && seats !== "Not Limited" ? seats : null,
+        seats: seats || null,
         closed: Boolean(s.registrationClosed),
         enquireHref: `#interest-form?${params.toString()}`,
       };
@@ -292,10 +249,79 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
   // Phone table: one row open at a time.
   const [openRow, setOpenRow] = useState<string | null>(null);
 
-  // Sheet (below 1280px) and the form that sits behind a button below 1100px.
+  // The calendar. Below 1100px the floating button opens a sheet. From
+  // 1100px it opens a panel above the button: "peek" while the mouse is over
+  // the button or the panel, "pinned" after a click (until Escape, the close
+  // button, a click elsewhere, or a second click on the button).
   const [sheetOpen, setSheetOpen] = useState(false);
   const closeSheet = useCallback(() => setSheetOpen(false), []);
   const pillRef = useRef<HTMLButtonElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const [wide, setWide] = useState(false);
+  const [pop, setPop] = useState<"closed" | "peek" | "pinned">("closed");
+  const popNow = useRef(pop);
+  useEffect(() => { popNow.current = pop; }, [pop]);
+  const [popPlace, setPopPlace] = useState<{ down: boolean; max: number }>({ down: false, max: 560 });
+  const hoverTimer = useRef<number | null>(null);
+  const clearHover = () => {
+    if (hoverTimer.current) { window.clearTimeout(hoverTimer.current); hoverTimer.current = null; }
+  };
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1100px)");
+    const sync = () => { setWide(mq.matches); setPop("closed"); setSheetOpen(false); };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => { mq.removeEventListener("change", sync); clearHover(); };
+  }, []);
+  // The panel opens upwards, between the sticky header and the button. When
+  // the button has come to rest high on the screen (end of the list) there
+  // is more room under it, and the panel opens downwards.
+  const placePop = () => {
+    const box = dockRef.current?.getBoundingClientRect();
+    if (!box) return;
+    const above = box.top - 90 - 28;
+    const below = window.innerHeight - box.bottom - 28;
+    const down = above < 440 && below > above;
+    setPopPlace({ down, max: Math.max(300, Math.floor(down ? below : above)) });
+  };
+  const onDockEnter = (e: ReactPointerEvent) => {
+    if (!wide || e.pointerType !== "mouse") return;
+    clearHover();
+    // A short wait, so the calendar does not jump open when the mouse only
+    // passes over the button.
+    hoverTimer.current = window.setTimeout(() => {
+      if (popNow.current !== "closed") return;
+      placePop();
+      setPop("peek");
+    }, 130);
+  };
+  const onDockLeave = (e: ReactPointerEvent) => {
+    if (!wide || e.pointerType !== "mouse") return;
+    clearHover();
+    hoverTimer.current = window.setTimeout(() => setPop((now) => (now === "peek" ? "closed" : now)), 300);
+  };
+  const onPillClick = () => {
+    if (!wide) { setSheetOpen(true); return; }
+    clearHover();
+    if (pop === "pinned") { setPop("closed"); return; }
+    placePop();
+    setPop("pinned");
+  };
+  const closePop = useCallback(() => {
+    const inside = dockRef.current?.contains(document.activeElement) ?? false;
+    setPop("closed");
+    if (inside) pillRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    if (pop === "closed") return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePop(); };
+    const onDown = (e: PointerEvent) => {
+      if (dockRef.current && e.target instanceof Node && !dockRef.current.contains(e.target)) setPop("closed");
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [pop, closePop]);
   const [formOpen, setFormOpen] = useState(false);
 
   // Enquire: show the form, bring it into view and put the cursor in it.
@@ -322,6 +348,7 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
   const onEnquire = useCallback((item: ScheduleItem) => {
     setEnquired(item);
     setSheetOpen(false);
+    setPop("closed");
     goToForm();
   }, [goToForm]);
 
@@ -345,7 +372,9 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
       .filter((f) => f.published)
       .map((f) => ({ value: f.slug as string, label: f.navLabel }));
     if (enquired) {
-      options.unshift({ value: enquired.session.programme, label: `${enquired.title} · ${fmtRange(enquired.first, enquired.last, false)}` });
+      // Each slot's own dates, so split dates do not read as one stretch: "4 – 8 Jan + 10 Jan".
+      const dates = Array.from(new Set(enquired.slots.map((slot) => fmtRange(slot.dateStart, slot.dateEnd, false)))).join(" + ");
+      options.unshift({ value: enquired.session.programme, label: `${enquired.title} · ${dates}` });
     }
     options.push({ value: "", label: "Not sure yet" });
     return { label: "Which programme?", options };
@@ -369,7 +398,7 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
     </a>
   );
 
-  const calendar = (variant: "panel" | "sheet" | "plain", headingId: string) => (
+  const calendar = (variant: "sheet" | "plain", headingId: string) => (
     <ScheduleCalendar
       items={visible}
       month={month}
@@ -437,7 +466,7 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
 
         {hasAny && (
           <>
-            {/* ---- the list, and the calendar panel beside it from 1280px ---- */}
+            {/* ---- the list ---- */}
             <section className={styles.body} aria-labelledby="sch-h">
               <div className={styles.list}>
                 <div className={styles.listHead}>
@@ -447,62 +476,102 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
 
                 {view === "cards" ? (
                   <ul className={styles.cards}>
-                    {shown.map((item) => (
-                      <li key={item.id} className={styles.cardItem}>
-                        <article className={`${styles.fam} ${styles.card}`} data-fam={item.family}>
-                          <div className={styles.cardTop}>
-                            <Tile item={item} />
-                            <div className={styles.cardMain}>
-                              <div className={styles.cardKick}><Kicker item={item} /><Fee item={item} /></div>
-                              <h3 className={styles.cardTitle}>
-                                {item.title}
-                                <span className="sr-only">, {fmtRange(item.first, item.last, true)}</span>
-                              </h3>
-                              <When item={item} className={styles.when} />
+                    {shown.map((item) => {
+                      const lead = leadParts(item.first, item.last, item.slots.length);
+                      return (
+                        <li key={item.id} className={styles.cardItem}>
+                          <article className={`${styles.fam} ${styles.card}`} data-fam={item.family}>
+                            <div className={styles.cardHead}>
+                              <div className={styles.lead} aria-hidden="true">
+                                <span className={styles.leadMon}>{lead.month}</span>
+                                <span className={styles.leadDay}>{lead.day}</span>
+                                <span className={styles.leadFoot}>{lead.foot}</span>
+                              </div>
+                              <div className={styles.cardHeadText}>
+                                <Kicker item={item} />
+                                <h3 className={styles.cardTitle}>{item.title}</h3>
+                              </div>
                             </div>
-                          </div>
-                          <Venue item={item} />
-                          <Seats item={item} />
-                          <div className={styles.cardFoot}>
-                            <Trainer item={item} />
-                            <Action item={item} onEnquire={onEnquire} />
-                          </div>
-                        </article>
-                      </li>
-                    ))}
+                            <Facts item={item} />
+                            <div className={styles.cardFoot}>
+                              {item.fee ? (
+                                <p className={styles.price}>
+                                  <span className={styles.priceLabel}>Fee</span>
+                                  <span className={styles.priceAmt}>{item.fee.text}</span>
+                                </p>
+                              ) : <span />}
+                              <Action item={item} onEnquire={onEnquire} solid />
+                            </div>
+                          </article>
+                        </li>
+                      );
+                    })}
                   </ul>
                 ) : (
                   <>
-                    {/* Table for a wide list: Date, Program (trainer under it), Location, Fee, Enquire. */}
+                    {/* Table for a wide list. With room (a laptop from about 1340px)
+                        it has every column of ekaaindia.com/schedule, in the same
+                        order: Program, Event, Date, Location, Trainer, Seats, Fee.
+                        As the list narrows the program moves above the event, the
+                        trainer under it, the seats under the location, and on a
+                        tablet the date leads. The cells stay the same; only the
+                        CSS grid areas move them. */}
                     <div className={styles.tableWide} role="table" aria-label="Upcoming dates">
                       <div className={styles.thead} role="row">
+                        <span className={`${styles.th} ${styles.cFam}`} role="columnheader">Program</span>
+                        <span className={`${styles.th} ${styles.cProg}`} role="columnheader">
+                          <span className={styles.hWide}>Event</span><span className={styles.hNarrow}>Program</span>
+                        </span>
                         <span className={`${styles.th} ${styles.cDate}`} role="columnheader">Date</span>
-                        <span className={`${styles.th} ${styles.cProg}`} role="columnheader">Program</span>
                         <span className={`${styles.th} ${styles.cLoc}`} role="columnheader">Location</span>
+                        <span className={`${styles.th} ${styles.cTrainer}`} role="columnheader">Trainer</span>
+                        <span className={`${styles.th} ${styles.cSeats}`} role="columnheader">Seats</span>
                         <span className={`${styles.th} ${styles.cFee}`} role="columnheader">Fee</span>
                         <span className={`${styles.th} ${styles.cAct}`} role="columnheader"><span className="sr-only">Enquire</span></span>
                       </div>
-                      {shown.map((item) => (
-                        <div key={item.id} className={`${styles.fam} ${styles.trow}`} data-fam={item.family} role="row">
-                          <div className={styles.cDate} role="cell">
-                            <p className={styles.tDate}>{fmtRange(item.first, item.last, item.slots.length === 1)}</p>
-                            <When item={item} className={styles.tSmall} />
+                      {shown.map((item) => {
+                        const place = splitPlace(item.location);
+                        const none = <span className={styles.tNone} aria-hidden="true">–</span>;
+                        return (
+                          <div key={item.id} className={`${styles.fam} ${styles.trow}`} data-fam={item.family} role="row">
+                            <div className={styles.cFam} role="cell" data-col="program"><Kicker item={item} /></div>
+                            <div className={styles.cProg} role="cell" data-col="event">
+                              <span className={styles.progKick}><Kicker item={item} /></span>
+                              <p className={styles.tTitle}>{item.title}</p>
+                              {item.trainer && (
+                                <p className={`${styles.tUnder} ${styles.underTrainer}`}><span className={styles.tIcon}><IconUser /></span>{item.trainer}</p>
+                              )}
+                            </div>
+                            <div className={styles.cDate} role="cell" data-col="date">
+                              {slotRows(item.slots, formatTimeRange).map((row, i) => (
+                                <div key={i} className={styles.tSlot}>
+                                  <p className={styles.tDate}>{row.date}</p>
+                                  <p className={styles.tSmall}>
+                                    {row.label && <><span className={styles.nowrap}>{row.label}</span> · </>}
+                                    <span className={styles.nowrap}>{row.time}</span> · <span className={styles.nowrap}>{row.mode}</span>
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                            <div className={styles.cLoc} role="cell" data-col="location">
+                              <p className={styles.tText}><span className={styles.tIcon}><IconPin /></span><span><strong>{place.head}</strong>{place.rest}</span></p>
+                              {item.seats && (
+                                <p className={`${styles.tUnder} ${styles.underSeats}`}><span className={styles.tIcon}><IconPeople /></span>{item.seats}</p>
+                              )}
+                            </div>
+                            <div className={styles.cTrainer} role="cell" data-col="trainer">
+                              {item.trainer ? <p className={styles.tText}>{item.trainer}</p> : none}
+                            </div>
+                            <div className={styles.cSeats} role="cell" data-col="seats">
+                              {item.seats ? <p className={styles.tText}>{item.seats}</p> : none}
+                            </div>
+                            <div className={styles.cFee} role="cell" data-col="fee">
+                              {item.fee ? <span className={styles.tFee}>{item.fee.text}</span> : none}
+                            </div>
+                            <div className={styles.cAct} role="cell" data-col="action"><Action item={item} onEnquire={onEnquire} twoLines /></div>
                           </div>
-                          <div className={styles.cProg} role="cell">
-                            <Kicker item={item} dot />
-                            <p className={styles.tTitle}>{item.title}</p>
-                            {item.trainer && (
-                              <p className={styles.tTrainer}><span className={styles.metaIcon}><IconUser size={15} /></span><span className={styles.metaText}>{item.trainer}</span></p>
-                            )}
-                          </div>
-                          <div className={styles.cLoc} role="cell">
-                            <Venue item={item} />
-                            <Seats item={item} />
-                          </div>
-                          <div className={styles.cFee} role="cell"><Fee item={item} /></div>
-                          <div className={styles.cAct} role="cell"><Action item={item} onEnquire={onEnquire} twoLines /></div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
 
                     {/* Table for a narrow list (phone): Date, Program, Fee. A row opens for the rest. */}
@@ -518,30 +587,27 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
                               <h3 className={styles.crowHead}>
                                 <button type="button" className={styles.crowBtn} aria-expanded={open} aria-controls={`row-${item.id}`} onClick={() => setOpenRow(open ? null : item.id)}>
                                   <span className={styles.crDate}>
-                                    {compactDateLines(item.first, item.last).map((line) => (
-                                      <span key={line} className={styles.crDay}>{line}</span>
+                                    {compactSlotDates(item.slots).map((line, i) => (
+                                      <span key={i} className={styles.crDay}>{line}</span>
                                     ))}
-                                    <span className={styles.crWd}>{tileParts(item.first, item.last, item.slots.length).foot}</span>
+                                    <span className={styles.crWd}>{leadParts(item.first, item.last, item.slots.length).foot}</span>
                                   </span>
                                   <span className={styles.crProg}>
-                                    <Kicker item={item} dot />
+                                    <Kicker item={item} />
                                     <span className={styles.crTitle}>{item.title}</span>
                                     <span className={styles.crPlace}>{splitPlace(item.location).head} · <span className={styles.nowrap}>{modesLabel(item.slots)}</span></span>
                                     {item.closed && <span className={styles.crClosed}>Registration closed</span>}
                                   </span>
                                   <span className={styles.crFee}>
-                                    <Fee item={item} />
+                                    {item.fee && <span className={styles.tFee}>{item.fee.text}</span>}
                                     <span className={styles.crChev} aria-hidden="true"><IconDown /></span>
                                   </span>
                                 </button>
                               </h3>
                               <div id={`row-${item.id}`} className={styles.crMore} hidden={!open}>
-                                <When item={item} className={styles.when} />
-                                <Venue item={item} />
-                                <Seats item={item} />
-                                <div className={styles.cardFoot}>
-                                  <Trainer item={item} />
-                                  <Action item={item} onEnquire={onEnquire} />
+                                <Facts item={item} />
+                                <div className={styles.crMoreFoot}>
+                                  <Action item={item} onEnquire={onEnquire} solid />
                                 </div>
                               </div>
                             </li>
@@ -560,20 +626,49 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
                   </p>
                 )}
               </div>
-
-              <aside className={styles.panel} aria-label="Calendar">
-                {calendar("panel", "cal-panel-h")}
-              </aside>
             </section>
 
-            {/* ---- below 1280px: the floating Calendar button and its sheet.
-                 It floats over the list only and comes to rest under it. ---- */}
+            {/* ---- the floating Calendar button and what it opens. It floats
+                 over the list only and comes to rest under it. ---- */}
             <div className={styles.dock}>
-              <button type="button" ref={pillRef} className={styles.pill} aria-haspopup="dialog" onClick={() => setSheetOpen(true)}>
-                <IconCalendar />Calendar
-              </button>
+              <div
+                ref={dockRef}
+                className={`${styles.dockInner} ${wide && pop !== "closed" ? styles.dockOpen : ""} ${popPlace.down ? styles.dockDown : ""}`}
+                onPointerEnter={onDockEnter}
+                onPointerLeave={onDockLeave}
+              >
+                <button
+                  type="button"
+                  ref={pillRef}
+                  className={styles.pill}
+                  aria-haspopup={wide ? undefined : "dialog"}
+                  aria-expanded={wide ? pop !== "closed" : undefined}
+                  aria-controls={wide && pop !== "closed" ? "cal-pop" : undefined}
+                  onClick={onPillClick}
+                >
+                  <IconCalendar />Calendar
+                </button>
+                {wide && pop !== "closed" && (
+                  <div
+                    id="cal-pop"
+                    className={styles.pop}
+                    role="region"
+                    aria-label="Calendar"
+                    data-mode={pop}
+                    style={{ maxHeight: popPlace.max }}
+                  >
+                    <div className={styles.sheetHead}>
+                      <p className={styles.sheetTitle}>Pick a date from the calendar</p>
+                      <button type="button" aria-label="Close calendar" className={styles.sheetClose} onClick={closePop}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                      </button>
+                    </div>
+                    {calendar("sheet", "cal-pop-h")}
+                  </div>
+                )}
+              </div>
             </div>
-            <CalendarSheet open={sheetOpen} onClose={closeSheet} returnFocus={pillRef}>
+            <CalendarSheet open={sheetOpen && !wide} onClose={closeSheet} returnFocus={pillRef}>
               {calendar("sheet", "cal-sheet-h")}
             </CalendarSheet>
           </>
@@ -581,28 +676,26 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
       </div>
 
       {hasAny ? (
-        <>
-          {/* ---- no date that suits you: form and WhatsApp ---- */}
-          <section id="interest-form" className={styles.band} aria-labelledby="band-h">
-            <div className={styles.bandInner}>
-              <div className={styles.bandIntro}>
-                <h2 id="band-h" className={styles.bandTitle}>No date that suits you?</h2>
-                <p className={styles.bandLine}>
-                  Leave your details and we&rsquo;ll tell you when the next batch opens.
-                </p>
-                <div className={styles.bandBtns}>
-                  <button type="button" className={`btn--p3 ${styles.formToggle}`} aria-expanded={formOpen} aria-controls="band-form" onClick={() => setFormOpen((o) => !o)}>
-                    {FORM_HEADING}<IconDown />
-                  </button>
-                  {whatsappButton}
-                </div>
-              </div>
-              <div id="band-form" className={`${styles.bandForm} ${formOpen ? styles.bandFormOpen : ""}`}>
-                <InterestForm sourcePage="/schedule" heading={FORM_HEADING} dropdown={dropdown} withMessage variant="band" />
+        /* ---- no date that suits you: form and WhatsApp ---- */
+        <section id="interest-form" className={styles.band} aria-labelledby="band-h">
+          <div className={styles.bandInner}>
+            <div className={styles.bandIntro}>
+              <h2 id="band-h" className={styles.bandTitle}>No date that suits you?</h2>
+              <p className={styles.bandLine}>
+                Leave your details and we&rsquo;ll tell you when the next batch opens.
+              </p>
+              <div className={styles.bandBtns}>
+                <button type="button" className={`btn--p3 ${styles.formToggle}`} aria-expanded={formOpen} aria-controls="band-form" onClick={() => setFormOpen((o) => !o)}>
+                  {FORM_HEADING}<IconDown />
+                </button>
+                {whatsappButton}
               </div>
             </div>
-          </section>
-        </>
+            <div id="band-form" className={`${styles.bandForm} ${formOpen ? styles.bandFormOpen : ""}`}>
+              <InterestForm sourcePage="/schedule" heading={FORM_HEADING} dropdown={dropdown} withMessage variant="band" />
+            </div>
+          </div>
+        </section>
       ) : (
         /* ---- no dates yet: an empty month and the form ---- */
         <section className={styles.emptyBody}>
