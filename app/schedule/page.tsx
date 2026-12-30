@@ -12,12 +12,12 @@ import { programmeFamilies } from "@/content/programmeFamilies";
 import { hkTodayIso } from "@/lib/schedule";
 
 export const metadata: Metadata = {
-  title: "Upcoming Programs",
+  title: "Training Schedule",
   description: "Upcoming EKAA programmes and workshops in Hong Kong.",
   alternates: { canonical: "/schedule" },
   openGraph: {
     url: "/schedule",
-    title: "Upcoming Programs",
+    title: "Training Schedule",
     description: "Upcoming EKAA programmes and workshops in Hong Kong.",
     images: ["/assets/media/og-image.jpg"],
   },

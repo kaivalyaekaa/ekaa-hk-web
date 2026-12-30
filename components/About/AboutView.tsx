@@ -253,7 +253,7 @@ export function AboutView() {
         </Link>
         <p className={styles.closingLinks}>
           <Link href="/schedule" className={styles.closingLink}>
-            Upcoming Programs →
+            Training Schedule →
           </Link>
           <span aria-hidden="true" className={styles.closingSep}>·</span>
           <Link href="/contact" className={styles.closingLink}>

@@ -34,7 +34,8 @@ import type { ScheduleItem, YearMonth } from "@/lib/schedule";
 import { CalendarSheet, ScheduleCalendar } from "./ScheduleCalendar";
 import styles from "./ScheduleView.module.css";
 
-// Upcoming Programs — docs/design/upcoming/UPCOMING_BRIEF.md.
+// Training Schedule (/schedule; called "Upcoming Programs" until 30 Dec
+// 2026) — docs/design/upcoming/UPCOMING_BRIEF.md.
 //
 // Two views of the same list, Cards (the default) and Table. The calendar is
 // not a view: on every screen a "Calendar" button floats at the bottom of the
@@ -431,8 +432,8 @@ export function ScheduleView({ sessions, programmes, programmeFamilies, today: s
             <span className={styles.artFade} />
           </div>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>Event calendar</p>
-            <h1 id="sched-h1" className={styles.h1}>Upcoming <em>Programs</em></h1>
+            <p className={styles.eyebrow}>Upcoming programmes</p>
+            <h1 id="sched-h1" className={styles.h1}>Training <em>Schedule</em></h1>
 
             {hasAny ? (
               <div className={styles.controls}>

@@ -1,11 +1,32 @@
-# Upcoming Programs (/schedule) — design and behaviour
+# Training Schedule (/schedule) — design and behaviour
+
+The page was called "Upcoming Programs" until 30 Dec 2026. The folder and file names keep the old word.
 
 First version approved by Kaivalya on 29 Dec 2026 (design board: "Upcoming Programs · floating calendar").
 Revised twice on 30 Dec 2026 after Kaivalya's review of the built page: calmer cards, split dates spelled out,
 seats and fee shown, the floating Calendar button on every screen instead of a side panel on laptop; then the
 table columns of ekaaindia.com/schedule on laptop and desktop, and a calendar that opens when the mouse moves
 over its button.
-The pictures in this folder are screenshots of the finished page with the dev sample data.
+The pictures in this folder are screenshots of the finished page with the dev sample data. They were taken
+before the names changed (see "Names" below), so they still show "Upcoming Programs" and "Upcoming".
+
+## Names
+
+The header and bottom-bar words were decided by Kaivalya on 30 Dec 2026. The page title "Training Schedule"
+is Claude's proposal on top of that; change it if EKAA prefers the plain "Schedule".
+
+| Where | Word |
+| --- | --- |
+| Laptop and desktop, header button | Schedule |
+| Phone and tablet, header button | Training |
+| Phone and tablet, bottom bar (after Programmes) | Training |
+| Page title, browser tab, link on the About page | Training Schedule |
+| Small line above the title (laptop and desktop only) | Upcoming programmes |
+
+"Schedule" is a word Hong Kong training providers commonly use for courses with dates (for example "Training
+Schedule" at BSI Hong Kong, "Course Schedules" at Gleneagles Hospital), and the ekaaindia.com menu uses it too.
+The page title carries both words, so the phone button ("Training") and the laptop button ("Schedule") both
+lead to a title that contains their word. The page address stays `/schedule`.
 
 ## What the page does
 

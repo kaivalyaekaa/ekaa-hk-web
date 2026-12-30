@@ -52,11 +52,9 @@
   white-space: nowrap;
 }
 
-/* < 420 CSS-px: drop the " Programs" suffix so the pill is just
-   "[cal] Upcoming" and the header isn't dominated by a long label. */
-.scheduleMobileSuffix { display: inline; }
+/* < 420 CSS-px: a slightly tighter "[cal] Training" pill, so the header
+   stays balanced on narrow phones. */
 @media (max-width: 419.98px) {
-  .scheduleMobileSuffix { display: none; }
   .scheduleMobile { padding: 0 12px; gap: 5px; }
 }
 

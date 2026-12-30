@@ -104,7 +104,7 @@ const snapshot = (page) => page.evaluate(() => {
     h1Left: left(q("h1")),
     logoLeft: left(q("header img")),
     listLeft: left(q("#sch-h")),
-    eyebrowShown: shown(qa("main p").find((p) => p.textContent.trim() === "Event calendar")),
+    eyebrowShown: shown(qa("main p").find((p) => p.textContent.trim() === "Upcoming programmes")),
     artLoaded: (() => { const i = q("main section img"); return !!i && i.complete && i.naturalWidth > 0; })(),
     empty: qa("main h2").some((h) => h.textContent.trim() === "No dates yet"),
     count: q("#sch-h + span") ? Number(q("#sch-h + span").textContent.trim()) : null,
@@ -190,7 +190,7 @@ try {
   for (const width of [390, 820, 1440, 1920]) {
     const { page } = await open(width);
     const s = await snapshot(page);
-    ck(`one h1 @${width}`, s.h1Count === 1 && s.h1 === "Upcoming Programs", `"${s.h1}" ×${s.h1Count}`);
+    ck(`one h1 @${width}`, s.h1Count === 1 && s.h1 === "Training Schedule", `"${s.h1}" ×${s.h1Count}`);
     ck(`painting loads @${width}`, s.artLoaded);
     ck(`eyebrow ${width >= 1100 ? "shown" : "hidden"} @${width}`, s.eyebrowShown === (width >= 1100));
     if (width >= 1100) {
